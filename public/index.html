@@ -67,12 +67,17 @@ nav {
   font-size: 1.1rem; font-weight:600; letter-spacing:0.12em;
   text-decoration:none; color:var(--cream);
   display:flex; align-items:center; gap:10px;
+  flex-shrink:0;
 }
 .nav-logo .storia { color: var(--gold); }
 .nav-logo .forge  { color: #7aa3c8; letter-spacing:0.08em; }
 .nav-logo .sep    { color: var(--gold-border-strong); font-weight:300; }
 .nav-links {
   display:flex; gap:32px; list-style:none;
+  position:absolute; left:50%; transform:translateX(-50%);
+}
+.nav-anchor {
+  flex-shrink:0;
 }
 .nav-links a {
   font-family:'EB Garamond', serif;
@@ -95,7 +100,7 @@ nav {
   align-items:center; justify-content:center;
   text-align:center;
   padding: 80px 24px 60px;
-  position:relative; overflow:hidden;
+  position:relative; overflow:visible;
 }
 #hero::before {
   content:'';
