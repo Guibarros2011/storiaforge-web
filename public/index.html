@@ -120,30 +120,93 @@ nav {
   margin-bottom: 28px;
   animation: fadeUp 0.8s ease both;
 }
-.hero-brand {
-  margin-bottom: 16px;
-  animation: fadeUp 0.8s 0.1s ease both;
+/* ── LOGO ANIMATION ── */
+.sf-logo-animation {
+  display:flex; flex-direction:column; align-items:center;
+  margin-bottom: 24px;
 }
-.hero-brand-text {
-  font-family:'Cormorant Garamond', serif;
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  font-weight:300; letter-spacing:0.06em;
-  line-height:1;
+.sf-brains {
+  display:flex; align-items:flex-start; justify-content:center;
+  position:relative;
 }
-.hero-brand-text .storia {
-  color: var(--gold);
-  font-style:italic;
+.sf-half {
+  display:flex; flex-direction:column; align-items:center;
 }
-.hero-brand-text .forge {
-  color: #7aa3c8;
-  font-weight:600; font-style:normal;
-  letter-spacing:0.12em;
+.sf-half-left {
+  animation: sfOpenLeft 1.2s 0.2s cubic-bezier(0.65,0,0.35,1) forwards;
+  transform: translateX(0);
 }
+.sf-half-right {
+  animation: sfOpenRight 1.2s 0.2s cubic-bezier(0.65,0,0.35,1) forwards;
+  transform: translateX(0);
+}
+.sf-brain-img {
+  height: 140px; display:block;
+}
+.sf-escrito {
+  width: 110px; margin-top: 12px; display:block;
+  opacity: 0;
+}
+.sf-escrito-left {
+  animation: sfRevealLeft 0.8s 1.0s ease-out forwards;
+}
+.sf-escrito-right {
+  width: 100px;
+  animation: sfRevealRight 0.8s 1.0s ease-out forwards;
+}
+.sf-center-line {
+  position:absolute; top:0; bottom:0; left:50%;
+  width:1px; transform:translateX(-50%);
+  background: linear-gradient(to bottom, #c9954a, #4a90b8);
+  opacity:0;
+  animation: sfLineAppear 1.2s 0.2s cubic-bezier(0.65,0,0.35,1) forwards;
+}
+.sf-tagline {
+  font-family:'DM Sans', sans-serif;
+  font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: 20px;
+  opacity:0;
+  animation: sfTagline 0.6s 1.8s ease-out forwards;
+}
+
+@keyframes sfOpenLeft {
+  to { transform: translateX(-90px); }
+}
+@keyframes sfOpenRight {
+  to { transform: translateX(90px); }
+}
+@keyframes sfRevealLeft {
+  from { opacity:0; transform:translateX(10px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes sfRevealRight {
+  from { opacity:0; transform:translateX(-10px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes sfLineAppear {
+  from { opacity:0; }
+  to   { opacity:0.4; }
+}
+@keyframes sfTagline {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Acessibilidade — sem animação */
+@media(prefers-reduced-motion: reduce) {
+  .sf-half-left  { animation:none; transform:translateX(-90px); }
+  .sf-half-right { animation:none; transform:translateX(90px); }
+  .sf-escrito    { animation:none; opacity:1; }
+  .sf-center-line{ animation:none; opacity:0.4; }
+  .sf-tagline    { animation:none; opacity:1; }
+}
+
 .hero-rule {
   width:1px; height:40px;
   background: linear-gradient(to bottom, transparent, var(--gold-border-strong), transparent);
   margin: 24px auto;
-  animation: fadeUp 0.8s 0.2s ease both;
+  animation: fadeUp 0.8s 2.6s ease both;
 }
 
 /* ═══════════════════════════════════
@@ -505,6 +568,9 @@ footer {
 /* ═══════════════════════════════════
    RESPONSIVO
 ═══════════════════════════════════ */
+@media(max-width:768px){
+  .sf-logo-animation { transform:scale(0.75); }
+}
 @media(max-width:860px){
   nav { padding:16px 24px; }
   .nav-links { display:none; }
@@ -539,12 +605,19 @@ footer {
 
 <!-- HERO -->
 <section id="hero">
-  <p class="hero-eyebrow">Laboratório Narrativo · FishJourneyXR</p>
-
-  <div class="hero-brand">
-    <div class="hero-brand-text">
-      <span class="storia">Storia</span><span class="forge">Forge</span>
+  <div class="sf-logo-animation">
+    <div class="sf-brains">
+      <div class="sf-half sf-half-left">
+        <img src="cerebro_storia.png" class="sf-brain-img" alt="Storia" />
+        <img src="escrito_storia.png" class="sf-escrito sf-escrito-left" alt="STORIA" />
+      </div>
+      <div class="sf-center-line"></div>
+      <div class="sf-half sf-half-right">
+        <img src="cerebro_forge.png" class="sf-brain-img" alt="Forge" />
+        <img src="escrito_forge.png" class="sf-escrito sf-escrito-right" alt="FORGE" />
+      </div>
     </div>
+    <div class="sf-tagline">Laboratório Narrativo · FishJourneyXR</div>
   </div>
 
   <div class="hero-rule"></div>
