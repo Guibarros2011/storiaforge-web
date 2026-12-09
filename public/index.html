@@ -280,6 +280,22 @@ footer { padding: 48px; border-top: 1px solid var(--gold-border); display:flex; 
   #missao { padding:80px 24px; }
   footer { padding:32px 24px; flex-direction:column; align-items:flex-start; }
 }
+.project-card.card-via-crucis {
+  background: linear-gradient(90deg, #141515 8%, #151617ed 45%, #18161594),
+              url('/via-crucis/media/mosteiro-capa.webp') 72% 40% / cover;
+  border-color: var(--relic-dim);
+}
+.project-card.card-via-crucis::before { background: var(--relic); }
+a.project-card.card-via-crucis:hover { border-color: var(--relic); background-color: #241b16; background-image: linear-gradient(90deg, #141515 8%, #151617ed 45%, #18161578), url('/via-crucis/media/mosteiro-capa.webp'); }
+.project-card.card-via-crucis .project-name { color: #fff0d9; }
+.project-card.card-via-crucis .project-desc { color: #e4d6c6; }
+.project-card.card-via-crucis .project-status,
+.project-card.card-via-crucis .project-sub,
+.project-card.card-via-crucis .project-action { color: #f0b984; }
+.project-card.card-via-crucis .project-format-tag { color: #f0b984; border-color: #9a7654; }
+.project-card.card-via-crucis .status-dot { animation: none; margin-top: .25rem; }
+.project-card.card-via-crucis:focus-visible { outline: 2px solid #ffc48b; outline-offset: 3px; }
+
 </style>
 </head>
 <body>
@@ -344,6 +360,7 @@ footer { padding: 48px; border-top: 1px solid var(--gold-border); display:flex; 
       <a href="https://akvon.storiaforge.com" class="hemi-link">Universo de Akvon <span class="hemi-link-arrow">→</span></a>
       <a href="https://pedrorocha.storiaforge.com" class="hemi-link">Pedro Rocha e o CoMEx <span class="hemi-link-arrow">→</span></a>
       <a href="https://edmundpuzzle.storiaforge.com" class="hemi-link">Edmund Puzzle <span class="hemi-link-arrow">→</span></a>
+      <a href="/via-crucis/" class="hemi-link">Via Crucis <span class="hemi-link-arrow">→</span></a>
     </div>
   </div>
   <div class="hemi hemi-forge reveal">
@@ -369,6 +386,27 @@ footer { padding: 48px; border-top: 1px solid var(--gold-border); display:flex; 
 
   <div class="projects-grid">
 
+    <!-- Via Crucis -->
+    <a id="via-crucis" href="/via-crucis/" class="project-card card-via-crucis reveal">
+      <div class="project-status"><span class="status-dot dot-relic"></span>Disponível para leitura</div>
+      <div class="project-format-tag">HQs em PDF</div>
+      <h3 class="project-name">Via Crucis</h3>
+      <p class="project-sub">Universo Edmund Puzzle</p>
+      <p class="project-desc">Edmund e Beth viajam no tempo em busca dos quadros perdidos da Via Crucis. Leia as histórias em quadrinhos e conheça o jogo mobile.</p>
+      <span class="project-action">Conhecer as HQs →</span>
+    </a>
+
+    <!-- Edmund Puzzle — NOVO -->
+    <a href="https://edmundpuzzle.storiaforge.com" class="project-card card-edmund reveal">
+      <span class="project-ghost project-ghost-relic">EP</span>
+      <div class="project-status"><span class="status-dot dot-relic"></span>Em desenvolvimento · Livro + Game VR</div>
+      <div class="project-format-tag">✝ Livro baseado no game</div>
+      <h3 class="project-name">Edmund Puzzle<br>and the Sacred Relics</h3>
+      <p class="project-sub project-sub-relic">Aventura espiritual · VR/XR · Guerra Sobrenatural</p>
+      <p class="project-desc">Investigador de artes sacras. Dez eras históricas. Um relógio destruído. Edmund Puzzle viaja pelo tempo para restaurar relíquias cristãs roubadas pelos Seres das Sombras — e com elas, a linguagem sagrada que ancora o divino na história humana.</p>
+      <span class="project-action project-action-relic">Entrar na Missão →</span>
+    </a>
+
     <!-- A Cruzada dos Oceanos -->
     <a href="https://aco.storiaforge.com" class="project-card reveal">
       <span class="project-ghost">ACO</span>
@@ -387,17 +425,6 @@ footer { padding: 48px; border-top: 1px solid var(--gold-border); display:flex; 
       <p class="project-sub">Romance juvenil · Educacional</p>
       <p class="project-desc">Uma obra para as novas gerações — com eixo pedagógico, filosófico e empreendedor. Ligada à comunidade escolar e ao universo de quem constrói o futuro com propósito.</p>
       <span class="project-action">Entrar no Projeto →</span>
-    </a>
-
-    <!-- Edmund Puzzle — NOVO -->
-    <a href="https://edmundpuzzle.storiaforge.com" class="project-card card-edmund reveal">
-      <span class="project-ghost project-ghost-relic">EP</span>
-      <div class="project-status"><span class="status-dot dot-relic"></span>Em desenvolvimento · Livro + Game VR</div>
-      <div class="project-format-tag">✝ Livro baseado no game</div>
-      <h3 class="project-name">Edmund Puzzle<br>and the Sacred Relics</h3>
-      <p class="project-sub project-sub-relic">Aventura espiritual · VR/XR · Guerra Sobrenatural</p>
-      <p class="project-desc">Investigador de artes sacras. Dez eras históricas. Um relógio destruído. Edmund Puzzle viaja pelo tempo para restaurar relíquias cristãs roubadas pelos Seres das Sombras — e com elas, a linguagem sagrada que ancora o divino na história humana.</p>
-      <span class="project-action project-action-relic">Entrar na Missão →</span>
     </a>
 
   </div>
