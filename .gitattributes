@@ -4,3 +4,5 @@ public/** -text
 *.mp3 binary
 *.woff2 binary
 *.zip binary
+projetos/**/public/** -text
+servicos/**/public/** -text

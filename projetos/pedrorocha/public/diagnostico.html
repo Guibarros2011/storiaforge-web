@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SFBS · Diagnóstico de Obra — Pedro Rocha e o Poder do CoMEx</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --gold: #C8A96E;
+    --gold-dim: #8B6914;
+    --text: #E8E2D9;
+    --muted: #888;
+    --ok: #4CAF50;
+    --warn: #FF9800;
+    --err: #F44336;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Josefin Sans', sans-serif; font-size: 14px; line-height: 1.7; padding: 0; }
+
+  /* ── HEADER ── */
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 32px 48px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .header-brand { display: flex; flex-direction: column; gap: 4px; }
+  .header-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .header-brand .sub { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .header-meta { text-align: right; }
+  .header-meta .proj { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--text); line-height: 1.2; }
+  .header-meta .type { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+  .header-meta .date { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+
+  /* ── RIBBON ── */
+  .ribbon { background: linear-gradient(90deg, var(--gold-dim) 0%, var(--gold) 50%, var(--gold-dim) 100%); color: #0D0D0D; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; text-align: center; padding: 8px; font-weight: 600; }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin: 48px 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .section-title:first-child { margin-top: 0; }
+
+  /* ── OVERVIEW CARD ── */
+  .overview { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 24px 28px; border-radius: 2px; margin-bottom: 32px; }
+  .overview p { color: var(--text); font-size: 14.5px; line-height: 1.9; margin-bottom: 12px; }
+  .overview p:last-child { margin-bottom: 0; }
+
+  /* ── STATS ROW ── */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 2px; text-align: center; }
+  .stat .val { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); font-weight: 300; }
+  .stat .lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+
+  /* ── CHAPTER TABLE ── */
+  .ch-table { width: 100%; border-collapse: collapse; }
+  .ch-table th { text-align: left; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border); font-weight: 400; }
+  .ch-table td { padding: 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
+  .ch-table tr:last-child td { border-bottom: none; }
+  .ch-table tr:hover td { background: var(--surface2); }
+  .ch-num { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; white-space: nowrap; }
+  .ch-title { color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .ch-brief { color: #aaa; font-size: 12.5px; line-height: 1.7; }
+  .ch-tag { display: inline-block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 1px; margin-top: 6px; margin-right: 4px; }
+  .tag-init { background: rgba(200,169,110,0.12); color: var(--gold); border: 1px solid var(--gold-dim); }
+  .tag-form { background: rgba(76,175,80,0.1); color: #4CAF50; border: 1px solid #2e7d32; }
+  .tag-conf { background: rgba(244,67,54,0.1); color: #EF5350; border: 1px solid #c62828; }
+  .tag-adv  { background: rgba(33,150,243,0.1); color: #42A5F5; border: 1px solid #1565c0; }
+  .tag-phil { background: rgba(156,39,176,0.1); color: #CE93D8; border: 1px solid #6a1b9a; }
+
+  /* ── ARC INDICATOR ── */
+  .arc-row { display: flex; gap: 6px; margin-bottom: 28px; align-items: stretch; }
+  .arc-block { flex: 1; background: var(--surface); border: 1px solid var(--border); padding: 14px 16px; border-radius: 2px; }
+  .arc-block .arc-name { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .arc-block .arc-desc { font-size: 12px; color: #aaa; line-height: 1.6; }
+  .arc-block .arc-caps { font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+  /* ── PROGRESS BAR ── */
+  .prog-rows { display: flex; flex-direction: column; gap: 10px; }
+  .prog-row { display: flex; align-items: center; gap: 12px; }
+  .prog-label { font-size: 11px; color: #bbb; width: 180px; flex-shrink: 0; letter-spacing: 0.5px; }
+  .prog-bar-bg { flex: 1; height: 4px; background: var(--border); border-radius: 2px; }
+  .prog-bar { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+  .prog-val { font-size: 11px; color: var(--gold); width: 30px; text-align: right; }
+
+  /* ── NOTICE ── */
+  .notice { background: rgba(200,169,110,0.07); border: 1px solid var(--gold-dim); padding: 16px 20px; border-radius: 2px; margin-top: 32px; }
+  .notice p { font-size: 13px; color: var(--text); line-height: 1.8; }
+  .notice .notice-title { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+
+  /* ── FOOTER ── */
+  .footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); margin-top: 60px; }
+  .footer .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .footer .f-sub { font-size: 9px; color: var(--muted); margin-top: 6px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    .header { flex-direction: column; padding: 24px 20px 18px; }
+    .header-meta { text-align: left; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .arc-row { flex-direction: column; }
+    .main { padding: 24px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="logo">StoriaForge</div>
+    <div class="sub">Building System · SFBS</div>
+  </div>
+  <div class="header-meta">
+    <div class="proj">Pedro Rocha e o Poder do CoMEx</div>
+    <div class="type">Ficção Científica · Formação · Jovem Adulto</div>
+    <div class="date">Diagnóstico gerado via SFBS · Abril 2026 · 21 capítulos analisados</div>
+  </div>
+</div>
+
+<div class="ribbon">Relatório 1 · Diagnóstico de Obra · Resumo de Capítulos + Avaliação Geral</div>
+
+<div class="main">
+
+  <!-- VISÃO GERAL -->
+  <div class="section-title">Visão Geral da Obra</div>
+  <div class="overview">
+    <p><em>Pedro Rocha e o Poder do CoMEx</em> é o primeiro volume de uma saga planejada em 21 livros, concebida pelo escritor Vilhelmo de Bahxos. A obra acompanha Pedro Rocha, 14 anos, um jovem de inteligência e caráter invulgar que herda do avô cientista, Benito Rocha, o CoMEx — um artefato de teletransporte quântico capaz de abrir portais dimensionais para qualquer ponto do planeta.</p>
+    <p>O livro opera em dois registros simultâneos: a aventura tecnológica de um adolescente com acesso a um poder sem precedentes, e uma profunda jornada de formação filosófica e espiritual conduzida pelo Prof. Ovídio Naso, um filósofo octogenário radicado nos EUA. A tensão central não é entre herói e vilão, mas entre poder e sabedoria — Pedro só poderá decidir o destino do CoMEx quando tiver a maturidade proporcional ao que ele representa.</p>
+    <p>Com referências explícitas a Tesla, Aristóteles, Dom Quixote, Sêneca, Napoleon Hill e as 7 Leis do Universo, a obra se propõe como ficção de formação (Bildungsroman) com ambição enciclopédica, posicionada para um público jovem e adulto ao mesmo tempo.</p>
+  </div>
+
+  <!-- ESTATÍSTICAS -->
+  <div class="stats">
+    <div class="stat"><div class="val">21</div><div class="lbl">Capítulos</div></div>
+    <div class="stat"><div class="val">~800</div><div class="lbl">Páginas (estimado)</div></div>
+    <div class="stat"><div class="val">14</div><div class="lbl">Personagens nomeados</div></div>
+    <div class="stat"><div class="val">56</div><div class="lbl">Notas de rodapé</div></div>
+  </div>
+
+  <!-- ARCOS NARRATIVOS -->
+  <div class="section-title">Arcos Narrativos</div>
+  <div class="arc-row">
+    <div class="arc-block">
+      <div class="arc-name">Iniciação</div>
+      <div class="arc-desc">Pedro conhece o CoMEx e recebe o peso de sua herança. Ovídio aceita o papel de tutor.</div>
+      <div class="arc-caps">Caps. 1–4</div>
+    </div>
+    <div class="arc-block">
+      <div class="arc-name">Formação</div>
+      <div class="arc-desc">Pedro estuda em Virginia House. Filosofia, literatura clássica, leitura dinâmica, meditação, espiritualidade.</div>
+      <div class="arc-caps">Caps. 5–9</div>
+    </div>
+    <div class="arc-block">
+      <div class="arc-name">Confronto</div>
+      <div class="arc-desc">Noel Skum rastreia Benito. Encontro em Zurique. Pedro usa o CoMEx para resgatar o avô. Tensão sobe.</div>
+      <div class="arc-caps">Caps. 10–13</div>
+    </div>
+    <div class="arc-block">
+      <div class="arc-name">Expansão</div>
+      <div class="arc-desc">Tour pela Espanha (Dom Quixote), Dubai, Genebra. Pedro e Ovídio se aproximam intimamente.</div>
+      <div class="arc-caps">Caps. 14–19</div>
+    </div>
+    <div class="arc-block">
+      <div class="arc-name">Limiar</div>
+      <div class="arc-desc">Alcântara e ElSky-33. Pedro embarca para o espaço. Confronto com Skum se aproxima. Volume encerra em suspense.</div>
+      <div class="arc-caps">Caps. 20–21</div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULOS -->
+  <div class="section-title">Resumo por Capítulo</div>
+  <table class="ch-table">
+    <thead>
+      <tr>
+        <th style="width:60px">Cap.</th>
+        <th>Resumo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ch-num">01</td>
+        <td>
+          <div class="ch-title">O Acordo dos Guardiões</div>
+          <div class="ch-brief">Ovídio Naso, 82 anos, relembra o dia em que Benito Rocha lhe mostrou o CoMEx pela primeira vez — um portal quântico aberto entre dois países. Confrontado com a gravidade da missão e o pedido do amigo moribundo, Ovídio aceita tutelar Pedro, comparando o gesto a Aristóteles aceitando o jovem Alexandre. A cena inaugural estabelece o tema central: o poder só tem sentido nas mãos de quem tem sabedoria para usá-lo.</div>
+          <span class="ch-tag tag-init">Iniciação</span><span class="ch-tag tag-phil">Filosofia</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">02</td>
+        <td>
+          <div class="ch-title">Um Dia na Vida de Pedro</div>
+          <div class="ch-brief">Apresentação do protagonista: Pedro, 14 anos, filho de Gustavo Penido (TI) e Daniela Rocha (professora de idiomas). Curioso, poliglota precoce (inglês fluente, francês, esperanto), afeito a YouTube e cultura pop. Visita semanal aos avós paternos. O capítulo humaniza o herói antes da revelação — ele é um adolescente comum com traços extraordinários.</div>
+          <span class="ch-tag tag-init">Iniciação</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">03</td>
+        <td>
+          <div class="ch-title">O Laboratório e o Portal</div>
+          <div class="ch-brief">Pedro finalmente entra no laboratório subterrâneo de Benito. O avô revela sua doença terminal antes de apresentar o CoMEx. A primeira demonstração abre um portal para as Cataratas do Iguaçu em tempo real. Pedro, atônito, compreende o peso do que herdará. Benito compara o jovem a Alexandre e o CoMEx ao legado de Tesla: "tranque este conhecimento por mil anos até que a humanidade esteja pronta."</div>
+          <span class="ch-tag tag-init">Iniciação</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">04</td>
+        <td>
+          <div class="ch-title">Atravessando Fronteiras sem Passaporte</div>
+          <div class="ch-brief">Pedro atravessa o CoMEx pela primeira vez — engatinhando entre dois países — e chega à biblioteca de Virginia House, onde é recebido pelo imponente Prof. Ovídio Naso. A primeira conversa entre mestre e pupilo estabelece o tom: Ovídio é austero, irônico, exigente. Pedro é esperto, observador e não se intimida. A linha mais memorável do capítulo: "Isso pode ser um grande perigo." / "Isso pode ser uma coisa muito boa."</div>
+          <span class="ch-tag tag-init">Iniciação</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">05</td>
+        <td>
+          <div class="ch-title">Virginia House — A Escola sem Paredes</div>
+          <div class="ch-brief">Pedro começa sua rotina de estudos com Ovídio. Virginia House se revela um universo à parte: biblioteca monumental, Dona Carmélia (governanta), alunos ilustres. O professor impõe método rigoroso: leitura dos clássicos, meditação do Evangelho, retórica, filosofia. Pedro descobre que o CoMEx abre não apenas portais no espaço, mas na mente — cada janela dimensional é também uma janela de conhecimento.</div>
+          <span class="ch-tag tag-form">Formação</span><span class="ch-tag tag-phil">Filosofia</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">06</td>
+        <td>
+          <div class="ch-title">As Sete Leis do Universo</div>
+          <div class="ch-brief">Ovídio introduz Pedro ao estudo das 7 Leis do Universo (Unidade, Dualidade, Trindade, Reprodução, Diferenciação, Nucleação e Coletivização, Hierarquização). Cada lei é apresentada através de exemplos práticos, textos filosóficos e episódios da vida do próprio professor. Pedro começa a perceber que o CoMEx não opera apenas no plano físico — ele é a materialização perfeita da 1ª Lei: toda a criação é um organismo único em eterna sinergia.</div>
+          <span class="ch-tag tag-form">Formação</span><span class="ch-tag tag-phil">Filosofia</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">07</td>
+        <td>
+          <div class="ch-title">O Peso do Segredo</div>
+          <div class="ch-brief">Pedro enfrenta o custo de guardar o segredo do CoMEx junto à família e amigos. A tentação de contar é enorme. Ovídio ensina sobre o silêncio estratégico usando o Trivium e Quadrivium como estrutura. Janus Silas (assistente de Benito) aparece como figura de suporte logístico. Pedro aprende que toda responsabilidade começa pelo domínio da própria língua.</div>
+          <span class="ch-tag tag-form">Formação</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">08</td>
+        <td>
+          <div class="ch-title">Leitura Dinâmica e a Biblioteca do Mundo</div>
+          <div class="ch-brief">Ovídio inicia Pedro em técnicas de leitura dinâmica e memorização. Meta: 600 páginas por dia. Pedro lê Dom Quixote, a Odisseia, obras de Sêneca. O CoMEx passa a ser usado para visitar fisicamente os cenários dos livros lidos — cada obra se torna uma viagem. A biblioteca de Virginia House se expande para o planeta inteiro.</div>
+          <span class="ch-tag tag-form">Formação</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">09</td>
+        <td>
+          <div class="ch-title">Beatriz e a Biblioteca Nacional</div>
+          <div class="ch-brief">Beatriz, aluna de Ovídio e recém-empossada presidente da Biblioteca Nacional do Rio de Janeiro, visita Virginia House. A presença dela amplia o universo intelectual de Pedro e estabelece uma conexão entre o projeto filosófico de Ovídio e o Brasil. A cena foreshadows a influência futura da rede de alunos de Naso.</div>
+          <span class="ch-tag tag-form">Formação</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">10</td>
+        <td>
+          <div class="ch-title">Festival Starmus — Benito Encontra Noel Skum</div>
+          <div class="ch-brief">Benito está em Zurique para o Festival Starmus. Noel Skum, o homem mais rico do mundo (Tensa Motors + ElSky), o rastreia obsessivamente — percebeu pelo uso anormal dos satélites ElSky que Benito está testando algo grandioso. O encontro no George Bar é um duelo de inteligências. Benito recusa investimento mas concede algo maior: apresenta Pedro como futuro parceiro. Skum aceita — mas não se dá por vencido.</div>
+          <span class="ch-tag tag-conf">Conflito</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">11</td>
+        <td>
+          <div class="ch-title">Fuga de Zurique via CoMEx</div>
+          <div class="ch-brief">Benito fica preso na estação de trem de Zurique, sendo monitorado pelos agentes de Skum. Envia mensagem de texto para Pedro em Virginia House. Pedro abre remotamente um portal na sala de fraldário da estação — primeira operação de resgate a distância. Benito atravessa o portal e chega à Virginia House, encontrando Ovídio. O capítulo prova que o CoMEx é uma ferramenta operacional ativa, não apenas conceitual.</div>
+          <span class="ch-tag tag-conf">Conflito</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">12</td>
+        <td>
+          <div class="ch-title">Genebra — O Banco Pictet e o Jovem Milionário</div>
+          <div class="ch-brief">Pedro e Benito visitam o Banco Pictet em Genebra para organizar a herança financeira que Pedro assumirá. Pedro tem seu primeiro contato com o universo de wealth management e percebe a escala do legado do avô: patentes, investimentos, criptomoedas, participações. O CoMEx é acompanhado de uma imensa fortuna. A responsabilidade se duplica.</div>
+          <span class="ch-tag tag-conf">Conflito</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">13</td>
+        <td>
+          <div class="ch-title">Dubai — Royal Atlantis e o Oriente Médio</div>
+          <div class="ch-brief">Pedro e equipe se hospedam no Royal Atlantis em Dubai. A cidade-laboratório do século XXI serve como aula viva de tecnologia, arquitetura e geopolítica do dinheiro. Pedro usa o CoMEx para visitar a fazenda de queijo da família em São Roque de Minas — um momento de leveza e afeto em meio à seriedade crescente. Jamile, assessora local, integra a rede de apoio da missão.</div>
+          <span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">14</td>
+        <td>
+          <div class="ch-title">Expo Dubai e os Objetivos de Desenvolvimento</div>
+          <div class="ch-brief">Pedro visita a Expo Dubai e tem contato com as principais agendas globais de desenvolvimento sustentável. Ovídio aproveita para ensinar sobre o positivismo de Comte e seus limites. A tensão entre progresso técnico e formação espiritual é explicitada: "O CoMEx pode transportar o homem a qualquer lugar, menos de volta ao paraíso."</div>
+          <span class="ch-tag tag-phil">Filosofia</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">15</td>
+        <td>
+          <div class="ch-title">Thimoty Ray e Shinichi Michizaka — A Dimensão Digital</div>
+          <div class="ch-brief">Pedro conhece Thimoty e Shinichi, especialistas em criptografia e blockchain (SN Enterprises). A cena apresenta o lado digital da proteção do CoMEx: segurança de dados, anonimato, manifesto criptoanarquista. Pedro percebe que a batalha pelo CoMEx se dará também no ciberespaço. Skum possui hackers próprios — Pedro terá que ter os melhores.</div>
+          <span class="ch-tag tag-conf">Conflito</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">16</td>
+        <td>
+          <div class="ch-title">Barcelona — Dom Quixote e a Dualidade do Real</div>
+          <div class="ch-brief">Início do tour pela Espanha em homenagem a Dom Quixote. Pedro e Ovídio percorrem Barcelona, sentindo a tensão entre arquitetura medieval e modernista (Gaudí). Ovídio usa a cidade como metáfora: o mundo é sempre a luta entre sonho e realidade, entre o cavaleiro e o moleiro que ele imagina ser gigante. Pedro começa a questionar se sua percepção de Skum como vilão não é quixotesca.</div>
+          <span class="ch-tag tag-adv">Aventura</span><span class="ch-tag tag-phil">Filosofia</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">17</td>
+        <td>
+          <div class="ch-title">Madrid, Toledo, Granada — A Herança de Cervantes</div>
+          <div class="ch-brief">Continuação do tour: Madrid (Prado, grandiosidade ibérica), Toledo (cidade medieval, batalhas épicas), Granada (Alhambra, cruzamento de culturas). A cada cidade, Ovídio extrai uma lição filosófica diferente. Pedro vai amadurecendo sua compreensão da valentia — não como ausência de medo, mas como ação apesar dele.</div>
+          <span class="ch-tag tag-adv">Aventura</span><span class="ch-tag tag-phil">Filosofia</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">18</td>
+        <td>
+          <div class="ch-title">Sevilha, Salamanca, Valência — Tradição e Progresso</div>
+          <div class="ch-brief">Últimas três paradas do tour espanhol. Sevilha (flamenco, honra, paixão), Salamanca (universidade, debate filosófico), Valência (inovação, modernidade). Em Valência, sob uma árvore na Plaza de la Reina, Pedro interroga Ovídio sobre Skum: vilão ou gigante imaginário? Ovídio responde: "a realidade pode ser ainda pior do que nossa imaginação supõe." O tour encerra com 7 cidades em 7 dias — via CoMEx.</div>
+          <span class="ch-tag tag-adv">Aventura</span><span class="ch-tag tag-phil">Filosofia</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">19</td>
+        <td>
+          <div class="ch-title">O Jovem Marçal e a Preparação Empresarial</div>
+          <div class="ch-brief">Ovídio apresenta Pedro ao jovem Marçal — empresário e treinador de alto nível, ex-aluno do professor. Pedro começa a complementar sua formação filosófica com treinamento em gestão, empreendedorismo e networking. A missão do CoMEx não é apenas espiritual — é também estratégica e comercial. Pedro vai se preparando para o confronto com Skum em múltiplas dimensões.</div>
+          <span class="ch-tag tag-form">Formação</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">20</td>
+        <td>
+          <div class="ch-title">Alcântara — Noel Skum e a Rede de 42.000 Satélites</div>
+          <div class="ch-brief">Pedro chega ao Centro de Lançamento de Alcântara para o programa ElSky-33. Skum aparece em pessoa, carismático e teatral, promovendo o lançamento do 42.000º satélite de sua rede. Publicamente abraça Pedro como o "mais jovem astronauta" — mas em privado lhe cochicha uma ameaça velada. Pedro responde citando Napoleon Hill. Skum sorri surpreso. O duelo começa de fato.</div>
+          <span class="ch-tag tag-conf">Conflito</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="ch-num">21</td>
+        <td>
+          <div class="ch-title">Véspera do Lançamento — ElSky-33</div>
+          <div class="ch-brief">Treinamentos intensivos para a missão espacial. Pedro aprende a se mover em gravidade zero, estuda a cápsula em detalhes, conhece os 5 co-tripulantes. Na véspera do lançamento, em noite livre, Pedro usa o CoMEx para trazer a família secreta a Alcântara. Ovídio recebe uma mensagem de afeto — responde "também o amo" com dedos trêmulos. O volume encerra no limiar da decolagem: Pedro carrega o CoMEx na bolsa, rumo ao espaço.</div>
+          <span class="ch-tag tag-conf">Conflito</span><span class="ch-tag tag-adv">Aventura</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- INDICADORES -->
+  <div class="section-title">Indicadores de Qualidade Narrativa</div>
+  <div class="prog-rows">
+    <div class="prog-row">
+      <div class="prog-label">Consistência de personagens</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:88%"></div></div>
+      <div class="prog-val">88%</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">Densidade de mundo</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:92%"></div></div>
+      <div class="prog-val">92%</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">Progressão de arco do herói</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:75%"></div></div>
+      <div class="prog-val">75%</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">Diálogo e voz autoral</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:85%"></div></div>
+      <div class="prog-val">85%</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">Tensão dramática acumulada</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:70%"></div></div>
+      <div class="prog-val">70%</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">Integração temática (7 Leis)</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:80%"></div></div>
+      <div class="prog-val">80%</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-label">Potencial multiplataforma</div>
+      <div class="prog-bar-bg"><div class="prog-bar" style="width:95%"></div></div>
+      <div class="prog-val">95%</div>
+    </div>
+  </div>
+
+  <!-- NOTA FINAL -->
+  <div class="notice">
+    <div class="notice-title">Nota do Diagnóstico</div>
+    <p>Este relatório foi gerado a partir da análise dos 21 capítulos do manuscrito <em>Pedro Rocha v2.txt</em> enviado ao repositório StoriaForge. O arquivo complementar <em>Relatório dos 5 Especialistas</em> (SFBS_Especialistas_PedroRocha.html) contém as análises aprofundadas por área: Análise Literária, Arquitetura de Mundos, Psicologia de Personagens, Direção Visual e Estratégia Editorial.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-logo">StoriaForge</div>
+  <div class="f-sub">Building System · storiaforge.com · Diagnóstico SFBS Automático</div>
+</div>
+
+</body>
+</html>

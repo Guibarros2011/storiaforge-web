@@ -2,7 +2,9 @@
 
 [Site principal](https://www.storiaforge.com/) · [Ateliers](https://www.storiaforge.com/ateliers/) · [Inventário e subdomínios](docs/mapa.md) · [Operação e reversão](docs/publicacao.md)
 
-Este é o repositório do site principal. A pasta `public/` contém os arquivos servidos diretamente pelo Cloudflare Pages. O HTML, o CSS e o JavaScript funcionam sem compilação, sem acesso ao OneDrive e sem instalar dependências no servidor.
+Este repositório centraliza o portal, os projetos e os serviços. Consulte o [guia de publicação por subdomínio](docs/servicos.md) e o [catálogo de destinos](sites.json).
+
+Para o portal, a pasta `public/` contém os arquivos servidos diretamente pelo Cloudflare Pages. O HTML, o CSS e o JavaScript funcionam sem compilação, sem acesso ao OneDrive e sem instalar dependências no servidor.
 
 ## Começar em uma nova sessão
 
@@ -14,4 +16,4 @@ Este é o repositório do site principal. A pasta `public/` contém os arquivos 
 
 Este repositório é público. Mantenha fora dele manuscritos privados, históricos de trabalho, backups, dados pessoais, credenciais e exportações de sessões. Os conteúdos divulgados no Caderno e no pack são as edições públicas.
 
-A integração preserva os dois commits locais de Via Crucis e a base de produção de 23/12/2026. Os outros projetos continuam com implantações próprias.
+A integração preserva os dois commits locais de Via Crucis e a base de produção de 23/12/2026. Os projetos em projetos/, ateliers/ e servicos/ têm implantação independente. Para manter as rotas antigas, alguns projetos compartilham suas fontes com public/.

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SFBS · Diagnóstico — Edmund Puzzle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --gold: #C8A96E;
+    --gold-dim: #8B6914;
+    --gold-glow: rgba(200,169,110,0.15);
+    --text: #E8E2D9;
+    --muted: #888;
+    --ok: #4CAF50;
+    --warn: #FF9800;
+    --err: #F44336;
+    --blue: #42A5F5;
+    --purple: #CE93D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Josefin Sans', sans-serif; font-size: 14px; line-height: 1.7; }
+
+  /* HEADER */
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 36px 56px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .header-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .header-brand .sub { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .header-meta { text-align: right; }
+  .header-meta .proj { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--text); line-height: 1.2; }
+  .header-meta .type { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+  .header-meta .date { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+
+  /* RIBBON */
+  .ribbon { background: linear-gradient(90deg, var(--gold-dim), var(--gold) 50%, var(--gold-dim)); color: #0D0D0D; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; text-align: center; padding: 9px; font-weight: 600; }
+
+  /* LAYOUT */
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  /* SECTION TITLE */
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin: 52px 0 22px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .section-title::before { content: '⚓'; font-size: 11px; opacity: 0.6; }
+  .section-title:first-child { margin-top: 0; }
+
+  /* OVERVIEW */
+  .overview { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 28px 32px; border-radius: 2px; margin-bottom: 36px; }
+  .overview p { color: var(--text); font-size: 14.5px; line-height: 1.95; margin-bottom: 14px; }
+  .overview p:last-child { margin-bottom: 0; }
+  .overview em { color: var(--gold); font-style: italic; }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 36px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); padding: 20px 16px; border-radius: 2px; text-align: center; transition: border-color 0.2s; }
+  .stat:hover { border-color: var(--gold-dim); }
+  .stat .val { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); font-weight: 300; line-height: 1; }
+  .stat .lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px; }
+
+  /* FRUTOS TABLE */
+  .frutos-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  .frutos-table th { text-align: left; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 10px 16px; border-bottom: 1px solid var(--border); font-weight: 400; }
+  .frutos-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
+  .frutos-table tr:last-child td { border-bottom: none; }
+  .frutos-table tr:hover td { background: var(--surface2); }
+  .fruto-name { font-weight: 600; letter-spacing: 0.3px; margin-bottom: 4px; }
+  .fruto-desc { color: #aaa; font-size: 12.5px; line-height: 1.65; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 1px; white-space: nowrap; }
+  .badge-ok { background: rgba(76,175,80,0.1); color: #4CAF50; border: 1px solid #2e7d32; }
+  .badge-warn { background: rgba(255,152,0,0.1); color: #FF9800; border: 1px solid #e65100; }
+  .badge-err { background: rgba(244,67,54,0.1); color: #EF5350; border: 1px solid #c62828; }
+  .badge-ok::before { content: '✅'; font-size: 9px; }
+  .badge-warn::before { content: '⚠️'; font-size: 9px; }
+  .badge-err::before { content: '❌'; font-size: 9px; }
+
+  /* SCORE BAR */
+  .score-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .score-total { background: var(--surface); border: 1px solid var(--gold-dim); padding: 20px 32px; border-radius: 2px; text-align: center; }
+  .score-total .sv { font-family: 'Cormorant Garamond', serif; font-size: 56px; color: var(--gold); font-weight: 300; line-height: 1; }
+  .score-total .sl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+
+  /* GRAU CARDS */
+  .grau-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 8px; }
+  .grau-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); padding: 18px 20px; border-radius: 2px; }
+  .grau-card .gc-num { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .grau-card .gc-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .grau-card .gc-desc { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+
+  /* PERGUNTAS */
+  .pergunta-block { background: var(--surface); border: 1px solid var(--border); padding: 22px 26px; border-radius: 2px; margin-bottom: 12px; position: relative; }
+  .pergunta-block::before { content: attr(data-num); position: absolute; top: 18px; right: 20px; font-family: 'Cormorant Garamond', serif; font-size: 40px; color: var(--gold-dim); font-weight: 300; line-height: 1; opacity: 0.4; }
+  .pergunta-block .pq-label { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .pergunta-block .pq-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text); line-height: 1.5; }
+  .pergunta-block .pq-body { font-size: 13px; color: #bbb; line-height: 1.75; }
+
+  /* CONVITE */
+  .convite { background: linear-gradient(135deg, rgba(200,169,110,0.06) 0%, rgba(200,169,110,0.02) 100%); border: 1px solid var(--gold-dim); padding: 32px; border-radius: 2px; margin-top: 8px; }
+  .convite .cv-label { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+  .convite .cv-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--text); margin-bottom: 16px; font-weight: 400; font-style: italic; }
+  .convite p { font-size: 13.5px; color: #bbb; line-height: 1.85; margin-bottom: 12px; }
+  .convite p:last-child { margin-bottom: 0; }
+  .convite strong { color: var(--gold); font-weight: 600; }
+
+  /* NOTICE */
+  .notice { background: rgba(200,169,110,0.05); border: 1px solid var(--gold-dim); padding: 18px 22px; border-radius: 2px; margin-top: 36px; }
+  .notice .nt { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .notice p { font-size: 13px; color: #bbb; line-height: 1.8; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); margin-top: 64px; }
+  .footer .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .footer .f-sub { font-size: 9px; color: var(--muted); margin-top: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    .header { flex-direction: column; padding: 24px 20px 18px; }
+    .header-meta { text-align: left; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .grau-grid { grid-template-columns: 1fr; }
+    .main { padding: 28px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="logo">StoriaForge</div>
+    <div class="sub">Building System · SFBS</div>
+  </div>
+  <div class="header-meta">
+    <div class="proj">Edmund Puzzle</div>
+    <div class="type">Aventura Espiritual · VR/XR · Guerra Sobrenatural</div>
+    <div class="date">Diagnóstico SFBS v2 · Abril 2026 · Adriano Barros Gilberti</div>
+  </div>
+</div>
+
+<div class="ribbon">Relatório 1 · Diagnóstico SFBS · Cobertura dos 11 Frutos + Grau Canônico + Perguntas Urgentes</div>
+
+<div class="main">
+
+  <div class="section-title">O Que Entendemos</div>
+  <div class="overview">
+    <p><em>Edmund Puzzle</em> é um universo narrativo transmídia de aventura espiritual em VR/XR, concebido por Adriano Barros Gilberti, estruturado em torno de Edmund Puzzle — investigador de 45 anos especialista em artes sacras — convocado por Mr. Moore para recuperar relíquias cristãs roubadas. A missão o leva a atravessar dimensões temporais e a enfrentar os <em>Seres das Sombras</em>, forças que tentam apagar a continuidade sagrada da história humana.</p>
+    <p>O projeto compreende dois títulos interligados: <em>Edmund Puzzle and the Mystery of the Sacred Relics</em> (jogo principal VR, 10 cenários históricos) e <em>Beth Puzzle: Unraveling the Final Words</em> (narrativa paralela de resgate e conversão). A estrutura implícita é a Via Crucis — 10 estações de provação e restauração — com ancoragem bíblica que opera como mecânica, não como decoração.</p>
+    <p>O diferencial central do projeto: a fé não é cenário — é mecânica. Passagens bíblicas como health restore, portão estreito como escolha de gameplay, "Tetelestai" como comando de restauração total. Nenhum jogo cristão conhecido faz isso com esta coerência.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="val">2</div><div class="lbl">Títulos</div></div>
+    <div class="stat"><div class="val">10</div><div class="lbl">Cenários / Eras</div></div>
+    <div class="stat"><div class="val">3</div><div class="lbl">Protagonistas</div></div>
+    <div class="stat"><div class="val">7.0</div><div class="lbl">Score SFBS /10</div></div>
+  </div>
+
+  <div class="section-title">Cobertura dos 11 Frutos</div>
+  <table class="frutos-table">
+    <thead>
+      <tr>
+        <th style="width:44px">#</th>
+        <th style="width:160px">Fruto</th>
+        <th style="width:100px">Status</th>
+        <th>Diagnóstico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">01</td>
+        <td><div class="fruto-name">Mapa do Mundo</div></td>
+        <td><span class="badge badge-ok">Coberto</span></td>
+        <td><div class="fruto-desc">10 cenários temporais definidos e visualmente distintos. Beth adiciona Biblioteca dos Sonhos, Catacumbas e Japão. A diversidade de eras é o maior ativo visual do projeto. Falta: cartografia das relações entre cenários no espaço-tempo dimensional.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">02</td>
+        <td><div class="fruto-name">Sistema Político</div></td>
+        <td><span class="badge badge-warn">Parcial</span></td>
+        <td><div class="fruto-desc">Organização OLD/Moore implícita mas não sistematizada. Revolução de 1917 como âncora histórica. Falta: hierarquia dos Seres das Sombras, estrutura da OLD (membros, financiamento, quem sabe do Vazio Profundo).</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">03</td>
+        <td><div class="fruto-name">Fatos Históricos</div></td>
+        <td><span class="badge badge-ok">Coberto</span></td>
+        <td><div class="fruto-desc">Fundamentação sólida. 1917 como ponto de inflexão explicitamente referenciado. Tese de que o século XX foi o mais sangrento como reflexo de corrupção espiritual sistêmica. Falta: especificidade do período exato em cada era.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">04</td>
+        <td><div class="fruto-name">Cultura</div></td>
+        <td><span class="badge badge-ok">Coberto</span></td>
+        <td><div class="fruto-desc">Beth no Japão usa tecnologia corrompida (Tamagotchis, nano-robôs) com leitura cultural sofisticada. Catacumbas têm lógica arqueológica. Falta: aliados culturais nomeados em cada era — um guia egípcio, um cavaleiro medieval, um bandoleiro convertido.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">05</td>
+        <td><div class="fruto-name">Magia e Tecnologia</div></td>
+        <td><span class="badge badge-ok">Coberto</span></td>
+        <td><div class="fruto-desc">Sistema bem estruturado: Água Sagrada (percepção), Relógio (controle temporal), Ampulheta (vitalidade espiritual), Projetor de Pedra Consagrada, Funda de Beth. Falta: regras exatas da barra de ampulheta e justificativa narrativa para o respawn.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">06</td>
+        <td><div class="fruto-name">Seres Fantásticos</div></td>
+        <td><span class="badge badge-warn">Parcial</span></td>
+        <td><div class="fruto-desc">Taxonomia parcial de inimigos em Beth. Seres das Sombras como categoria presente. Falta: descrição física dos Seres, hierarquia entre inimigos menores e os de topo, inimigos específicos dos 10 cenários de Edmund.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">07</td>
+        <td><div class="fruto-name">Economia</div></td>
+        <td><span class="badge badge-err">Lacuna Total</span></td>
+        <td><div class="fruto-desc">Zero referência. Como Edmund financia investigações? Como Beth é remunerada? Os cristais temporais de upgrade têm origem narrativa? Não é necessário sistema elaborado — uma linha de plausibilidade é suficiente.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">08</td>
+        <td><div class="fruto-name">Língua e Cultura</div></td>
+        <td><span class="badge badge-warn">Parcial</span></td>
+        <td><div class="fruto-desc">Edmund ora em aramaico (YHWH). "Tetelestai" como restore total. Conceito de Deus comunicando através da respiração. Falta: como Edmund se comunica em eras não-modernas? Dom de línguas via cálice seria solução teologicamente coerente.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">09</td>
+        <td><div class="fruto-name">Mitologia</div></td>
+        <td><span class="badge badge-ok">Coberto</span></td>
+        <td><div class="fruto-desc">Base bíblica sólida. Via Crucis implícita, Vazio Profundo como espaço de guerra espiritual (Ef 6:12), relíquias como âncoras divinas. Falta: mitologia própria do Vazio Profundo — quem o criou, história anterior a Edmund, vestígios de outros presos.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">10</td>
+        <td><div class="fruto-name">Personagens</div></td>
+        <td><span class="badge badge-warn">Parcial</span></td>
+        <td><div class="fruto-desc">Edmund e Beth com personalidades nítidas. Mr. Moore com presença marcante mas subdesenvolvida. Seres das Sombras são forças, não personagens. Falta: backstory da separação entre os irmãos, personagens de apoio por era.</div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300">11</td>
+        <td><div class="fruto-name">Narrativa e Trama</div></td>
+        <td><span class="badge badge-warn">Parcial</span></td>
+        <td><div class="fruto-desc">Estrutura de Edmund clara (10 puzzles). Arco de Beth bem definido (resgate + conversão). Falta: ponto de convergência narrativa entre os dois títulos, conexão causal entre os cenários de Edmund, resolução do Vazio Profundo.</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">O Que É Grau I — Imutável</div>
+  <div class="grau-grid">
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 01</div>
+      <div class="gc-title">Fundação bíblica e propósito evangelístico</div>
+      <div class="gc-desc">O projeto é estruturalmente inseparável do Evangelho. As relíquias não são MacGuffins — são âncoras da presença divina na história. Alterar isso destrói a razão de ser do universo.</div>
+    </div>
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 02</div>
+      <div class="gc-title">Edmund como protagonista de 45 anos com voz específica</div>
+      <div class="gc-desc">Investigador maduro, não herói jovem genérico. A voz narrativa em primeira pessoa com humor seco e fé inabalável é o diferencial mais original do projeto e não deve ser diluída.</div>
+    </div>
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 03</div>
+      <div class="gc-title">O Vazio Profundo como cosmologia central</div>
+      <div class="gc-desc">O espaço interdimensional de guerra espiritual é a invenção mais original do universo e sustenta toda a mecânica temporal. Sem ele, os dois títulos perdem a conexão.</div>
+    </div>
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 04</div>
+      <div class="gc-title">O relógio de bolso paterno</div>
+      <div class="gc-desc">Conecta herança familiar, mecânica temporal e arco emocional. Sua destruição no Capítulo 1 é o gancho narrativo mais eficaz. Sua ausência deve criar consequências progressivas.</div>
+    </div>
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 05</div>
+      <div class="gc-title">A Via Crucis como estrutura implícita</div>
+      <div class="gc-desc">10 cenários como estações de provação e restauração. Confere coerência espiritual que transcende o gameplay. Não precisa ser explicitada ao jogador — mas deve governar o design.</div>
+    </div>
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 06</div>
+      <div class="gc-title">Beth como narrativa de conversão — não spin-off</div>
+      <div class="gc-desc">O arco de redenção humana de Beth espelha a missão cósmica de Edmund. Tratá-la como produto secundário destrói a simetria que dá ao universo sua profundidade.</div>
+    </div>
+    <div class="grau-card">
+      <div class="gc-num">Grau I · 07</div>
+      <div class="gc-title">VR como experiência encarnada da fé</div>
+      <div class="gc-desc">O projeto foi concebido para que o jogador habite os cenários, não apenas os veja. Isso é intenção de design irredutível — qualquer versão alternativa deve honrar esse princípio.</div>
+    </div>
+    <div class="grau-card" style="border-left-color:transparent;background:transparent;"></div>
+  </div>
+
+  <div class="section-title">As Três Perguntas Mais Urgentes</div>
+
+  <div class="pergunta-block" data-num="1">
+    <div class="pq-label">Pergunta Urgente · 01</div>
+    <div class="pq-title">O que o relógio destruído desencadeia — e o que o substitui?</div>
+    <div class="pq-body">O relógio tinha "qualidades especiais" para tirar Edmund da cela. Destruído, o que resta? Se a recuperação das relíquias é o caminho, isso precisa ser explicitado como mecânica — cada relíquia restaurada é uma chave que desestabiliza o Vazio Profundo. Esta é a questão mais urgente: sem resposta, a narrativa não tem resolução.</div>
+  </div>
+
+  <div class="pergunta-block" data-num="2">
+    <div class="pq-label">Pergunta Urgente · 02</div>
+    <div class="pq-title">Qual é a natureza e hierarquia dos Seres das Sombras?</div>
+    <div class="pq-body">Referidos como forças que "batem pela proeminência nas frestas tangíveis do real" — definição poética mas vaga. Existem tipos diferentes? Há um antagonista central nomeado? O que ganham com o apagamento das relíquias? A ausência enfraquece todos os momentos de conflito do projeto.</div>
+  </div>
+
+  <div class="pergunta-block" data-num="3">
+    <div class="pq-label">Pergunta Urgente · 03</div>
+    <div class="pq-title">O que acontece quando todas as relíquias são restauradas?</div>
+    <div class="pq-body">Qual é o quadro completo — quantas relíquias, qual sua sequência intencional, e qual transformação ocorre ao completar a missão? A relíquia final na Escada de Jacó é a síntese das demais? Sem esta resposta, o arco de Edmund não tem clímax definido.</div>
+  </div>
+
+  <div class="section-title">Convite Criativo</div>
+  <div class="convite">
+    <div class="cv-label">Convite · Grau III · Proposta</div>
+    <div class="cv-title">O Aramaico como Código do Universo</div>
+    <p>Um detalhe aparentemente pequeno revela uma camada inesperada: Edmund ora em aramaico, a língua de Jesus histórico. "Tetelestai" aparece como gatilho de restauração. O projeto está, sem explicitar, construindo uma <strong>linguagem sagrada que atravessa as eras</strong>.</p>
+    <p>Isso sugere uma direção poderosa: <strong>o que os Seres das Sombras realmente tentam destruir não são objetos — é a linguagem.</strong> Cada relíquia carrega inscrita uma frase em aramaico que conecta o divino ao temporal. Restaurar a relíquia é restaurar a palavra. Edmund, com seu conhecimento de aramaico, é o único que consegue ler o que cada relíquia diz.</p>
+    <p>E o que elas dizem, juntas, pode ser a sentença completa de <strong>Gênesis 1:1 — "No princípio era o Verbo"</strong> — a frase que abre o Intróito do jogo. Esta arquitetura já está lá, esperando ser nomeada.</p>
+  </div>
+
+  <div class="notice">
+    <div class="nt">Nota do Diagnóstico</div>
+    <p>Este relatório foi gerado com base nos 5 capítulos narrativos de <em>Edmund e as Relíquias Perdidas</em>, roteiro completo de <em>Edmund Puzzle and the Mystery of the Sacred Relics</em>, GDD de <em>Beth Puzzle: Unraveling the Final Words</em>, e assets visuais do Universo Edmund. Versão 2 — revisão completa com acesso integral ao material.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-logo">StoriaForge</div>
+  <div class="f-sub">Building System · storiaforge.com · Diagnóstico SFBS · Edmund Puzzle · Abril 2026</div>
+</div>
+
+</body>
+</html>

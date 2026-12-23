@@ -1,0 +1,67 @@
+{
+  "pedrorocha": {
+    "pages": "storiaforge-pedrorocha",
+    "root": "projetos/pedrorocha",
+    "source": "304308b + produção"
+  },
+  "aco": {
+    "pages": "storiaforge-cap1",
+    "root": "projetos/aco",
+    "source": "5c08f81"
+  },
+  "edmundpuzzle": {
+    "pages": "storiaforge-edmundpuzzle",
+    "root": "projetos/edmundpuzzle",
+    "source": "cbb3ef9"
+  },
+  "cordel": {
+    "pages": "cordeldanatureza",
+    "root": "projetos/cordel",
+    "source": "4334305f"
+  },
+  "akvon": {
+    "pages": "cruzadadosoceanoscap1",
+    "root": "projetos/akvon",
+    "source": "45e43199"
+  },
+  "admin": {
+    "pages": "daurora",
+    "root": "servicos/admin",
+    "source": "55a55bf + revisão local"
+  },
+  "entrevista": {
+    "pages": "daurora-luminavio",
+    "root": "servicos/entrevista",
+    "source": "543695c"
+  },
+  "forge": {
+    "pages": "storiaforge-forge",
+    "root": "servicos/forge",
+    "source": "e33be70"
+  },
+  "caleb": {
+    "pages": "storiaforge-caleb",
+    "root": "projetos/caleb",
+    "source": "public/caleb"
+  },
+  "viacrucis": {
+    "pages": "storiaforge-viacrucis",
+    "root": "projetos/viacrucis",
+    "source": "public/via-crucis"
+  },
+  "boanova": {
+    "pages": "storiaforge-boanova",
+    "root": "projetos/boanova",
+    "source": "public/boa-nova"
+  },
+  "ateliers": {
+    "pages": "storiaforge-ateliers",
+    "root": "ateliers",
+    "source": "public/ateliers"
+  },
+  "bvl": {
+    "pages": "storiaforge-bvl",
+    "root": "projetos/bvl",
+    "source": "https://bvl-plataforma-v1.web.app/sementes/cadastro/"
+  }
+}

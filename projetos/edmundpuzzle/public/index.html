@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edmund Puzzle — and the Mystery of the Sacred Relics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400&family=MedievalSharp&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A96E;
+    --gold-light: #E8D5A3;
+    --gold-dim: rgba(200,169,110,0.4);
+    --ink: #0D0D0D;
+    --parchment: #F5F0E8;
+    --amber: #3D1F00;
+    --amber-deep: #1A0A00;
+    --ember: #8B3A00;
+    --relic: #C4763A;
+    --void: #0A0510;
+    --stone: #1C1410;
+    --muted: rgba(245,240,232,0.55);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--void);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 2rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('/imagens/CAPA_EDMUND_FUNDO.png');
+    background-size: cover; background-position: center;
+    filter: brightness(0.55) saturate(1.2);
+    z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(10,5,16,0.3) 0%, rgba(10,5,16,0.15) 40%, rgba(10,5,16,0.7) 80%, var(--void) 100%),
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(196,118,58,0.08) 0%, transparent 70%);
+    z-index: 1;
+  }
+  .hero-content { position:relative; z-index:2; text-align:center; max-width:960px; }
+
+  .hero-label {
+    font-family:'Josefin Sans', sans-serif; font-weight:100; font-size:0.72rem;
+    letter-spacing:0.4em; color:var(--gold); text-transform:uppercase;
+    margin-bottom:2.5rem; opacity:0; animation:fade-up 1s ease forwards 0.3s;
+  }
+  .hero-title-wrap {
+    opacity:0; animation:fade-up 1s ease forwards 0.5s; margin-bottom:1.5rem;
+  }
+  .hero-title-img {
+    width: 100%; max-width: 860px;
+    filter: drop-shadow(0 4px 32px rgba(196,118,58,0.4));
+  }
+  .hero-subtitle {
+    font-size:clamp(1rem,2.2vw,1.35rem); font-weight:300; line-height:1.75;
+    color:rgba(245,240,232,0.75); max-width:580px; margin:0 auto 2.5rem;
+    opacity:0; animation:fade-up 1s ease forwards 0.8s;
+  }
+  .hero-tag {
+    display:inline-block; font-family:'Josefin Sans',sans-serif; font-size:0.65rem;
+    letter-spacing:0.35em; text-transform:uppercase; color:var(--relic);
+    border:1px solid rgba(196,118,58,0.4); padding:6px 16px; margin-bottom:2rem;
+    opacity:0; animation:fade-up 1s ease forwards 0.65s;
+  }
+  .hero-cta {
+    opacity:0; animation:fade-up 1s ease forwards 1.1s;
+    display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;
+  }
+  .btn-primary {
+    display:inline-block; padding:0.9rem 2.5rem;
+    background:var(--relic); color:var(--parchment);
+    text-decoration:none; font-family:'Josefin Sans',sans-serif;
+    font-weight:300; font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase;
+    transition:all 0.3s; border:1px solid transparent;
+  }
+  .btn-primary:hover { background:var(--gold); color:var(--ink); }
+  .btn-secondary {
+    display:inline-block; padding:0.9rem 2.5rem;
+    border:1px solid rgba(200,169,110,0.35); color:var(--gold);
+    text-decoration:none; font-family:'Josefin Sans',sans-serif;
+    font-weight:300; font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase;
+    transition:all 0.3s;
+  }
+  .btn-secondary:hover { border-color:var(--gold); background:rgba(200,169,110,0.06); }
+
+  .scroll-line-wrap {
+    position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:0.4rem;
+    opacity:0; animation:fade-up 1s ease forwards 1.8s;
+  }
+  .scroll-line {
+    width:1px; height:56px;
+    background:linear-gradient(to bottom, var(--relic), transparent);
+    animation:scroll-pulse 2s ease-in-out infinite;
+  }
+  @keyframes scroll-pulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+  @keyframes fade-up { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ── DIVIDER ── */
+  .divider { width:1px; height:72px; background:linear-gradient(to bottom, transparent, var(--gold-dim), transparent); margin:0 auto; }
+
+  /* ── SECTIONS ── */
+  section, .sec { padding:6rem 2rem; max-width:1100px; margin:0 auto; }
+  .section-label {
+    font-family:'Josefin Sans',sans-serif; font-weight:100; font-size:0.68rem;
+    letter-spacing:0.45em; color:var(--relic); text-transform:uppercase; margin-bottom:1.5rem;
+  }
+  .section-title { font-size:clamp(1.8rem,3.5vw,3rem); font-weight:300; line-height:1.2; margin-bottom:1.5rem; }
+  .section-title em { font-style:italic; color:var(--gold); }
+  .section-body { font-size:1.1rem; line-height:1.95; color:var(--muted); max-width:680px; }
+
+  /* ── STORY GRID ── */
+  .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:center; }
+  .story-quote {
+    border-left:1px solid var(--relic); padding-left:2rem; margin:2.5rem 0;
+    position:relative;
+  }
+  .story-quote p { font-size:1.2rem; font-style:italic; font-weight:300; line-height:1.8; color:var(--gold-light); }
+  .story-quote cite { display:block; margin-top:0.8rem; font-family:'Josefin Sans',sans-serif; font-size:0.65rem; letter-spacing:0.2em; color:rgba(200,169,110,0.5); text-transform:uppercase; font-style:normal; }
+
+  .cover-wrap {
+    position:relative; overflow:hidden;
+    border:1px solid rgba(200,169,110,0.2);
+    box-shadow:0 24px 64px rgba(0,0,0,0.8), 0 0 0 1px rgba(200,169,110,0.06);
+  }
+  .cover-wrap img { width:100%; display:block; transition:transform 0.8s ease; }
+  .cover-wrap:hover img { transform:scale(1.03); }
+
+  /* ── CENÁRIOS ── */
+  .cenarios-bg {
+    background:linear-gradient(180deg, var(--void) 0%, rgba(28,20,16,0.8) 50%, var(--void) 100%);
+    padding:6rem 2rem;
+  }
+  .cenarios-inner { max-width:1100px; margin:0 auto; }
+  .cenarios-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin-top:3.5rem; }
+  .cenario-card {
+    background:rgba(255,255,255,0.02); border:1px solid rgba(200,169,110,0.1);
+    padding:2rem 1.5rem; transition:all 0.4s; position:relative; overflow:hidden;
+  }
+  .cenario-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--relic); transform:scaleX(0); transition:transform 0.4s; }
+  .cenario-card:hover { background:rgba(196,118,58,0.04); border-color:rgba(200,169,110,0.3); }
+  .cenario-card:hover::before { transform:scaleX(1); }
+  .cenario-num { font-family:'Josefin Sans',sans-serif; font-size:0.6rem; letter-spacing:0.3em; color:var(--relic); margin-bottom:0.75rem; }
+  .cenario-name { font-size:1.1rem; font-weight:400; margin-bottom:0.5rem; line-height:1.3; }
+  .cenario-era { font-family:'Josefin Sans',sans-serif; font-size:0.62rem; letter-spacing:0.15em; color:rgba(200,169,110,0.45); text-transform:uppercase; margin-bottom:0.8rem; }
+  .cenario-desc { font-size:0.88rem; color:rgba(245,240,232,0.45); line-height:1.65; }
+
+  /* ── ABYSSAL VOID ── */
+  .void-section {
+    background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(20,0,40,0.9) 0%, var(--void) 70%);
+    padding:6rem 2rem; text-align:center;
+  }
+  .void-inner { max-width:780px; margin:0 auto; }
+  .void-ornament { font-size:3rem; margin-bottom:2rem; opacity:0.4; }
+  .void-title { font-size:clamp(2rem,4vw,3.2rem); font-weight:300; margin-bottom:2rem; }
+  .void-title em { color:var(--relic); font-style:italic; }
+  .void-body { font-size:1.15rem; line-height:1.95; color:var(--muted); margin-bottom:2rem; }
+  .void-quote {
+    border:1px solid rgba(139,58,0,0.3); padding:2rem 2.5rem; margin:2.5rem 0;
+    background:rgba(139,58,0,0.04);
+  }
+  .void-quote p { font-style:italic; font-size:1.2rem; line-height:1.8; color:rgba(245,240,232,0.8); }
+
+  /* ── PERSONAGENS ── */
+  .chars-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .char-card {
+    padding:2.5rem 2rem; border:1px solid rgba(200,169,110,0.1);
+    background:rgba(255,255,255,0.02); transition:all 0.4s;
+  }
+  .char-card:hover { border-color:rgba(200,169,110,0.3); background:rgba(200,169,110,0.03); }
+  .char-icon { width:48px; height:48px; border:1px solid rgba(196,118,58,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:1.5rem; color:var(--relic); }
+  .char-name { font-size:1.5rem; font-weight:400; font-style:italic; margin-bottom:0.3rem; }
+  .char-role { font-family:'Josefin Sans',sans-serif; font-size:0.62rem; letter-spacing:0.25em; color:var(--relic); text-transform:uppercase; margin-bottom:1rem; }
+  .char-desc { font-size:0.9rem; color:var(--muted); line-height:1.8; }
+
+  /* ── JOGOS GRID ── */
+  .jogos-bg { background:rgba(28,20,16,0.5); padding:6rem 2rem; }
+  .jogos-inner { max-width:1100px; margin:0 auto; }
+  .jogos-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:3.5rem; }
+  .jogo-card {
+    padding:3.5rem 3rem; background:rgba(255,255,255,0.02);
+    border:1px solid rgba(200,169,110,0.1); position:relative; overflow:hidden;
+    transition:all 0.4s;
+  }
+  .jogo-card:hover { background:rgba(196,118,58,0.04); border-color:rgba(200,169,110,0.3); }
+  .jogo-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--relic),transparent); transform:scaleX(0); transition:transform 0.5s; }
+  .jogo-card:hover::after { transform:scaleX(1); }
+  .jogo-status { display:inline-flex; align-items:center; gap:8px; font-family:'Josefin Sans',sans-serif; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:1.5rem; }
+  .jogo-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); opacity:0.6; animation:dot-pulse 2s ease-in-out infinite; }
+  @keyframes dot-pulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+  .jogo-title { font-size:clamp(1.5rem,2.5vw,2.2rem); font-weight:400; line-height:1.2; margin-bottom:0.75rem; }
+  .jogo-sub { font-family:'Josefin Sans',sans-serif; font-size:0.72rem; letter-spacing:0.15em; color:var(--relic); text-transform:uppercase; margin-bottom:1.2rem; }
+  .jogo-desc { font-size:0.95rem; line-height:1.8; color:var(--muted); margin-bottom:1.5rem; }
+  .jogo-ghost { position:absolute; right:2rem; bottom:1rem; font-family:'Josefin Sans',sans-serif; font-size:0.6rem; letter-spacing:0.3em; color:rgba(200,169,110,0.08); text-transform:uppercase; pointer-events:none; }
+  .jogo-link { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Josefin Sans',sans-serif; font-size:0.72rem; font-weight:300; letter-spacing:0.2em; text-transform:uppercase; color:var(--relic); text-decoration:none; border:1px solid rgba(196,118,58,0.3); padding:0.6rem 1.4rem; transition:all 0.3s; }
+  .jogo-link:hover { background:rgba(196,118,58,0.08); border-color:var(--relic); color:var(--gold-light); }
+
+  /* ── VÍDEOS ── */
+  .videos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .video-card { display:flex; flex-direction:column; background:rgba(255,255,255,0.02); border:1px solid rgba(200,169,110,0.1); overflow:hidden; transition:all 0.3s; }
+  .video-card:hover { border-color:rgba(200,169,110,0.3); transform:translateY(-3px); }
+  .video-wrap { position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
+  .video-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:rgba(28,20,16,0.8); border-bottom:1px solid rgba(200,169,110,0.1); }
+  .video-placeholder-icon { font-size:2.5rem; opacity:0.3; color:var(--relic); }
+  .video-player { width:100%; height:100%; display:block; object-fit:cover; }
+  .video-meta { padding:1.25rem 1.5rem 1.5rem; display:flex; flex-direction:column; gap:0.6rem; }
+  .video-badge { font-family:'Josefin Sans',sans-serif; font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--relic); background:rgba(196,118,58,0.08); border:1px solid rgba(196,118,58,0.2); padding:2px 10px; display:inline-block; width:fit-content; }
+  .video-title { font-family:'Josefin Sans',sans-serif; font-size:0.82rem; font-weight:400; letter-spacing:0.06em; color:var(--parchment); text-transform:uppercase; line-height:1.4; }
+  .video-desc { font-size:0.9rem; line-height:1.75; color:var(--muted); }
+
+  /* ── SFBS RELATÓRIOS ── */
+  .sfbs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .sfbs-card {
+    display:flex; flex-direction:column; gap:1.25rem; padding:2.5rem;
+    background:rgba(255,255,255,0.02); border:1px solid rgba(200,169,110,0.15);
+    text-decoration:none; color:inherit; transition:all 0.3s; position:relative; overflow:hidden;
+  }
+  .sfbs-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(200,169,110,0.5),transparent); transform:scaleX(0); transition:transform 0.4s ease; }
+  .sfbs-card:hover { border-color:rgba(200,169,110,0.4); background:rgba(200,169,110,0.03); transform:translateY(-4px); }
+  .sfbs-card:hover::before { transform:scaleX(1); }
+  .sfbs-badge { font-family:'Josefin Sans',sans-serif; font-size:0.62rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(200,169,110,0.5); }
+  .sfbs-icon { width:52px; height:52px; border:1px solid rgba(200,169,110,0.2); display:flex; align-items:center; justify-content:center; }
+  .sfbs-title { font-family:'Josefin Sans',sans-serif; font-size:0.9rem; font-weight:400; letter-spacing:0.05em; color:var(--parchment); text-transform:uppercase; }
+  .sfbs-desc { font-size:0.95rem; line-height:1.8; color:var(--muted); flex:1; }
+  .sfbs-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .sfbs-tag { font-family:'Josefin Sans',sans-serif; font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; padding:2px 9px; border:1px solid rgba(200,169,110,0.18); color:rgba(200,169,110,0.55); }
+  .sfbs-link { font-family:'Josefin Sans',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem; transition:gap 0.3s; }
+  .sfbs-card:hover .sfbs-link { gap:1rem; }
+
+  /* ── MISSÃO ── */
+  .missao-section {
+    background:linear-gradient(135deg,rgba(28,20,16,0.8) 0%, rgba(10,5,16,0.9) 100%);
+    border-top:1px solid rgba(200,169,110,0.1); border-bottom:1px solid rgba(200,169,110,0.1);
+    padding:6rem 2rem; text-align:center;
+  }
+  .missao-inner { max-width:800px; margin:0 auto; }
+  .missao-text { font-size:clamp(1.3rem,2.5vw,1.9rem); font-weight:300; font-style:italic; line-height:1.65; color:var(--parchment); }
+  .missao-text em { font-style:normal; color:var(--gold); font-weight:500; }
+  .missao-attr { margin-top:2.5rem; font-family:'Josefin Sans',sans-serif; font-size:0.68rem; letter-spacing:0.3em; color:rgba(200,169,110,0.45); text-transform:uppercase; }
+  .missao-rule { width:48px; height:1px; background:var(--relic); opacity:0.4; margin:2rem auto; }
+
+  /* ── FOOTER ── */
+  footer { padding:3rem 2rem; text-align:center; border-top:1px solid rgba(200,169,110,0.08); }
+  .footer-logo { font-size:1.6rem; font-style:italic; color:var(--gold); margin-bottom:0.75rem; }
+  .footer-sub { font-family:'Josefin Sans',sans-serif; font-size:0.62rem; letter-spacing:0.3em; color:rgba(245,240,232,0.2); text-transform:uppercase; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .story-grid,.chars-grid,.jogos-grid,.sfbs-grid { grid-template-columns:1fr; }
+    .cenarios-grid { grid-template-columns:repeat(2,1fr); }
+    .videos-grid { grid-template-columns:1fr; }
+  }
+  @media(max-width:600px){
+    section,.sec { padding:4rem 1.25rem; }
+    .cenarios-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">StoriaForge · Adriano Barros Gilberti · Aventura Espiritual VR/XR</p>
+    <div class="hero-title-wrap">
+      <img src="/imagens/CAPA_EDMUND.png" alt="Edmund Puzzle and the Mystery of the Sacred Relics" class="hero-title-img">
+    </div>
+    <span class="hero-tag">Livro · Game VR/XR · Guerra Espiritual</span>
+    <p class="hero-subtitle">
+      Investigador de artes sacras. Quarenta e cinco anos. Fé inabalável.<br>
+      Dez eras históricas. Um relógio destruído. E o destino da história cristã nas mãos.
+    </p>
+    <div class="hero-cta">
+      <a href="#historia" class="btn-primary">Entrar na Missão</a>
+      <a href="#relatorios" class="btn-secondary">Ver Análise SFBS</a>
+    </div>
+  </div>
+  <div class="scroll-line-wrap"><div class="scroll-line"></div></div>
+</section>
+
+<!-- A HISTÓRIA -->
+<section id="historia" style="padding-top:7rem;">
+  <div class="story-grid reveal">
+    <div>
+      <p class="section-label">A Narrativa</p>
+      <h2 class="section-title">Uma missão que atravessa<br><em>o tempo e a eternidade</em></h2>
+      <p class="section-body">Edmund Puzzle, investigador especializado em artes sacras, é convocado pelo misterioso Mr. Moore para recuperar relíquias cristãs roubadas de museus ao redor do mundo. A missão o leva a atravessar dimensões temporais e a enfrentar os <em style="color:var(--relic)">Seres das Sombras</em> — forças que tentam apagar a continuidade sagrada da história humana.</p>
+      <div class="story-quote">
+        <p>"Provavelmente, ainda estava sob as leis do Vazio Profundo, um lugar entre mundos, donde forças sobrenaturais batalhavam para encontrar destaque nas frestas tangíveis do mundo real."</p>
+        <cite>— Edmund Puzzle, Capítulo 1</cite>
+      </div>
+      <p class="section-body">O que começa como uma investigação revela-se uma batalha cósmica. Edmund não caça relíquias abstratas — ele restaura a memória espiritual que o totalitarismo do século XX tentou destruir.</p>
+    </div>
+    <div class="cover-wrap">
+      <img src="/imagens/CAPA_EDMUND.png" alt="Edmund Puzzle — and the Mystery of the Sacred Relics">
+    </div>
+  </div>
+</section>
+
+<div style="padding:1rem 0;"><div class="divider"></div></div>
+
+<!-- JOGO + LIVRO -->
+<div class="jogos-bg">
+  <div class="jogos-inner">
+    <p class="section-label" style="text-align:center;">O Universo Edmund</p>
+    <h2 class="section-title" style="text-align:center;max-width:640px;margin:0 auto 0.5rem;">Dois títulos. <em>Uma guerra espiritual.</em></h2>
+    <p style="text-align:center;font-size:1rem;color:var(--muted);max-width:520px;margin:0 auto;padding-bottom:0rem;">O universo Edmund nasce como game VR/XR e se expande para a literatura — cada formato revelando uma camada diferente da mesma missão.</p>
+    <div class="jogos-grid reveal">
+      <div class="jogo-card">
+        <div class="jogo-ghost">VR · GAME</div>
+        <div class="jogo-status"><span class="jogo-dot"></span>Em desenvolvimento · Game Principal</div>
+        <h3 class="jogo-title">Edmund Puzzle and the Mystery of the Sacred Relics</h3>
+        <p class="jogo-sub">Game VR/XR · 10 cenários históricos</p>
+        <p class="jogo-desc">Edmund viaja por dez eras históricas recuperando relíquias fragmentadas roubadas pelos Seres das Sombras. Cada puzzle reconstituído é uma palavra restaurada — e cada palavra é um elo da corrente que une o divino ao temporal. A fé aqui não é cenário: é mecânica de jogo.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem;">
+          <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:2px 10px;border:1px solid rgba(196,118,58,0.25);color:rgba(196,118,58,0.6);">VR/XR</span>
+          <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:2px 10px;border:1px solid rgba(196,118,58,0.25);color:rgba(196,118,58,0.6);">10 Eras Históricas</span>
+          <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:2px 10px;border:1px solid rgba(196,118,58,0.25);color:rgba(196,118,58,0.6);">Guerra Espiritual</span>
+        </div>
+        <a href="https://www.fishjourneyxr.com/edmund-puzzle" target="_blank" class="jogo-link">Ver o Game → FishJourneyXR <span style="font-size:0.8em;opacity:0.6;">↗</span></a>
+      </div>
+      <div class="jogo-card">
+        <div class="jogo-ghost">PLAT · GAME</div>
+        <div class="jogo-status"><span class="jogo-dot"></span>Em desenvolvimento · Narrativa Paralela</div>
+        <h3 class="jogo-title">Beth Puzzle: Unraveling the Final Words</h3>
+        <p class="jogo-sub">Plataformer · Narrativa de conversão</p>
+        <p class="jogo-desc">Beth, irmã de Edmund, é convocada para resgatá-lo do Vazio Profundo. Materialista e com ética situacional, ela percorre Catacumbas Romanas, o Japão contemporâneo e a Biblioteca dos Sonhos — enquanto passagens bíblicas emergem organicamente como espelhos de suas contradições. O arco de redenção mais sofisticado do universo.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:2px 10px;border:1px solid rgba(196,118,58,0.25);color:rgba(196,118,58,0.6);">Plataformer</span>
+          <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:2px 10px;border:1px solid rgba(196,118,58,0.25);color:rgba(196,118,58,0.6);">Conversão</span>
+          <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:2px 10px;border:1px solid rgba(196,118,58,0.25);color:rgba(196,118,58,0.6);">Narrativa Paralela</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OS 10 CENÁRIOS -->
+<div class="cenarios-bg">
+  <div class="cenarios-inner">
+    <p class="section-label">A Missão de Edmund</p>
+    <h2 class="section-title" style="text-align:left;max-width:600px;">Dez eras. <em>Dez relíquias.</em><br>Uma sentença restaurada.</h2>
+    <p class="section-body" style="margin-bottom:0;">Em cada era, uma relíquia fragmentada. Em cada relíquia, uma palavra em aramaico. Juntas, a sentença de Gênesis 1:1 — <em style="color:var(--relic)">"No princípio era o Verbo"</em> — a frase que abre o Intróito do jogo.</p>
+    <div class="cenarios-grid reveal">
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 01</div>
+        <div class="cenario-name">O Museu</div>
+        <div class="cenario-era">Contemporâneo</div>
+        <p class="cenario-desc">O início. A convocação de Mr. Moore. A água sagrada do cálice. A queda para o Vazio Profundo.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 02</div>
+        <div class="cenario-name">O Egito Antigo</div>
+        <div class="cenario-era">Era Faraônica</div>
+        <p class="cenario-desc">Primeira relíquia. As areias do Nilo como palco de uma verdade mais antiga que qualquer faraó.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 03</div>
+        <div class="cenario-name">Ponte Medieval</div>
+        <div class="cenario-era">Cristandade Medieval</div>
+        <p class="cenario-desc">A Europa cristã como campo de batalha. Cavaleiros e sombras disputam cada pedra das catedrais.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 04</div>
+        <div class="cenario-name">O Velho Oeste</div>
+        <div class="cenario-era">Séc. XIX · Américas</div>
+        <p class="cenario-desc">Pioneirismo e fé. Onde a fronteira entre civilização e caos espelha a fronteira espiritual.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 05</div>
+        <div class="cenario-name">Caverna Futurista</div>
+        <div class="cenario-era">Era Distante</div>
+        <p class="cenario-desc">Tecnologia a serviço do apagamento. O futuro como o mais perigoso campo de batalha do passado.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 06</div>
+        <div class="cenario-name">Árvore Seca</div>
+        <div class="cenario-era">Limiar Espiritual</div>
+        <p class="cenario-desc">Onde a vida e a morte se encontram. A relíquia mais silenciosa — e a mais poderosa.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 07</div>
+        <div class="cenario-name">Montanha e Baú</div>
+        <div class="cenario-era">Alta Altitude</div>
+        <p class="cenario-desc">Tradições alpinas como guardiãs do sagrado. O que sobreviveu escondido nas alturas.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 08</div>
+        <div class="cenario-name">Cadeia / Vazio</div>
+        <div class="cenario-era">Vazio Profundo</div>
+        <p class="cenario-desc">A cela de Edmund. O paradoxo de alta tecnologia aprisionando o sagrado. O coração da missão.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 09</div>
+        <div class="cenario-name">Escritório do Sr. Moore</div>
+        <div class="cenario-era">Contemporâneo</div>
+        <p class="cenario-desc">A organização OLD. A silhueta de Moore. O poder de quem conhece mais do que revela.</p>
+      </div>
+      <div class="cenario-card">
+        <div class="cenario-num">Cenário 10</div>
+        <div class="cenario-name">Escada de Jacó</div>
+        <div class="cenario-era">Gênesis 28</div>
+        <p class="cenario-desc">A visão do divino conectando céu e terra. A relíquia final. A sentença completa. O fim da missão.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABYSSAL VOID -->
+<div class="void-section">
+  <div class="void-inner reveal">
+    <div class="void-ornament">☩</div>
+    <p class="section-label" style="color:rgba(196,118,58,0.7);">O Antagonista</p>
+    <h2 class="void-title">Abyssal Void — <em>a fome eterna</em></h2>
+    <p class="void-body">Um ser de mais de quatro metros, amorfo e de face indefinida. Ora com múltiplos olhos amarelados, ora com feições antropomórficas e dentes afiados. Movimento deslizante entre uma nuvem espessa, surgindo onde a dor se manifesta. Gerado pelas ações irresponsáveis do coletivismo imaturo — e programado para aumentar a dor como fonte de nutrição.</p>
+    <div class="void-quote">
+      <p>"Das pequenas mentiras, do olhar cortante de inveja, dos desvios maldosos do dinheiro público nas mãos de agentes avaros... em tudo ele está lá! Sempre aumentando e reforçando as ações negativas humanas."</p>
+    </div>
+    <p class="void-body">O que Abyssal Void descobriu ser mais forte do que ele? Um menino de dez anos. Mas a resposta real não está no que ele teme — está no que ele quer apagar. A linguagem. O Verbo. A continuidade divina gravada em cada relíquia que Edmund persegue.</p>
+  </div>
+</div>
+
+<!-- PERSONAGENS -->
+<section>
+  <p class="section-label">Os Personagens</p>
+  <h2 class="section-title">Arquétipos que <em>habitam</em><br>o universo Edmund</h2>
+  <div class="chars-grid reveal">
+    <div class="char-card">
+      <div class="char-icon">✝</div>
+      <div class="char-name">Edmund Puzzle</div>
+      <div class="char-role">O Investigador · O Narrador · O Guardião</div>
+      <p class="char-desc">45 anos. Especialista em artes sacras. Fé inabalável operada em contexto de perigo extremo. Narrador em primeira pessoa com humor seco e escala filosófica única. Conhecimento de aramaico. Herdeiro do relógio paterno — o artefato que controlava sua navegação temporal, agora destruído.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-icon">⚖</div>
+      <div class="char-name">Beth Puzzle</div>
+      <div class="char-role">A Irmã · A Negociadora · A Convertida</div>
+      <p class="char-desc">Irmã de Edmund. Negociadora de arte em zonas cinzentas — com ética situacional e vida confortável. Separada de Edmund por diferença de valores. Convocada para resgatá-lo do Vazio Profundo, ela percorre um arco de conversão que é o coração emocional do universo inteiro.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-icon">◈</div>
+      <div class="char-name">Mr. Moore</div>
+      <div class="char-role">O Superior · O Misterioso · O Arquiteto</div>
+      <p class="char-desc">Superior hierárquico de Edmund. Aparece sempre em silhueta — nunca completamente revelado. Arquiteto da missão e membro da organização secreta OLD, guardiã do sagrado através das eras. Sua natureza real — humana, angélica ou alegórica — é a pergunta que atravessa todo o universo.</p>
+    </div>
+  </div>
+</section>
+
+<div style="padding:1rem 0;"><div class="divider"></div></div>
+
+<!-- VÍDEOS -->
+<section>
+  <p class="section-label">Apresentações em Vídeo</p>
+  <h2 class="section-title" style="text-align:center;max-width:640px;margin:0 auto 1rem;">O universo Edmund<br><em>em movimento.</em></h2>
+  <p style="text-align:center;font-size:1rem;color:var(--muted);max-width:500px;margin:0 auto 3rem;">Vídeos de apresentação para diferentes públicos. Cada perspectiva revela uma camada diferente do projeto.</p>
+  <div class="videos-grid reveal">
+    <div class="video-card">
+      <div class="video-wrap">
+        <div class="video-placeholder"><div class="video-placeholder-icon">▶</div></div>
+        <!-- <video controls preload="none" poster="/imagens/CAPA_EDMUND_FUNDO.png" class="video-player">
+          <source src="[URL_VIDEO_1]" type="video/mp4">
+        </video> -->
+      </div>
+      <div class="video-meta">
+        <div class="video-badge">Para Jogadores</div>
+        <div class="video-title">Edmund Puzzle — A Missão</div>
+        <p class="video-desc">Apresentação do jogo, da história e do universo Edmund para quem está descobrindo a saga pela primeira vez.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-wrap">
+        <div class="video-placeholder"><div class="video-placeholder-icon">▶</div></div>
+      </div>
+      <div class="video-meta">
+        <div class="video-badge">Para Parceiros</div>
+        <div class="video-title">Edmund Puzzle — O Universo</div>
+        <p class="video-desc">Visão estratégica do projeto — modelo transmídia, ecossistema StoriaForge e oportunidades de parceria.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-wrap">
+        <div class="video-placeholder"><div class="video-placeholder-icon">▶</div></div>
+      </div>
+      <div class="video-meta">
+        <div class="video-badge">Para o Público Cristão</div>
+        <div class="video-title">Edmund Puzzle — Fé e Mecânica</div>
+        <p class="video-desc">Como Edmund integra ancoragem bíblica profunda e design de jogo sofisticado — a fé como mecânica, não como cenário.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="padding:1rem 0;"><div class="divider"></div></div>
+
+<!-- RELATÓRIOS SFBS -->
+<section id="relatorios">
+  <p class="section-label">Análise Literária · StoriaForge SFBS</p>
+  <h2 class="section-title" style="text-align:center;max-width:700px;margin:0 auto 1rem;">O universo Edmund sob o método<br><em>StoriaForge Building System.</em></h2>
+  <p style="text-align:center;font-size:1rem;color:var(--muted);max-width:540px;margin:0 auto 3rem;">Três relatórios completos gerados pelo SFBS: diagnóstico de cobertura, análise editorial aprofundada e auditoria de consistência de worldbuilding.</p>
+  <div class="sfbs-grid reveal">
+    <a href="/diagnostico" target="_blank" class="sfbs-card">
+      <div class="sfbs-badge">Relatório 01</div>
+      <div class="sfbs-icon">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="2" width="20" height="26" rx="1" stroke="#C8A96E" stroke-width="1.2"/>
+          <line x1="8" y1="9" x2="20" y2="9" stroke="#C8A96E" stroke-width="1" opacity=".6"/>
+          <line x1="8" y1="13" x2="20" y2="13" stroke="#C8A96E" stroke-width="1" opacity=".6"/>
+          <line x1="8" y1="17" x2="16" y2="17" stroke="#C8A96E" stroke-width="1" opacity=".6"/>
+          <circle cx="26" cy="26" r="5" fill="#0D0D0D" stroke="#C8A96E" stroke-width="1.2"/>
+          <path d="M23.5 26l1.5 1.5L28 24" stroke="#C8A96E" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sfbs-title">Diagnóstico SFBS</div>
+      <p class="sfbs-desc">Cobertura dos 11 Frutos, elementos de Grau I imutáveis, as três perguntas mais urgentes e convite criativo — O Aramaico como Código do Universo.</p>
+      <div class="sfbs-tags"><span class="sfbs-tag">11 Frutos</span><span class="sfbs-tag">Grau I</span><span class="sfbs-tag">Score 7.0</span></div>
+      <div class="sfbs-link">Ver Diagnóstico <span>→</span></div>
+    </a>
+    <a href="/analise-editorial" target="_blank" class="sfbs-card">
+      <div class="sfbs-badge">Relatório 02</div>
+      <div class="sfbs-icon">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="10" r="4" stroke="#C8A96E" stroke-width="1.2"/>
+          <circle cx="6" cy="24" r="3" stroke="#C8A96E" stroke-width="1.2" opacity=".7"/>
+          <circle cx="16" cy="26" r="3" stroke="#C8A96E" stroke-width="1.2" opacity=".7"/>
+          <circle cx="26" cy="24" r="3" stroke="#C8A96E" stroke-width="1.2" opacity=".7"/>
+          <line x1="16" y1="14" x2="6" y2="21" stroke="#C8A96E" stroke-width="1" opacity=".4"/>
+          <line x1="16" y1="14" x2="16" y2="23" stroke="#C8A96E" stroke-width="1" opacity=".4"/>
+          <line x1="16" y1="14" x2="26" y2="21" stroke="#C8A96E" stroke-width="1" opacity=".4"/>
+        </svg>
+      </div>
+      <div class="sfbs-title">Análise Editorial</div>
+      <p class="sfbs-desc">Estrutura narrativa, voz de Edmund, desenvolvimento de personagens, mecânicas como narrativa e recomendações concretas priorizadas.</p>
+      <div class="sfbs-tags"><span class="sfbs-tag">Voz Narrativa</span><span class="sfbs-tag">Mecânicas</span><span class="sfbs-tag">Personagens</span></div>
+      <div class="sfbs-link">Ver Análise Editorial <span>→</span></div>
+    </a>
+    <a href="/consistencia-worldbuilding" target="_blank" class="sfbs-card">
+      <div class="sfbs-badge">Relatório 03</div>
+      <div class="sfbs-icon">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,3 29,27 3,27" stroke="#C8A96E" stroke-width="1.2" fill="none"/>
+          <line x1="16" y1="10" x2="16" y2="19" stroke="#C8A96E" stroke-width="1.2"/>
+          <circle cx="16" cy="23" r="1.5" fill="#C8A96E"/>
+        </svg>
+      </div>
+      <div class="sfbs-title">Consistência de Worldbuilding</div>
+      <p class="sfbs-desc">Score 7.0/10. As três camadas ontológicas, relíquias identificadas, quatro tensões de consistência com resoluções propostas.</p>
+      <div class="sfbs-tags"><span class="sfbs-tag">Cosmologia</span><span class="sfbs-tag">Tensões</span><span class="sfbs-tag">Relíquias</span></div>
+      <div class="sfbs-link">Ver Consistência <span>→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- MISSÃO -->
+<div class="missao-section">
+  <div class="missao-inner reveal">
+    <p class="section-label" style="text-align:center;">☩ ✦ ☩</p>
+    <p class="missao-text">
+      Somos viajantes do tempo.<br>
+      Um grupo de <em>paladinos do Cristo</em><br>
+      defendendo o cristianismo através do tempo e do espaço.<br>
+      Muito prazer: Eu sou Edmund Puzzle —<br>
+      e somos a <em>Aliança da Luz Divina.</em>
+    </p>
+    <div class="missao-rule"></div>
+    <p class="missao-attr">Edmund Puzzle · Capítulo 4 · Adriano Barros Gilberti · StoriaForge</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Edmund Puzzle</div>
+  <p class="footer-sub">StoriaForge · edmundpuzzle.storiaforge.com · Game VR/XR + Livro · Adriano Barros Gilberti</p>
+</footer>
+
+<script>
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+})();
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>

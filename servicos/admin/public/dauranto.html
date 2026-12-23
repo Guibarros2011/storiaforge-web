@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha do Dauranto · A Cruzada dos Oceanos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1410;
+  --parchment:#f5f0e8;
+  --parchment-dark:#ede5d4;
+  --gold:#b08830;
+  --gold-dim:#8a6a28;
+  --gold-pale:#e8d49a;
+  --gold-border:rgba(176,136,48,0.3);
+  --sea:#2a4a5e;
+  --sea-dark:#16303f;
+  --sea-mid:#1e3d4f;
+  --cream:#ede8dc;
+  --cream-dim:rgba(237,232,220,0.7);
+  --muted:#7a6f60;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'EB Garamond',Georgia,serif;
+  background:var(--sea-dark);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ── HERO ── */
+.hero{
+  background:var(--sea-dark);
+  border-bottom:2px solid var(--gold-border);
+  position:relative;overflow:hidden;
+  background-size:cover;
+  background-position:center top;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(22,48,63,0.82);
+  pointer-events:none;
+  z-index:0;
+}
+.hero-inner{
+  max-width:900px;margin:0 auto;
+  padding:48px 48px;
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:40px;
+  align-items:center;
+  position:relative;z-index:1;
+}
+.hero-foto-wrap{
+  position:relative;flex-shrink:0;
+}
+.hero-foto-frame{
+  border:2px solid rgba(176,136,48,0.5);
+  padding:5px;
+  background:rgba(42,74,94,0.5);
+  border-radius:2px;
+}
+.hero-avatar{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  filter:sepia(15%) contrast(1.05);
+}
+.hero-foto-ornament{
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  background:var(--sea-dark);padding:0 12px;
+  font-size:1.2rem;color:var(--gold);opacity:0.6;
+}
+.hero-content{
+  padding:0;
+}
+.hero-ornament{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.72rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold);opacity:0.85;margin-bottom:16px;
+}
+.hero-nome{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:600;line-height:1.05;
+  color:var(--cream);margin-bottom:8px;
+}
+.hero-papel{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.05rem;
+  color:var(--gold);margin-bottom:20px;
+}
+.hero-mares{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;
+}
+.mar-badge{
+  padding:4px 14px;
+  border:1px solid var(--gold-border);
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);background:rgba(22,48,63,0.4);
+}
+.hero-status{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'EB Garamond',serif;font-size:0.85rem;
+  color:var(--cream-dim);
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--gold);
+}
+
+/* ── BODY ── */
+.body{
+  background:var(--parchment);
+  padding:0 0 80px;
+}
+
+/* ── PERFIL TÉCNICO ── */
+.section{
+  max-width:860px;margin:0 auto;
+  padding:56px 48px 0;
+}
+.section-header{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:32px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(176,136,48,0.25);
+}
+.section-ornament{
+  font-size:1.1rem;color:var(--gold);
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.78rem;letter-spacing:0.32em;text-transform:uppercase;
+  color:var(--gold-dim);
+}
+
+/* Grid de atributos */
+.attrs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+.attr-card{
+  padding:16px 20px;
+  border:1px solid rgba(176,136,48,0.2);
+  background:rgba(245,240,232,0.6);
+  position:relative;
+}
+.attr-card::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--gold);opacity:0.5;
+}
+.attr-label{
+  font-family:'EB Garamond',serif;
+  font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px;
+}
+.attr-value{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:600;color:var(--sea-dark);
+  line-height:1.3;
+}
+.attr-sub{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:0.85rem;color:var(--muted);margin-top:2px;
+}
+
+/* Encaixe */
+.encaixe-card{
+  padding:20px 24px;
+  border:1px solid var(--gold-border);
+  background:var(--sea-dark);
+  margin-bottom:32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+.encaixe-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);opacity:0.8;margin-bottom:6px;
+}
+.encaixe-value{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:600;color:var(--cream);
+}
+.encaixe-sub{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:0.88rem;color:var(--cream-dim);margin-top:3px;
+  line-height:1.5;
+}
+
+/* Divisor ornamental */
+.orn-div{
+  text-align:center;color:var(--gold);
+  font-size:1rem;letter-spacing:0.6em;
+  opacity:0.35;margin:40px 0;
+}
+
+/* ── FICHA ACO ── */
+.ficha-banner{
+  background:var(--sea-dark);
+  padding:40px 48px;
+  position:relative;overflow:hidden;
+}
+.ficha-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(176,136,48,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.ficha-banner-inner{
+  max-width:860px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.ficha-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.72rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold);opacity:0.8;margin-bottom:8px;
+}
+.ficha-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;
+  color:var(--cream);margin-bottom:4px;
+}
+.ficha-papel{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1rem;color:var(--gold);
+}
+
+/* Nota D'Aurora */
+.nota-card{
+  padding:28px 32px;
+  border-left:3px solid var(--gold);
+  background:rgba(42,74,94,0.06);
+  margin-bottom:0;
+}
+/* Wrapper nota + miniatura */
+.nota-wrapper{
+  display:flex;gap:32px;align-items:flex-start;
+}
+.nota-card{flex:1}
+.nota-avatar-wrap{
+  flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.nota-avatar-frame{
+  width:140px;
+  border:2px solid var(--gold-border);
+  padding:5px;
+  background:rgba(245,240,232,0.6);
+}
+.nota-avatar-frame img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  filter:sepia(15%) contrast(1.02);
+}
+.nota-avatar-ornamento{
+  font-size:1rem;color:var(--gold);opacity:0.5;
+  font-family:'Cormorant Garamond',serif;
+}
+@media(max-width:640px){
+  .nota-wrapper{flex-direction:column-reverse}
+  .nota-avatar-frame{width:100px}
+}
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:1.05rem;line-height:1.85;color:#3a3028;
+  margin-bottom:12px;
+}
+.nota-attr{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.78rem;letter-spacing:0.14em;color:var(--gold-dim);
+}
+
+/* ── AÇÕES DO MEMBRO ── */
+.acoes-membro{
+  max-width:860px;margin:0 auto;
+  padding:40px 48px 0;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.btn-membro{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Cormorant Garamond',serif;font-size:15px;
+  padding:10px 22px;
+  border-radius:6px;border:1px solid;cursor:pointer;
+  transition:all 0.2s;background:none;
+  letter-spacing:0.04em;
+}
+.btn-membro-docx{
+  color:var(--gold);border-color:var(--gold-border);
+  background:rgba(176,136,48,0.08);
+}
+.btn-membro-docx:hover{background:rgba(176,136,48,0.2)}
+.btn-membro-avatar{
+  color:var(--cream-dim);border-color:rgba(237,232,220,0.2);
+  background:rgba(237,232,220,0.05);
+}
+.btn-membro-avatar:hover{background:rgba(237,232,220,0.1);color:var(--cream)}
+
+/* Upload avatar overlay */
+.avatar-overlay{
+  position:fixed;inset:0;background:rgba(16,28,36,0.92);
+  z-index:300;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;padding:20px;
+}
+.avatar-overlay.active{opacity:1;pointer-events:all}
+.avatar-modal{
+  background:var(--sea-dark);border:1px solid var(--gold-border);
+  border-radius:16px;padding:36px;max-width:440px;width:100%;
+  text-align:center;
+}
+.avatar-modal h3{
+  font-family:'Cormorant Garamond',serif;font-size:22px;
+  color:var(--gold-pale);margin-bottom:8px;
+}
+.avatar-modal p{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:14px;color:var(--cream-dim);margin-bottom:24px;line-height:1.6;
+}
+.avatar-drop{
+  border:2px dashed var(--gold-border);border-radius:10px;
+  padding:32px 20px;cursor:pointer;transition:border-color 0.2s;
+  margin-bottom:16px;
+}
+.avatar-drop:hover{border-color:var(--gold)}
+.avatar-drop-icon{font-size:2rem;color:var(--gold);opacity:0.5;margin-bottom:8px}
+.avatar-drop-label{font-family:'EB Garamond',serif;font-size:14px;color:var(--cream-dim)}
+.avatar-preview{
+  width:120px;height:160px;object-fit:cover;object-position:center top;
+  border:2px solid var(--gold-border);margin:0 auto 16px;display:none;
+}
+.avatar-status{font-family:'EB Garamond',serif;font-style:italic;font-size:13px;color:var(--gold);min-height:20px;margin-bottom:12px}
+.avatar-modal-actions{display:flex;gap:10px;justify-content:center}
+.btn-avatar-salvar{
+  font-family:'Cormorant Garamond',serif;font-size:16px;
+  padding:10px 24px;background:rgba(176,136,48,0.15);
+  border:1px solid var(--gold-border);border-radius:8px;
+  color:var(--gold-pale);cursor:pointer;transition:all 0.2s;
+}
+.btn-avatar-salvar:hover{background:rgba(176,136,48,0.3)}
+.btn-avatar-salvar:disabled{opacity:0.4;cursor:not-allowed}
+.btn-avatar-cancelar{
+  font-family:'EB Garamond',serif;font-size:14px;
+  padding:10px 18px;background:transparent;
+  border:1px solid rgba(176,136,48,0.15);border-radius:8px;
+  color:var(--cream-dim);cursor:pointer;
+}
+
+/* ── EDIÇÃO ── */
+.edicao-overlay{
+  position:fixed;inset:0;background:rgba(16,28,36,0.92);
+  z-index:300;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;padding:0;
+}
+.edicao-overlay.active{opacity:1;pointer-events:all}
+.edicao-drawer{
+  background:var(--sea-mid);border:1px solid var(--gold-border);
+  border-bottom:none;border-radius:16px 16px 0 0;
+  width:100%;max-width:700px;padding:32px 36px 40px;
+  transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.34,1.1,0.64,1);
+  max-height:90vh;overflow-y:auto;
+}
+.edicao-overlay.active .edicao-drawer{transform:translateY(0)}
+.edicao-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.edicao-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-pale)}
+.edicao-sub{font-size:13px;color:var(--muted);margin-top:3px;font-style:italic}
+.edicao-close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px;line-height:1;transition:color 0.2s}
+.edicao-close:hover{color:var(--cream)}
+
+/* PIN */
+.pin-wrap{text-align:center;padding:20px 0}
+.pin-label{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--cream-dim);margin-bottom:16px;font-style:italic}
+.pin-input{
+  width:160px;text-align:center;letter-spacing:0.4em;
+  background:rgba(176,136,48,0.06);border:1px solid var(--gold-border);
+  border-radius:8px;color:var(--cream);font-family:'EB Garamond',serif;
+  font-size:22px;padding:12px 16px;outline:none;transition:border-color 0.2s;
+}
+.pin-input:focus{border-color:var(--gold)}
+.pin-error{font-size:13px;color:#cc8a8a;margin-top:10px;min-height:18px}
+.btn-pin{
+  margin-top:16px;font-family:'Cormorant Garamond',serif;font-size:17px;
+  padding:10px 28px;background:var(--gold-glow);border:1px solid var(--gold-border);
+  border-radius:8px;color:var(--gold-pale);cursor:pointer;transition:all 0.2s;
+}
+.btn-pin:hover{background:rgba(176,136,48,0.3)}
+
+/* Formulário edição */
+.edicao-form{display:none;flex-direction:column;gap:18px}
+.edicao-form.visible{display:flex}
+.edicao-group{display:flex;flex-direction:column;gap:6px}
+.edicao-label{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.edicao-input,.edicao-select,.edicao-textarea{
+  background:rgba(176,136,48,0.06);border:1px solid var(--gold-border);
+  border-radius:8px;color:var(--cream);font-family:'EB Garamond',serif;
+  font-size:15px;padding:10px 14px;outline:none;transition:border-color 0.2s;width:100%;
+}
+.edicao-input:focus,.edicao-select:focus,.edicao-textarea:focus{border-color:var(--gold)}
+.edicao-textarea{resize:vertical;min-height:100px;line-height:1.6}
+.edicao-select option{background:var(--sea-dark)}
+.edicao-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+.btn-edicao-salvar{
+  font-family:'Cormorant Garamond',serif;font-size:17px;
+  padding:10px 28px;background:var(--gold-glow);border:1px solid var(--gold-border);
+  border-radius:8px;color:var(--gold-pale);cursor:pointer;transition:all 0.2s;
+}
+.btn-edicao-salvar:hover{background:rgba(176,136,48,0.3)}
+.btn-edicao-salvar:disabled{opacity:0.4;cursor:not-allowed}
+.btn-edicao-cancelar{
+  font-family:'EB Garamond',serif;font-size:15px;padding:10px 20px;
+  background:transparent;border:1px solid rgba(176,136,48,0.2);
+  border-radius:8px;color:var(--muted);cursor:pointer;
+}
+.edicao-status{font-size:13px;color:var(--gold);font-style:italic;min-height:20px;margin-top:4px}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--sea-dark);
+  padding:32px 48px;
+  text-align:center;
+  border-top:1px solid var(--gold-border);
+}
+.footer p{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:0.82rem;color:rgba(90,74,53,0.7);
+}
+
+/* ── LOADING / ERROR ── */
+.loading{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  min-height:100vh;gap:16px;
+  color:var(--cream-dim);
+}
+.loading-ornament{
+  font-size:2rem;color:var(--gold);opacity:0.4;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:0.8}}
+.loading p{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1rem;letter-spacing:0.1em;
+}
+
+/* ── RESPONSIVO ── */
+@media(max-width:640px){
+  .hero-inner{grid-template-columns:1fr;padding:32px 24px 40px;gap:28px}
+  .hero-foto-frame{max-width:200px;margin:0 auto}
+  .hero-nome{font-size:2rem}
+  .section{padding:40px 24px 0}
+  .encaixe-card{grid-template-columns:1fr}
+  .ficha-banner{padding:32px 24px}
+  .footer{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div id="loading" class="loading">
+  <div class="loading-ornament">⚓</div>
+  <p>O Promontório está sendo acessado...</p>
+</div>
+
+<div id="page" style="display:none">
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-foto-wrap">
+        <div class="hero-foto-frame">
+          <img class="hero-avatar" id="hero-avatar" src="" alt="" onerror="this.closest('.hero-foto-wrap').style.display='none'">
+        </div>
+        <div class="hero-foto-ornament">⚓</div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-ornament">A Cruzada dos Oceanos · Guilda Luminávio</p>
+        <h1 class="hero-nome" id="hero-nome"></h1>
+        <p class="hero-papel" id="hero-papel"></p>
+        <div class="hero-mares" id="hero-mares"></div>
+        <div class="hero-status">
+          <div class="status-dot"></div>
+          <span id="hero-status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- PERFIL TÉCNICO -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-ornament">📋</span>
+        <span class="section-title">Relatório Técnico de Perfil</span>
+      </div>
+
+      <div class="attrs-grid" id="attrs-grid"></div>
+
+      <div class="encaixe-card" id="encaixe-card"></div>
+
+      <div class="orn-div">✦ ✦ ✦</div>
+    </div>
+
+    <!-- FICHA ACO -->
+    <div class="ficha-banner">
+      <div class="ficha-banner-inner">
+        <div class="section-header" style="border-color:rgba(176,136,48,0.2)">
+          <span class="section-ornament">📜</span>
+          <span class="section-title" style="color:var(--gold)">Ficha do Personagem · Universo ACO</span>
+        </div>
+        <p class="ficha-subtitle">Promontório Silenciado · Akvon</p>
+        <h2 class="ficha-titulo" id="ficha-titulo"></h2>
+        <p class="ficha-papel" id="ficha-papel"></p>
+      </div>
+    </div>
+
+    <!-- NOTA D'AURORA -->
+    <div class="section nota-section" style="padding-top:40px">
+      <div class="section-header">
+        <span class="section-ornament">⚓</span>
+        <span class="section-title">Nota de D'Aurora</span>
+      </div>
+      <div class="nota-wrapper">
+        <div class="nota-card">
+          <p class="nota-text" id="nota-text"></p>
+          <p class="nota-attr">— Henrique D'Aurora · Fundador da Guilda Luminávio · Promontório Silenciado</p>
+        </div>
+        <div class="nota-avatar-wrap" id="nota-avatar-wrap" style="display:none">
+          <div class="nota-avatar-frame">
+            <img id="nota-avatar" src="" alt="" onerror="this.closest('.nota-avatar-wrap').style.display='none'">
+          </div>
+          <p class="nota-avatar-ornamento">⚓</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- AÇÕES DO MEMBRO -->
+  <div class="acoes-membro">
+    <button class="btn-membro btn-membro-docx" onclick="baixarDocx()">
+      ⬇ Baixar relatório (.docx)
+    </button>
+    <button class="btn-membro btn-membro-avatar" onclick="abrirAvatarOverlay()">
+      ◈ Trocar foto do personagem
+    </button>
+    <button class="btn-membro btn-membro-avatar" onclick="abrirEdicao()">
+      ✦ Editar meu personagem
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>✦ &nbsp; A Cruzada dos Oceanos · Sistema D'Aurora &nbsp; ✦</p>
+    <p style="margin-top:6px">Vilhelmo de Bahxos · FishJourney · StoryForge · <span id="footer-data"></span></p>
+  </div>
+
+</div><!-- /page -->
+
+<!-- AVATAR OVERLAY -->
+<div class="avatar-overlay" id="avatar-overlay">
+  <div class="avatar-modal">
+    <h3>◈ Foto do Personagem</h3>
+    <p>Escolha uma imagem para representar seu personagem no Promontório Silenciado.</p>
+    <img class="avatar-preview" id="avatar-preview" src="" alt="">
+    <div class="avatar-drop" id="avatar-drop" onclick="document.getElementById('avatar-input').click()">
+      <div class="avatar-drop-icon">⚓</div>
+      <div class="avatar-drop-label">Clique para escolher uma imagem<br><span style="font-size:12px;opacity:0.6">JPG ou PNG · máx. 5MB</span></div>
+    </div>
+    <input type="file" id="avatar-input" accept="image/jpeg,image/png" style="display:none" onchange="previewAvatar(this)">
+    <div class="avatar-status" id="avatar-status"></div>
+    <div class="avatar-modal-actions">
+      <button class="btn-avatar-cancelar" onclick="fecharAvatarOverlay()">Cancelar</button>
+      <button class="btn-avatar-salvar" id="btn-avatar-salvar" onclick="salvarAvatar()" disabled>⚓ Salvar foto</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var _notionId = null;
+var _fichaCompleta = null;
+var _nomePersonagem = null;
+var _avatarFile = null;
+var _dadosAtuais = {};
+
+async function carregarDauranto() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+
+  if (!id) {
+    document.getElementById('loading').innerHTML = `
+      <div class="loading-ornament">⚓</div>
+      <p>Navegante não identificado.</p>`;
+    return;
+  }
+
+  _notionId = id;
+
+  try {
+    const res = await fetch(`/api/dauranto?id=${id}`);
+    const d = await res.json();
+
+    if (d.error) throw new Error(d.error);
+
+    _fichaCompleta = d.fichaCompleta || '';
+    _nomePersonagem = d.nome || '';
+    _dadosAtuais = d;
+
+    // Hero
+    document.title = `${d.nome} · Ficha ACO`;
+    document.getElementById('hero-nome').textContent = d.nome;
+    document.getElementById('hero-papel').textContent = d.papel || d.funcao;
+    document.getElementById('hero-status').textContent = d.status;
+
+    if (d.avatar) {
+      document.getElementById('hero-avatar').src = d.avatar;
+      const hero = document.getElementById('hero');
+      hero.style.backgroundImage = `url(${d.avatar})`;
+      hero.style.backgroundSize = 'cover';
+      hero.style.backgroundPosition = 'center top';
+      const notaAvatar = document.getElementById('nota-avatar');
+      const notaWrap = document.getElementById('nota-avatar-wrap');
+      if (notaAvatar && notaWrap) {
+        notaAvatar.src = d.avatar;
+        notaWrap.style.display = 'flex';
+      }
+    }
+
+    // Mares
+    const maresEl = document.getElementById('hero-mares');
+    if (d.mares) {
+      d.mares.split('·').forEach(m => {
+        const span = document.createElement('span');
+        span.className = 'mar-badge';
+        span.textContent = m.trim();
+        maresEl.appendChild(span);
+      });
+    }
+
+    // Atributos
+    const attrs = [
+      { label: 'Eneagrama', value: d.eneagrama },
+      { label: 'DISC Dominante', value: d.disc },
+      { label: 'Arquétipo', value: d.arquetipo?.split('·')[0]?.trim() || d.arquetipo, sub: d.arquetipo?.split('·')[1]?.trim() },
+      { label: 'Como chegou', value: d.como },
+      { label: 'Data', value: d.data ? new Date(d.data).toLocaleDateString('pt-BR') : '' },
+      { label: 'Email', value: d.email }
+    ].filter(a => a.value);
+
+    const grid = document.getElementById('attrs-grid');
+    attrs.forEach(a => {
+      grid.innerHTML += `
+        <div class="attr-card">
+          <p class="attr-label">${a.label}</p>
+          <p class="attr-value">${a.value}</p>
+          ${a.sub ? `<p class="attr-sub">${a.sub}</p>` : ''}
+        </div>`;
+    });
+
+    // Encaixe
+    document.getElementById('encaixe-card').innerHTML = `
+      <div>
+        <p class="encaixe-label">Empreendimento</p>
+        <p class="encaixe-value">${d.empreendimento || '—'}</p>
+      </div>
+      <div>
+        <p class="encaixe-label">Função Sugerida</p>
+        <p class="encaixe-value" style="font-size:1rem">${d.funcao || '—'}</p>
+      </div>`;
+
+    // Ficha ACO
+    document.getElementById('ficha-titulo').textContent = d.nome;
+    document.getElementById('ficha-papel').textContent = d.papel || '';
+
+    // Nota
+    document.getElementById('nota-text').textContent = d.nota ? `"${d.nota}"` : '';
+
+    // Footer
+    document.getElementById('footer-data').textContent = new Date().getFullYear();
+
+    // Mostrar página
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('page').style.display = 'block';
+    document.getElementById('page').style.opacity = '0';
+    document.getElementById('page').style.transition = 'opacity 0.5s ease';
+    requestAnimationFrame(() => {
+      document.getElementById('page').style.opacity = '1';
+    });
+
+  } catch(e) {
+    document.getElementById('loading').innerHTML = `
+      <div class="loading-ornament">⚓</div>
+      <p>Navegante não encontrado no Promontório.</p>
+      <p style="font-size:0.8rem;margin-top:8px;opacity:0.5">${e.message}</p>`;
+  }
+}
+
+// ── BAIXAR DOCX ──
+async function baixarDocx() {
+  if (!_fichaCompleta) {
+    alert('Ficha não disponível para download.');
+    return;
+  }
+  try {
+    const res = await fetch('/api/docx', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fichaContent: _fichaCompleta, clientName: _nomePersonagem })
+    });
+    if (!res.ok) throw new Error();
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safe = (_nomePersonagem || 'Personagem').replace(/[^a-zA-Z0-9]/g, '_');
+    a.href = url;
+    a.download = `Ficha_${safe}_ACO.docx`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch(e) {
+    alert('Não foi possível gerar o arquivo. Tente novamente.');
+  }
+}
+
+// ── UPLOAD DE AVATAR ──
+function abrirAvatarOverlay() {
+  _avatarFile = null;
+  document.getElementById('avatar-preview').style.display = 'none';
+  document.getElementById('avatar-drop').style.display = 'block';
+  document.getElementById('avatar-status').textContent = '';
+  document.getElementById('btn-avatar-salvar').disabled = true;
+  document.getElementById('avatar-input').value = '';
+  document.getElementById('avatar-overlay').classList.add('active');
+}
+
+function fecharAvatarOverlay() {
+  document.getElementById('avatar-overlay').classList.remove('active');
+}
+
+function previewAvatar(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    document.getElementById('avatar-status').textContent = 'Imagem muito grande. Máx. 5MB.';
+    return;
+  }
+  _avatarFile = file;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const preview = document.getElementById('avatar-preview');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById('avatar-drop').style.display = 'none';
+    document.getElementById('avatar-status').textContent = 'Imagem carregada. Clique em Salvar para confirmar.';
+    document.getElementById('btn-avatar-salvar').disabled = false;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function salvarAvatar() {
+  if (!_avatarFile || !_notionId) return;
+  const btn = document.getElementById('btn-avatar-salvar');
+  btn.disabled = true;
+  document.getElementById('avatar-status').textContent = 'Enviando...';
+
+  try {
+    const formData = new FormData();
+    formData.append('file', _avatarFile);
+    formData.append('notionId', _notionId);
+
+    const res = await fetch('/api/upload-avatar', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || 'Erro no upload');
+
+    // Atualizar avatar na página
+    const url = data.url;
+    document.getElementById('hero-avatar').src = url;
+    document.getElementById('hero').style.backgroundImage = `url(${url})`;
+    const notaAvatar = document.getElementById('nota-avatar');
+    if (notaAvatar) notaAvatar.src = url;
+
+    document.getElementById('avatar-status').textContent = 'Foto atualizada com sucesso.';
+    setTimeout(fecharAvatarOverlay, 1500);
+  } catch(e) {
+    document.getElementById('avatar-status').textContent = 'Erro ao salvar. Tente novamente.';
+    btn.disabled = false;
+  }
+}
+
+carregarDauranto();
+</script>
+<!-- EDIÇÃO OVERLAY -->
+<div class="edicao-overlay" id="edicao-overlay">
+  <div class="edicao-drawer">
+    <div class="edicao-header">
+      <div>
+        <div class="edicao-title">✦ Editar Personagem</div>
+        <div class="edicao-sub">Campos narrativos do seu personagem no universo ACO</div>
+      </div>
+      <button class="edicao-close" onclick="fecharEdicao()">✕</button>
+    </div>
+
+    <!-- PIN -->
+    <div id="pin-wrap" class="pin-wrap">
+      <p class="pin-label">Insira seu PIN de acesso<br><span style="font-size:12px;opacity:0.6">últimos 6 caracteres do seu ID — enviado no email da ficha</span></p>
+      <input class="pin-input" id="pin-input" type="text" maxlength="6" placeholder="······"
+        onkeydown="if(event.key==='Enter') verificarPin()">
+      <div class="pin-error" id="pin-error"></div>
+      <button class="btn-pin" onclick="verificarPin()">Confirmar</button>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="edicao-form" id="edicao-form">
+      <div class="edicao-group">
+        <label class="edicao-label">Nome narrativo do personagem</label>
+        <input class="edicao-input" id="edit-nome-narrativo" placeholder="Ex: Anĝelo Prakto · O Elo Entre Mundos">
+      </div>
+      <div class="edicao-group">
+        <label class="edicao-label">Papel e Filiação</label>
+        <input class="edicao-input" id="edit-papel" placeholder="Ex: Arquivista · Luminávio">
+      </div>
+      <div class="edicao-group">
+        <label class="edicao-label">Posição nos Mares</label>
+        <select class="edicao-select" id="edit-mares">
+          <option value="">— selecionar —</option>
+          <option value="Mares de Cima">Mares de Cima</option>
+          <option value="Mar do Meio">Mar do Meio</option>
+          <option value="Mares de Baixo">Mares de Baixo</option>
+          <option value="Transversal">Transversal</option>
+        </select>
+      </div>
+      <div class="edicao-group">
+        <label class="edicao-label">Background narrativo</label>
+        <textarea class="edicao-textarea" id="edit-background" placeholder="História do seu personagem no universo de Akvon..."></textarea>
+      </div>
+      <div class="edicao-status" id="edicao-status"></div>
+      <div class="edicao-actions">
+        <button class="btn-edicao-cancelar" onclick="fecharEdicao()">Cancelar</button>
+        <button class="btn-edicao-salvar" id="btn-edicao-salvar" onclick="salvarEdicao()">✦ Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── EDIÇÃO ──
+function abrirEdicao() {
+  document.getElementById('pin-input').value = '';
+  document.getElementById('pin-error').textContent = '';
+  document.getElementById('pin-wrap').style.display = 'block';
+  document.getElementById('edicao-form').classList.remove('visible');
+  document.getElementById('edicao-status').textContent = '';
+  document.getElementById('edicao-overlay').classList.add('active');
+  setTimeout(function() { document.getElementById('pin-input').focus(); }, 400);
+}
+
+function fecharEdicao() {
+  document.getElementById('edicao-overlay').classList.remove('active');
+}
+
+document.getElementById('edicao-overlay').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('edicao-overlay')) fecharEdicao();
+});
+
+function verificarPin() {
+  var pin = document.getElementById('pin-input').value.trim().toLowerCase();
+  var idCorreto = (_notionId || '').replace(/-/g, '').slice(-6).toLowerCase();
+  if (pin === idCorreto) {
+    document.getElementById('pin-wrap').style.display = 'none';
+    document.getElementById('edicao-form').classList.add('visible');
+    // Preencher campos com dados atuais
+    document.getElementById('edit-nome-narrativo').value = _dadosAtuais.nomeNarrativo || _dadosAtuais.papel || '';
+    document.getElementById('edit-papel').value = _dadosAtuais.papel || '';
+    document.getElementById('edit-mares').value = _dadosAtuais.mares || '';
+    document.getElementById('edit-background').value = _dadosAtuais.background || '';
+  } else {
+    document.getElementById('pin-error').textContent = 'PIN incorreto. Verifique o email da sua ficha.';
+    document.getElementById('pin-input').value = '';
+  }
+}
+
+async function salvarEdicao() {
+  var btn = document.getElementById('btn-edicao-salvar');
+  var status = document.getElementById('edicao-status');
+  btn.disabled = true;
+  status.textContent = 'Salvando...';
+
+  var payload = {
+    nomeNarrativo: document.getElementById('edit-nome-narrativo').value.trim(),
+    papel:         document.getElementById('edit-papel').value.trim(),
+    mares:         document.getElementById('edit-mares').value,
+    background:    document.getElementById('edit-background').value.trim()
+  };
+
+  try {
+    var res = await fetch('/api/dauranto?id=' + _notionId, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error();
+
+    // Atualizar dados locais
+    _dadosAtuais.nomeNarrativo = payload.nomeNarrativo;
+    _dadosAtuais.papel = payload.papel;
+    _dadosAtuais.mares = payload.mares;
+    _dadosAtuais.background = payload.background;
+
+    // Atualizar hero na página
+    if (payload.papel) document.getElementById('hero-papel').textContent = payload.papel;
+
+    status.textContent = '✦ Alterações salvas com sucesso.';
+    btn.disabled = false;
+    setTimeout(fecharEdicao, 1500);
+  } catch(e) {
+    status.textContent = 'Erro ao salvar. Tente novamente.';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>

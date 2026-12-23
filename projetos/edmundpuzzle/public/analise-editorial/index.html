@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SFBS · Análise Editorial — Edmund Puzzle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --gold: #C8A96E;
+    --gold-dim: #8B6914;
+    --text: #E8E2D9;
+    --muted: #888;
+    --ok: #4CAF50;
+    --warn: #FF9800;
+    --err: #F44336;
+    --blue: #42A5F5;
+    --purple: #CE93D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Josefin Sans', sans-serif; font-size: 14px; line-height: 1.7; }
+
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 36px 56px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .header-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .header-brand .sub { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .header-meta { text-align: right; }
+  .header-meta .proj { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--text); line-height: 1.2; }
+  .header-meta .type { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+  .header-meta .date { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+
+  .ribbon { background: linear-gradient(90deg, var(--gold-dim), var(--gold) 50%, var(--gold-dim)); color: #0D0D0D; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; text-align: center; padding: 9px; font-weight: 600; }
+
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin: 52px 0 22px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .section-title::before { content: '✦'; font-size: 10px; opacity: 0.7; }
+  .section-title:first-child { margin-top: 0; }
+
+  .overview { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 28px 32px; border-radius: 2px; margin-bottom: 36px; }
+  .overview p { color: var(--text); font-size: 14.5px; line-height: 1.95; margin-bottom: 14px; }
+  .overview p:last-child { margin-bottom: 0; }
+  .overview em { color: var(--gold); font-style: italic; }
+  .overview strong { color: var(--gold); }
+
+  /* PERSONAGENS */
+  .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px; }
+  .char-card { background: var(--surface); border: 1px solid var(--border); padding: 22px 20px; border-radius: 2px; transition: border-color 0.2s; }
+  .char-card:hover { border-color: var(--gold-dim); }
+  .char-card .cc-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+  .char-card .cc-role { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .char-card .cc-body { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+  .char-section { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 12px; margin-bottom: 4px; }
+  .char-ok { color: #4CAF50; font-size: 12px; }
+  .char-gap { color: #FF9800; font-size: 12px; }
+
+  /* VOZ NARRATIVA */
+  .quote-block { background: var(--surface); border-left: 3px solid var(--gold); padding: 20px 24px; margin-bottom: 12px; border-radius: 0 2px 2px 0; }
+  .quote-block blockquote { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--text); line-height: 1.7; }
+
+  /* MECÂNICAS */
+  .mec-table { width: 100%; border-collapse: collapse; }
+  .mec-table th { text-align: left; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 10px 16px; border-bottom: 1px solid var(--border); font-weight: 400; }
+  .mec-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
+  .mec-table tr:last-child td { border-bottom: none; }
+  .mec-table tr:hover td { background: var(--surface2); }
+  .mec-name { font-weight: 600; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+  .mec-desc { color: #aaa; font-size: 12.5px; line-height: 1.6; }
+  .mec-tag { display: inline-block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 1px; }
+  .tag-genial { background: rgba(200,169,110,0.12); color: var(--gold); border: 1px solid var(--gold-dim); }
+  .tag-risco { background: rgba(244,67,54,0.1); color: #EF5350; border: 1px solid #c62828; }
+
+  /* RECOMENDAÇÕES */
+  .rec-list { display: flex; flex-direction: column; gap: 10px; }
+  .rec-item { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--border); padding: 18px 20px; border-radius: 2px; }
+  .rec-item.urgente { border-left: 3px solid var(--err); }
+  .rec-item.medio { border-left: 3px solid var(--warn); }
+  .rec-item.refino { border-left: 3px solid var(--blue); }
+  .rec-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--muted); font-weight: 300; line-height: 1; flex-shrink: 0; width: 32px; }
+  .rec-content .rc-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .urgente .rc-tag { color: var(--err); }
+  .medio .rc-tag { color: var(--warn); }
+  .refino .rc-tag { color: var(--blue); }
+  .rec-content .rc-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .rec-content .rc-body { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+
+  /* UNIVERSO EXPANDIDO */
+  .expand-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .expand-card { background: var(--surface); border: 1px solid var(--border); padding: 20px; border-radius: 2px; }
+  .expand-card .ec-title { font-size: 12px; font-weight: 600; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.5px; }
+  .expand-card .ec-body { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+
+  .notice { background: rgba(200,169,110,0.05); border: 1px solid var(--gold-dim); padding: 18px 22px; border-radius: 2px; margin-top: 36px; }
+  .notice .nt { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .notice p { font-size: 13px; color: #bbb; line-height: 1.8; }
+
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); margin-top: 64px; }
+  .footer .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .footer .f-sub { font-size: 9px; color: var(--muted); margin-top: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    .header { flex-direction: column; padding: 24px 20px 18px; }
+    .header-meta { text-align: left; }
+    .char-grid { grid-template-columns: 1fr; }
+    .expand-grid { grid-template-columns: 1fr; }
+    .main { padding: 28px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="logo">StoriaForge</div>
+    <div class="sub">Building System · SFBS</div>
+  </div>
+  <div class="header-meta">
+    <div class="proj">Edmund Puzzle</div>
+    <div class="type">Aventura Espiritual · VR/XR · Guerra Sobrenatural</div>
+    <div class="date">Análise Editorial v2 · Abril 2026 · Adriano Barros Gilberti</div>
+  </div>
+</div>
+
+<div class="ribbon">Relatório 2 · Análise Editorial · Estrutura Narrativa + Personagens + Mecânicas + Recomendações</div>
+
+<div class="main">
+
+  <div class="section-title">O Projeto e Seu Alcance Real</div>
+  <div class="overview">
+    <p><em>Edmund Puzzle não é um projeto em desenvolvimento embrionário.</em> É um universo com estrutura narrativa definida, dois títulos distintos com mecânicas diferenciadas, ancoragem teológica consistente, e uma voz autoral reconhecível. O que faltava não era desenvolvimento — era organização e sistematização do que já existe.</p>
+    <p>O diferencial competitivo mais forte em relação a outros games cristãos: a maioria trata a fé como <strong>cenário</strong> — aqui, a fé é <strong>mecânica</strong>. Passagens bíblicas como health restore, o portão estreito como escolha de gameplay com peso teológico, "Tetelestai" como comando de restauração total. Isso é design narrativo sofisticado: <em>a jogabilidade como sacramento</em>.</p>
+  </div>
+
+  <div class="section-title">Estrutura Narrativa</div>
+  <div class="overview" style="margin-bottom:16px;">
+    <p><strong>Edmund:</strong> Abertura narrativa eficaz — acordar na cela do Vazio Profundo com humor seco e fé inabalável. A estrutura de 10 cenários segue implicitamente a Via Crucis (coerente com o Intróito em João 1:1-4 e a cena final na Escada de Jacó). É uma estrutura de paixão e restauração, não apenas de aventura. <em>Ponto fraco:</em> a conexão causal entre os cenários não está narrativizada — o que leva Edmund de um ao próximo?</p>
+    <p><strong>Beth:</strong> O arco mais completo do projeto em termos de personagem. Começa com moral flexível, é forçada a missão altruísta, e confronta progressivamente seus valores através de passagens bíblicas inseridas organicamente — não como lição, mas como espelho. A sequência de Mt 7:11-14 culmina em Beth escolhendo o portão pequeno sobre o grande: mecânica com peso teológico real.</p>
+    <p><strong>Lacuna editorial mais significativa:</strong> o material não especifica como os dois jogos se relacionam cronologicamente e narrativamente. As duas narrativas precisam de um ponto de convergência explicitado. Este é o momento emocional mais importante do universo.</p>
+  </div>
+
+  <div class="section-title">Voz Narrativa — O Principal Diferencial</div>
+  <div class="quote-block">
+    <blockquote>"Era o som de uma gota teimosa ritmando seu encontro com o solo como um metrônomo marcando o tempo de uma música sem criatividade."</blockquote>
+  </div>
+  <div class="quote-block">
+    <blockquote>"Caí como quem despenca do Burj Khalifa, da imensidão do maior prédio do mundo, porém, não estava apreciando as belezas de Dubai."</blockquote>
+  </div>
+  <div class="quote-block">
+    <blockquote>"Será que nessas dimensões paralelas existe anti-inflamatório? Aquele torcicolo estava mais chato do que farpa no canto do dedo."</blockquote>
+  </div>
+  <div class="overview" style="margin-top:16px;">
+    <p>Este narrador-personagem é raro no contexto de games: maduro (45 anos), literato, auto-irônico, profundamente espiritual sem ser solene. O humor não enfraquece a fé — é uma expressão dela (a capacidade de rir diante do absurdo como ato de confiança divina). <strong>Recomendação urgente:</strong> documentar e proteger esta voz como ativo do universo. Qualquer expansão precisa de um guia de estilo que preserve este equilíbrio.</p>
+  </div>
+
+  <div class="section-title">Desenvolvimento de Personagens</div>
+  <div class="char-grid">
+    <div class="char-card">
+      <div class="cc-name">Edmund Puzzle</div>
+      <div class="cc-role">Protagonista · VR Principal · 45 anos</div>
+      <div class="char-section char-ok">✓ Definido</div>
+      <div class="cc-body">Investigador de artes sacras. Fé inabalável em contexto de perigo. Narração em 1ª pessoa. Conhecimento de aramaico. Herança paterna (o relógio).</div>
+      <div class="char-section char-gap">⚠ Precisa de desenvolvimento</div>
+      <div class="cc-body">Backstory antes da convocação de Moore. O que temia (além de perder o relógio). A fé como presença de medo superado — não como ausência de medo.</div>
+    </div>
+    <div class="char-card">
+      <div class="cc-name">Beth Puzzle</div>
+      <div class="cc-role">Protagonista · Narrativa Paralela</div>
+      <div class="char-section char-ok">✓ Definido</div>
+      <div class="cc-body">Negociadora de arte em zonas cinzentas. Estilo aventureiro e materialista. Processo de conversão ao longo do jogo.</div>
+      <div class="char-section char-gap">⚠ Precisa de desenvolvimento</div>
+      <div class="cc-body">Evento de ruptura com Edmund — o que realmente os separou. Este evento é o motor emocional da reunificação ao final.</div>
+    </div>
+    <div class="char-card">
+      <div class="cc-name">Mr. Moore</div>
+      <div class="cc-role">Superior de Edmund · Organização OLD</div>
+      <div class="char-section char-ok">✓ Definido</div>
+      <div class="cc-body">Misterioso (aparece em silhueta). Arquiteto da missão. Parte de organização de custódia do sagrado.</div>
+      <div class="char-section char-gap">⚠ Precisa de desenvolvimento</div>
+      <div class="cc-body">Sabe que Edmund vai cair no Vazio? A missão é um teste? Ele próprio é humano? Sua natureza ambígua é ativo — mas precisa de estrutura por baixo.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Mecânicas como Narrativa</div>
+  <table class="mec-table">
+    <thead>
+      <tr>
+        <th>Mecânica</th>
+        <th>Leitura Narrativa</th>
+        <th style="width:90px">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="mec-name">Puzzles de relíquias fragmentadas</div></td>
+        <td><div class="mec-desc">Reconstituir objetos sagrados espelha o processo de restauração da história divina — mecânica como metáfora da redenção.</div></td>
+        <td><span class="mec-tag tag-genial">Genial</span></td>
+      </tr>
+      <tr>
+        <td><div class="mec-name">Passagens bíblicas como power-ups</div></td>
+        <td><div class="mec-desc">Livros dourados restauram energia completa com "Tetelestai!" — a Boa Nova como recurso de sobrevivência. Teologicamente preciso.</div></td>
+        <td><span class="mec-tag tag-genial">Genial</span></td>
+      </tr>
+      <tr>
+        <td><div class="mec-name">Portão pequeno vs. portão grande</div></td>
+        <td><div class="mec-desc">Escolha mecânica com peso direto de Mt 7:13-14. A jogabilidade como sacramento — design raramente visto em games cristãos.</div></td>
+        <td><span class="mec-tag tag-genial">Genial</span></td>
+      </tr>
+      <tr>
+        <td><div class="mec-name">Barra de ampulheta (vitalidade espiritual)</div></td>
+        <td><div class="mec-desc">Depleta em zonas corrompidas — a resistência ao mal como recurso finito. Precisa de regras explícitas: o que além de passagens restaura?</div></td>
+        <td><span class="mec-tag tag-genial">Genial</span></td>
+      </tr>
+      <tr>
+        <td><div class="mec-name">Tamagotchis como inimigos no Japão</div></td>
+        <td><div class="mec-desc">Tecnologia corrompida com especificidade cultural. Captura com precisão o conflito entre tecnologia e sagrado na contemporaneidade.</div></td>
+        <td><span class="mec-tag tag-genial">Genial</span></td>
+      </tr>
+      <tr>
+        <td><div class="mec-name">Passagens bíblicas em cutscenes didáticas</div></td>
+        <td><div class="mec-desc">Risco de quebrar o ritmo em cenários de ação intensa. O modelo de Beth (passagens no ambiente, não interrompendo) é o padrão correto a manter.</div></td>
+        <td><span class="mec-tag tag-risco">Risco</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Recomendações Concretas</div>
+  <div class="rec-list">
+    <div class="rec-item urgente">
+      <div class="rec-num">1</div>
+      <div class="rec-content">
+        <div class="rc-tag">Urgente</div>
+        <div class="rc-title">Documentar a voz narrativa de Edmund</div>
+        <div class="rc-body">Criar guia de estilo com exemplos do que preservar: humor seco, escala filosófica, ancoragem sensorial. Necessário antes de qualquer expansão, versão localizada ou novo colaborador.</div>
+      </div>
+    </div>
+    <div class="rec-item urgente">
+      <div class="rec-num">2</div>
+      <div class="rec-content">
+        <div class="rc-tag">Urgente</div>
+        <div class="rc-title">Definir o ponto de convergência das duas narrativas</div>
+        <div class="rc-body">Como e quando Edmund e Beth se encontram. Este é o momento emocional mais importante do universo — sua ausência no material é a lacuna editorial mais significativa.</div>
+      </div>
+    </div>
+    <div class="rec-item urgente">
+      <div class="rec-num">3</div>
+      <div class="rec-content">
+        <div class="rc-tag">Urgente</div>
+        <div class="rc-title">Explicitar a conexão causal entre os 10 cenários</div>
+        <div class="rc-body">O que move Edmund de um cenário ao próximo precisa de lógica narrativa, não apenas de gameplay. Cada relíquia restaurada como chave que desestabiliza o Vazio Profundo é uma solução coerente.</div>
+      </div>
+    </div>
+    <div class="rec-item medio">
+      <div class="rec-num">4</div>
+      <div class="rec-content">
+        <div class="rc-tag">Médio Prazo</div>
+        <div class="rc-title">Desenvolver o backstory da separação entre Edmund e Beth</div>
+        <div class="rc-body">O evento de ruptura é o motor emocional da reunificação. Sem ele definido, a cena final perde o peso proporcional à distância entre os dois.</div>
+      </div>
+    </div>
+    <div class="rec-item medio">
+      <div class="rec-num">5</div>
+      <div class="rec-content">
+        <div class="rc-tag">Médio Prazo</div>
+        <div class="rc-title">Especificar a natureza de Mr. Moore</div>
+        <div class="rc-body">Se é humano, anjo ou figura alegórica — sua identidade define o registro sobrenatural do universo inteiro. A ambiguidade é ativo, mas precisa de estrutura por baixo para funcionar.</div>
+      </div>
+    </div>
+    <div class="rec-item medio">
+      <div class="rec-num">6</div>
+      <div class="rec-content">
+        <div class="rc-tag">Médio Prazo</div>
+        <div class="rc-title">Criar ao menos um personagem de apoio recorrente em Edmund</div>
+        <div class="rc-body">Alguém que Edmund encontre em múltiplos cenários e que crie continuidade emocional entre as eras. Atualmente Edmund enfrenta tudo sozinho sem nenhum aliado de presença.</div>
+      </div>
+    </div>
+    <div class="rec-item refino">
+      <div class="rec-num">7</div>
+      <div class="rec-content">
+        <div class="rc-tag">Refinamento</div>
+        <div class="rc-title">Resolver a comunicação interlingual</div>
+        <div class="rc-body">O dom de línguas via cálice (Atos 2) é solução teologicamente consistente e narrativamente elegante. Edmund consegue comunicar o Evangelho a qualquer nação — coerente com o propósito da missão.</div>
+      </div>
+    </div>
+    <div class="rec-item refino">
+      <div class="rec-num">8</div>
+      <div class="rec-content">
+        <div class="rc-tag">Refinamento</div>
+        <div class="rc-title">Explorar o relógio destruído como mecânica progressiva</div>
+        <div class="rc-body">Sua ausência deve criar consequências de gameplay progressivas — puzzles mais difíceis sem bússola temporal. Não apenas perda emocional, mas restrição mecânica que o jogador sente.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Potencial de Universo Expandido</div>
+  <div class="expand-grid">
+    <div class="expand-card">
+      <div class="ec-title">Organização OLD</div>
+      <div class="ec-body">Instituição com história própria, membros, missões anteriores de Edmund. Território de prequel ou narrativa paralela adicional.</div>
+    </div>
+    <div class="expand-card">
+      <div class="ec-title">O Vazio Profundo como setting contínuo</div>
+      <div class="ec-body">Dimensão com lógica narrativa própria. Edmund não é o primeiro preso. Vestígios de outros podem expandir a mitologia do universo.</div>
+    </div>
+    <div class="expand-card">
+      <div class="ec-title">As 10 eras históricas</div>
+      <div class="ec-body">Cada era pode ter missões secundárias, personagens próprios, sub-relíquias. A Via Crucis como série — cada estação como episódio expandido.</div>
+    </div>
+    <div class="expand-card">
+      <div class="ec-title">A rede da OLD além de Edmund</div>
+      <div class="ec-body">O material de Beth sugere outros membros da organização. Quem são? Esse é o território de uma série, não de dois jogos isolados.</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <div class="nt">Nota da Análise Editorial</div>
+    <p>Análise Editorial v2 — revisão completa com acesso ao material integral. Baseado em 5 capítulos narrativos de <em>Edmund e as Relíquias Perdidas</em>, roteiro completo de <em>Edmund Puzzle and the Mystery of the Sacred Relics</em>, GDD de <em>Beth Puzzle: Unraveling the Final Words</em>, e assets visuais do Universo Edmund.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-logo">StoriaForge</div>
+  <div class="f-sub">Building System · storiaforge.com · Análise Editorial · Edmund Puzzle · Abril 2026</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SFBS · Análise Especializada — Pedro Rocha e o Poder do CoMEx</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --gold: #C8A96E;
+    --gold-dim: #8B6914;
+    --text: #E8E2D9;
+    --muted: #888;
+    --lit: #CE93D8;
+    --world: #42A5F5;
+    --char: #4CAF50;
+    --vis: #FF9800;
+    --edit: #EF5350;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Josefin Sans', sans-serif; font-size: 14px; line-height: 1.7; }
+
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 32px 48px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .header-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .header-brand .sub { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .header-meta { text-align: right; }
+  .header-meta .proj { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--text); }
+  .header-meta .type { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+  .header-meta .date { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  .ribbon { background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim)); color: #0D0D0D; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; text-align: center; padding: 8px; font-weight: 600; }
+
+  .main { max-width: 960px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* NAV PILLS */
+  .spec-nav { display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+  .spec-pill { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 1px; cursor: default; font-weight: 600; border: 1px solid; }
+  .pill-lit   { color: var(--lit);   border-color: var(--lit);   background: rgba(206,147,216,0.08); }
+  .pill-world { color: var(--world); border-color: var(--world); background: rgba(66,165,245,0.08); }
+  .pill-char  { color: var(--char);  border-color: var(--char);  background: rgba(76,175,80,0.08); }
+  .pill-vis   { color: var(--vis);   border-color: var(--vis);   background: rgba(255,152,0,0.08); }
+  .pill-edit  { color: var(--edit);  border-color: var(--edit);  background: rgba(239,83,80,0.08); }
+
+  /* SPECIALIST CARD */
+  .spec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; margin-bottom: 32px; overflow: hidden; }
+  .spec-header { display: flex; align-items: center; gap: 16px; padding: 20px 28px; border-bottom: 1px solid var(--border); }
+  .spec-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .spec-header-text .spec-role { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; }
+  .spec-header-text .spec-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--text); }
+  .spec-body { padding: 28px; }
+
+  /* LIT */
+  .card-lit .spec-icon  { background: rgba(206,147,216,0.15); }
+  .card-lit .spec-role  { color: var(--lit); }
+  .card-lit .acc        { color: var(--lit); }
+
+  /* WORLD */
+  .card-world .spec-icon { background: rgba(66,165,245,0.15); }
+  .card-world .spec-role { color: var(--world); }
+  .card-world .acc       { color: var(--world); }
+
+  /* CHAR */
+  .card-char .spec-icon { background: rgba(76,175,80,0.15); }
+  .card-char .spec-role { color: var(--char); }
+  .card-char .acc       { color: var(--char); }
+
+  /* VIS */
+  .card-vis .spec-icon { background: rgba(255,152,0,0.15); }
+  .card-vis .spec-role { color: var(--vis); }
+  .card-vis .acc       { color: var(--vis); }
+
+  /* EDIT */
+  .card-edit .spec-icon { background: rgba(239,83,80,0.15); }
+  .card-edit .spec-role { color: var(--edit); }
+  .card-edit .acc       { color: var(--edit); }
+
+  /* BODY ELEMENTS */
+  .spec-body p { font-size: 13.5px; color: #ccc; line-height: 1.9; margin-bottom: 14px; }
+  .spec-body p:last-child { margin-bottom: 0; }
+  .spec-body strong { color: var(--text); }
+  .spec-body em { font-style: italic; color: #bbb; }
+
+  .sub-heading { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+  /* POINT LIST */
+  .point-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .point-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: #ccc; line-height: 1.7; }
+  .point-list li .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+
+  /* SCORE */
+  .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .score-item { background: var(--surface2); border: 1px solid var(--border); padding: 12px 14px; border-radius: 2px; }
+  .score-item .s-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; }
+  .score-item .s-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* BLOCKQUOTE */
+  blockquote { border-left: 3px solid; padding: 12px 20px; margin: 20px 0; background: var(--surface2); border-radius: 0 2px 2px 0; }
+  blockquote p { color: #bbb; font-size: 13px; font-style: italic; margin: 0; }
+
+  /* RECOMENDAÇÕES */
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .rec-item { background: var(--surface2); border: 1px solid var(--border); padding: 12px 16px; border-radius: 2px; font-size: 12.5px; color: #bbb; line-height: 1.6; }
+  .rec-item .rec-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+
+  /* VERDICT */
+  .verdict { background: linear-gradient(135deg, rgba(200,169,110,0.08) 0%, rgba(200,169,110,0.03) 100%); border: 1px solid var(--gold-dim); padding: 20px 24px; border-radius: 2px; margin-top: 32px; }
+  .verdict .v-title { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .verdict p { font-size: 13.5px; color: var(--text); line-height: 1.9; margin-bottom: 10px; }
+  .verdict p:last-child { margin-bottom: 0; }
+
+  .footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); margin-top: 60px; }
+  .footer .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .footer .f-sub { font-size: 9px; color: var(--muted); margin-top: 6px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    .header { flex-direction: column; padding: 24px 20px; }
+    .header-meta { text-align: left; }
+    .scores { grid-template-columns: repeat(2,1fr); }
+    .rec-grid { grid-template-columns: 1fr; }
+    .spec-nav { gap: 6px; }
+    .main { padding: 24px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="logo">StoriaForge</div>
+    <div class="sub">Building System · 5 Especialistas</div>
+  </div>
+  <div class="header-meta">
+    <div class="proj">Pedro Rocha e o Poder do CoMEx</div>
+    <div class="type">Relatório dos 5 Especialistas SFBS</div>
+    <div class="date">Análise gerada via SFBS · Abril 2026 · Vilhelmo de Bahxos</div>
+  </div>
+</div>
+
+<div class="ribbon">Relatório 2 · Análise Especializada · 5 Especialistas em Paralelo</div>
+
+<div class="main">
+
+  <div class="spec-nav">
+    <span class="spec-pill pill-lit">Analista Literário</span>
+    <span class="spec-pill pill-world">Arquiteto de Mundos</span>
+    <span class="spec-pill pill-char">Psicólogo de Personagens</span>
+    <span class="spec-pill pill-vis">Diretor Visual</span>
+    <span class="spec-pill pill-edit">Estrategista Editorial</span>
+  </div>
+
+  <!-- ═══ ANALISTA LITERÁRIO ═══ -->
+  <div class="spec-card card-lit">
+    <div class="spec-header">
+      <div class="spec-icon">📚</div>
+      <div class="spec-header-text">
+        <div class="spec-role">Especialista 1</div>
+        <div class="spec-name">Analista Literário</div>
+      </div>
+    </div>
+    <div class="spec-body">
+
+      <div class="sub-heading acc" style="color:var(--lit)">Posicionamento e Gênero</div>
+      <p><em>Pedro Rocha e o Poder do CoMEx</em> é um <strong>Bildungsroman tecnológico</strong> — um romance de formação ambientado em um presente de near-future. O gênero é raro na literatura brasileira e o autor o executa com consciência: há claramente o modelo canônico (herói + mentor + provação + limiar de maturidade), mas ele está completamente revestido por um verniz contemporâneo de computação quântica, criptomoedas e geopolítica tech.</p>
+      <p>A comparação com Harry Potter e Vaga-Lume, citada no próprio texto, não é arrogância — é posicionamento editorial consciente. Assim como Harry recebe uma herança mágica que o separa do mundo comum, Pedro recebe uma herança tecnológica que o separa dos pares. A diferença decisiva: em Rowling, o poder é mágico e imediato. Em Bahxos, o poder é real, baseado em física quântica, e <em>exige sabedoria para ser exercido</em>. Este é um posicionamento narrativo mais adulto e mais arriscado — e mais original.</p>
+
+      <div class="sub-heading" style="color:var(--lit)">Voz e Estilo</div>
+      <p>A voz narrativa é em terceira pessoa onisciente, com incursões frequentes no ponto de vista de múltiplos personagens. O autor tem uma prosa naturalmente rica, marcada por digressões filosóficas e literárias que revelam um leitor voraz. Os diálogos são o ponto mais forte: o bate-bola entre Pedro e Ovídio tem ritmo, charme e autenticidade — especialmente as trocas irônicas entre o ancião erudito e o adolescente pop.</p>
+      <p>O maior risco estilístico identificado é a <strong>velocidade desigual da narração</strong>: capítulos de formação filosófica (Ovídio ensinando as 7 Leis, o tour pela Espanha) têm densidade e riqueza, mas podem perder o leitor jovem. Capítulos de ação (fuga de Zurique, lançamento em Alcântara) têm excelente ritmo cinematográfico. O autor precisa calibrar esse equilíbrio na revisão final.</p>
+
+      <div class="sub-heading" style="color:var(--lit)">Referências Literárias</div>
+      <ul class="point-list">
+        <li><div class="dot" style="background:var(--lit)"></div><div>A relação Pedro-Ovídio ecoa Aristóteles-Alexandre, Merlim-Artur e Yoda-Luke. O autor conhece seus arquétipos e os usa conscientemente.</div></li>
+        <li><div class="dot" style="background:var(--lit)"></div><div>Dom Quixote como eixo do capítulo 16–18 é uma escolha sofisticada: Pedro é explicitamente confrontado com a pergunta quixotesca — "Noel Skum é um gigante ou um moinho de vento?"</div></li>
+        <li><div class="dot" style="background:var(--lit)"></div><div>As 56 notas de rodapé são o sinal mais claro da ambição enciclopédica da obra. Funcionam como um segundo livro paralelo para o leitor adulto, sem interromper o fluxo principal para o jovem.</div></li>
+        <li><div class="dot" style="background:var(--lit)"></div><div>Tesla como inspiração científica e Olavo de Carvalho como referência filosófica são escolhas que definem um posicionamento cultural específico — o autor precisa estar ciente do alcance e dos limites desse posicionamento no mercado.</div></li>
+      </ul>
+
+      <div class="sub-heading" style="color:var(--lit)">Avaliação Quantitativa</div>
+      <div class="scores">
+        <div class="score-item"><div class="s-val acc" style="color:var(--lit)">8.5</div><div class="s-lbl">Originalidade</div></div>
+        <div class="score-item"><div class="s-val acc" style="color:var(--lit)">7.8</div><div class="s-lbl">Coesão narrativa</div></div>
+        <div class="score-item"><div class="s-val acc" style="color:var(--lit)">9.0</div><div class="s-lbl">Diálogos</div></div>
+      </div>
+
+      <blockquote style="border-color:var(--lit)">
+        <p>"A obra tem ambição rara na ficção brasileira para jovens — um protagonista que lê Dom Quixote, estuda Sêneca e usa computação quântica, tudo no mesmo volume. O desafio é a consistência de ritmo. O potencial de série é inegável."</p>
+      </blockquote>
+
+    </div>
+  </div>
+
+  <!-- ═══ ARQUITETO DE MUNDOS ═══ -->
+  <div class="spec-card card-world">
+    <div class="spec-header">
+      <div class="spec-icon">🌍</div>
+      <div class="spec-header-text">
+        <div class="spec-role">Especialista 2</div>
+        <div class="spec-name">Arquiteto de Mundos</div>
+      </div>
+    </div>
+    <div class="spec-body">
+
+      <div class="sub-heading" style="color:var(--world)">Worldbuilding: Estrutura Geral</div>
+      <p>O universo de <em>Pedro Rocha</em> opera em um realismo aumentado — o mundo é o nosso, com tecnologias reais (IBM Q System Nine, satélites ElSky/SpaceX-análogo, VR, Bitcoin), mas com o CoMEx como singularidade disruptiva. Esta escolha é narrativamente inteligente: evita o ônus de construir um universo fantástico do zero e permite ao autor ancorar toda a aventura em referências verificáveis. O leitor jovem aprende com notas de rodapé sobre física quântica, história e finanças.</p>
+      <p>O mapa geográfico do primeiro volume é surpreendentemente ambicioso: <strong>Brasil (diversas cidades), Virginia/EUA, Genebra, Zurique, Dubai, sete cidades da Espanha, Alcântara/MA, e o espaço orbital</strong>. O CoMEx é, literalmente, um mecanismo de worldbuilding — ele permite ao autor levar o leitor a qualquer cenário em poucos parágrafos sem necessitar de capítulos de deslocamento.</p>
+
+      <div class="sub-heading" style="color:var(--world)">Locações-Chave</div>
+      <ul class="point-list">
+        <li><div class="dot" style="background:var(--world)"></div><div><strong>Laboratório de Benito (Brasil):</strong> estabelecido com detalhes técnicos críveis — computador quântico IBM, bunker subterrâneo, sistema de segurança biométrico. Funciona como o berço do poder.</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div><strong>Virginia House (EUA):</strong> a biblioteca-mundo de Ovídio. Descrita com sensação de imensidão intelectual. O ambiente de formação mais bem construído do texto.</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div><strong>George Bar, Zurique:</strong> o primeiro território do antagonista. Elegância e tensão empresarial — a cena mais cinematográfica do volume.</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div><strong>CLA Alcântara:</strong> tecnicamente preciso e bem pesquisado. A escolha de Alcântara (sítio de lançamento brasileiro real) é um acerto de verossimilhança e orgulho nacional.</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div><strong>ElSky-33 (módulo espacial):</strong> descrito com nível de detalhe técnico excepcional — escudo térmico, propulsores, ISS, gravidade zero. O autor claramente pesquisou a fundo.</div></li>
+      </ul>
+
+      <div class="sub-heading" style="color:var(--world)">O CoMEx — Sistema de Regras</div>
+      <p>O CoMEx possui um sistema de regras coerente e bem estabelecido ao longo do texto, o que é fundamental para qualquer elemento fantástico/tecnológico:</p>
+      <ul class="point-list">
+        <li><div class="dot" style="background:var(--world)"></div><div>Versão portátil: janela de até 1m³, operada por tablet com pinos quânticos</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div>Versão fixa: tamanho de uma porta, ainda instável no início da narrativa</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div>Requer rede de satélites ElSky para posicionamento — dependência de Skum é a vulnerabilidade central</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div>Campo impermeável proporcional à força aplicada — estabelece tensão física real</div></li>
+        <li><div class="dot" style="background:var(--world)"></div><div>Modo de observação vs. modo de acesso — distinção importante para stealth</div></li>
+      </ul>
+      <p>O sistema é coerente, escalável para os próximos 20 volumes e possui limitações dramáticas claras (requer satélites, VPN, bateria, posicionamento). Excelente base de worldbuilding para uma saga longa.</p>
+
+      <div class="sub-heading" style="color:var(--world)">Avaliação Quantitativa</div>
+      <div class="scores">
+        <div class="score-item"><div class="s-val" style="color:var(--world)">9.2</div><div class="s-lbl">Coerência do sistema</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--world)">8.7</div><div class="s-lbl">Riqueza de locações</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--world)">7.5</div><div class="s-lbl">Mapa de conflitos geo</div></div>
+      </div>
+
+      <blockquote style="border-color:var(--world)">
+        <p>"O CoMEx é o worldbuilding. Não é um elemento do mundo — ele é a ferramenta que constrói o mundo capítulo a capítulo. Poucos autores têm a clareza narrativa de fazer seu MacGuffin também ser seu mecanismo de worldbuilding."</p>
+      </blockquote>
+
+    </div>
+  </div>
+
+  <!-- ═══ PSICÓLOGO DE PERSONAGENS ═══ -->
+  <div class="spec-card card-char">
+    <div class="spec-header">
+      <div class="spec-icon">🧠</div>
+      <div class="spec-header-text">
+        <div class="spec-role">Especialista 3</div>
+        <div class="spec-name">Psicólogo de Personagens</div>
+      </div>
+    </div>
+    <div class="spec-body">
+
+      <div class="sub-heading" style="color:var(--char)">Pedro Rocha — Protagonista</div>
+      <p>Pedro é construído com rara autenticidade para a ficção jovem brasileira. Ele é inteligente sem ser insuportavelmente perfeito: tem humor pop (Tony Stark, Indiana Jones, YouTube), é emotivo com a família, tem medos legítimos, e não assume imediatamente a grandeza de seu papel. Sua maior qualidade narrativa é a <strong>proporcionalidade da reação</strong> — ele chora pela doença do avô, ri das gafes de Ovídio, sente saudade da mãe em Dubai. Isso o humaniza continuamente.</p>
+      <p>Arco do volume 1: Pedro passa de <em>adolescente curioso</em> para <em>guardião em formação</em>. O capítulo final (véspera do lançamento) mostra um Pedro capaz de desafiar Noel Skum com compostura, citar Napoleon Hill e registrar afeto por Ovídio no mesmo intervalo. É uma transformação bem calibrada para um primeiro volume.</p>
+      <p><strong>Ponto de atenção:</strong> o trauma da doença do avô não tem resolução emocional no volume — Benito aparece pouco depois do capítulo 3. O leitor pode sentir falta desta linha emocional no desenvolvimento central da obra.</p>
+
+      <div class="sub-heading" style="color:var(--char)">Prof. Ovídio Naso — Mentor</div>
+      <p>Ovídio é o personagem mais bem escrito da obra. Austero, irônico, erudito, mas capaz de extrema ternura (a mensagem "também o amo" com dedos trêmulos é o momento emocional mais forte do livro). Seu arco no volume 1 é o do <strong>guardião relutante que se rende ao amor</strong> — ele queria nada com adolescentes e termina o volume profundamente apaixonado por seu pupilo.</p>
+      <p>A ironia de Ovídio é construída com precisão: ele usa o humor para manter distância emocional que vai sendo paulatinamente destruída por Pedro. Esta é a relação mais rica da obra.</p>
+
+      <div class="sub-heading" style="color:var(--char)">Benito Rocha — O Visionário Moribundo</div>
+      <p>Benito é o arquétipo do Sábio que Parte — ele prepara o terreno para o herói e se retira. A cena do laboratório (capítulos 3–4) é sua melhor aparição: a combinação de elegância científica, humor gentil e emotividade contida é poderosa. O encontro com Skum em Zurique mostra sua astúcia política. Porém, sua ausência relativa no restante do texto é uma lacuna que o autor precisará endereçar.</p>
+
+      <div class="sub-heading" style="color:var(--char)">Noel Skum — Antagonista Ambíguo</div>
+      <p>Skum é o ponto mais original da galeria de personagens. Ele não é um vilão de filme — é um visionário cujos meios e motivações se alinham parcialmente com Pedro e se opõem em outros aspectos. A ambiguidade é deliberada e sofisticada: <em>"será que não estou, como Quixote, a substituir a realidade por produto puro de minha imaginação?"</em> — Pedro questiona sua própria percepção do antagonista.</p>
+      <p>A frase de Skum para Pedro no palco de Alcântara — <em>"a luta pela vida nem sempre é vantajosa aos fortes nem aos espertos; mais cedo ou mais tarde, quem cativa a vitória é aquele que crê plenamente"</em> — é ambígua de propósito: é uma ameaça? Uma admiração? Uma declaração de intenção? Esse nível de complexidade em um antagonista é raro e deve ser mantido nos volumes seguintes.</p>
+
+      <div class="sub-heading" style="color:var(--char)">Avaliação Quantitativa</div>
+      <div class="scores">
+        <div class="score-item"><div class="s-val" style="color:var(--char)">8.8</div><div class="s-lbl">Profundidade — Pedro</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--char)">9.5</div><div class="s-lbl">Profundidade — Ovídio</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--char)">8.2</div><div class="s-lbl">Ambiguidade — Skum</div></div>
+      </div>
+
+      <blockquote style="border-color:var(--char)">
+        <p>"A dupla Pedro-Ovídio é o coração da obra e seu maior ativo comercial. A cena 'também o amo' vale um trailer inteiro. O autor deve proteger esta relação como o núcleo emocional da série, pois é o que diferencia esta saga de qualquer outra."</p>
+      </blockquote>
+
+    </div>
+  </div>
+
+  <!-- ═══ DIRETOR DE PROGRAMAÇÃO VISUAL ═══ -->
+  <div class="spec-card card-vis">
+    <div class="spec-header">
+      <div class="spec-icon">🎬</div>
+      <div class="spec-header-text">
+        <div class="spec-role">Especialista 4</div>
+        <div class="spec-name">Diretor de Programação Visual</div>
+      </div>
+    </div>
+    <div class="spec-body">
+
+      <div class="sub-heading" style="color:var(--vis)">Paleta Visual e Identidade da Obra</div>
+      <p>A identidade visual de <em>Pedro Rocha</em> já está parcialmente definida pela própria narrativa. O CoMEx cria portais luminosos — uma janela de luz azulada que se abre em qualquer superfície. Esta imagem é o logo natural da franquia: <strong>um retângulo de luz pulsante sobre qualquer fundo</strong>. Simples, reconhecível, carregado de significado.</p>
+      <p>A paleta sugerida pela narrativa é: <strong>negro profundo</strong> (laboratório, espaço, mistério), <strong>azul quântico</strong> (portais CoMEx, computação, Virginia House), <strong>dourado envelhecido</strong> (filosofia, Ovídio, sabedoria, livros), <strong>vermelho-alaranjado</strong> (lançamento do foguete, Alcântara, perigo e poder). Esta é uma paleta de série para adultos jovens — muito mais próxima de Dark ou Stranger Things do que de Harry Potter.</p>
+
+      <div class="sub-heading" style="color:var(--vis)">Cenas com Alto Potencial Visual</div>
+      <ul class="point-list">
+        <li><div class="dot" style="background:var(--vis)"></div><div><strong>Portal sobre as Cataratas do Iguaçu:</strong> janela dimensional com névoa e som de queda d'água. Cena de abertura perfeita para adaptação. Visualmente inesquecível.</div></li>
+        <li><div class="dot" style="background:var(--vis)"></div><div><strong>Pedro engatinhando entre dois países:</strong> imagem cômica e poderosa. O herói não "teleporta" — ele engatinha. Esta humildade visual é o coração da marca.</div></li>
+        <li><div class="dot" style="background:var(--vis)"></div><div><strong>Lançamento do foguete em Alcântara:</strong> fogo, fumaça, contagem regressiva em coro. Clímax visual perfeito para um cartaz ou trailer.</div></li>
+        <li><div class="dot" style="background:var(--vis)"></div><div><strong>Ovídio com o cachimbo entre as estantes:</strong> imagem clássica de mentor, com o nariz adunco inconfundível. Um personagem desenhável desde a primeira aparição.</div></li>
+        <li><div class="dot" style="background:var(--vis)"></div><div><strong>Pedro no espaço com o CoMEx na bolsa:</strong> a cena final implícita do volume. Teenager com artefato quântico em órbita. Poster de série pronto.</div></li>
+      </ul>
+
+      <div class="sub-heading" style="color:var(--vis)">Potencial Multiplataforma</div>
+      <p>A obra foi concebida explicitamente como multiplataforma (livro, didático, podcast, filme, games) — e a narrativa suporta isso. O CoMEx como mecânica de jogo seria imediato: o jogador controla Pedro e usa o portal para navegar o mundo. Virginia House como hub, com missões em locações reais. Integração com currículo escolar (as 7 Leis, as obras clássicas) transforma o entretenimento em educação.</p>
+      <p>Para adaptação audiovisual, o volume 1 funciona como <strong>série de 8 episódios</strong>: Capítulos 1–4 (3 episódios de estabelecimento), Capítulos 5–11 (3 episódios de formação/tensão), Capítulos 12–21 (2 episódios de expansão e limiar). O cliffhanger natural é o lançamento do foguete no episódio 8.</p>
+
+      <div class="sub-heading" style="color:var(--vis)">Avaliação Quantitativa</div>
+      <div class="scores">
+        <div class="score-item"><div class="s-val" style="color:var(--vis)">9.5</div><div class="s-lbl">Potencial visual</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--vis)">9.0</div><div class="s-lbl">Adaptabilidade série</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--vis)">8.5</div><div class="s-lbl">Identidade de franquia</div></div>
+      </div>
+
+      <blockquote style="border-color:var(--vis)">
+        <p>"O portal luminoso sobre qualquer superfície é um dos símbolos visuais mais fortes que vi em uma obra brasileira recente. É simples, escalável e carregado de significado filosófico. Quem controla a janela, controla o mundo."</p>
+      </blockquote>
+
+    </div>
+  </div>
+
+  <!-- ═══ ESTRATEGISTA EDITORIAL ═══ -->
+  <div class="spec-card card-edit">
+    <div class="spec-header">
+      <div class="spec-icon">📊</div>
+      <div class="spec-header-text">
+        <div class="spec-role">Especialista 5</div>
+        <div class="spec-name">Estrategista Editorial</div>
+      </div>
+    </div>
+    <div class="spec-body">
+
+      <div class="sub-heading" style="color:var(--edit)">Posicionamento de Mercado</div>
+      <p>O livro se posiciona no cruzamento de três categorias que individualmente têm alto desempenho no mercado editorial brasileiro: <strong>ficção científica jovem</strong> (mercado em crescimento pós-Percy Jackson), <strong>filosofia acessível</strong> (nicho consolidado por autores como Clóvis de Barros) e <strong>narrativa de formação</strong> (evergreen de livrarias). A combinação das três é inédita no Brasil — este é o principal argumento para editoras independentes e também para a plataforma StoriaForge.</p>
+      <p>O público primário é claro: <strong>jovens de 12–18 anos com inclinação intelectual</strong> (o "nerd curioso" brasileiro, que existe em grande número e é mal atendido pelo mercado local). O público secundário é igualmente expressivo: <strong>adultos de 25–40</strong> que reconhecem as referências filosóficas e tecnológicas e compram para os filhos — ou para si mesmos.</p>
+
+      <div class="sub-heading" style="color:var(--edit)">Pontos Fortes Editorialmente</div>
+      <ul class="point-list">
+        <li><div class="dot" style="background:var(--edit)"></div><div>Saga planejada em 21 volumes com arco claro — cada volume é um ano na vida de Pedro, dos 14 aos 21 anos. Previsibilidade excelente para editoras e comunidades de fãs.</div></li>
+        <li><div class="dot" style="background:var(--edit)"></div><div>Conteúdo educacional orgânico (7 Leis, filosofia, idiomas, finanças) sem ser didático — permite parcerias com editoras educacionais e escolas.</div></li>
+        <li><div class="dot" style="background:var(--edit)"></div><div>Protagonista brasileiro em cenários globais — raro e valioso para o orgulho nacional e para exportação.</div></li>
+        <li><div class="dot" style="background:var(--edit)"></div><div>O "co-autor implícito" (notas de rodapé, referências reais) cria um universo expandido já no volume 1 — base para guias, podcasts, materiais complementares.</div></li>
+      </ul>
+
+      <div class="sub-heading" style="color:var(--edit)">Pontos a Endereçar na Revisão</div>
+      <div class="rec-grid">
+        <div class="rec-item">
+          <div class="rec-label" style="color:var(--edit)">Ritmo</div>
+          Capítulos de formação filosófica precisam de âncoras de ação para manter o leitor jovem engajado. Sugere-se intercalar episódio prático do CoMEx a cada grande bloco filosófico.
+        </div>
+        <div class="rec-item">
+          <div class="rec-label" style="color:var(--edit)">Ausência de Benito</div>
+          O avô some emocionalmente após o cap. 4. Inserir uma cena por arco (formação, confronto, expansão) com Benito via portal manteria a linha emocional mais aquecida.
+        </div>
+        <div class="rec-item">
+          <div class="rec-label" style="color:var(--edit)">Referências datas-sensíveis</div>
+          Referências a Noel Skum como análogo a Elon Musk (Tensa Motors / ElSky) podem envelhecer mal ou gerar questões legais. Considerar maior distância ficcional.
+        </div>
+        <div class="rec-item">
+          <div class="rec-label" style="color:var(--edit)">Título e capa</div>
+          "e o Poder do CoMEx" é forte mas técnico. Verificar se "CoMEx" ressoa com o público jovem sem explicação prévia. O subtítulo "Portal Quântico" ou similar poderia ajudar na primeira edição.
+        </div>
+      </div>
+
+      <div class="sub-heading" style="color:var(--edit)">Modelo StoriaForge — Estratégia Fundadores</div>
+      <p>O modelo de 100 Fundadores a R$600/ano é adequado para a fase de validação. A obra justifica o valor pelo nível intelectual e pela proposta multiplataforma. O risco é que o público jovem (público primário) tem baixo poder de compra — o modelo de fundadores deve mirar prioritariamente <strong>adultos que acreditam no projeto formativo</strong> (pais, professores, empresários alinhados com o conteúdo filosófico).</p>
+      <p>A combinação livro físico + plataforma digital + comunidade (Iniciados → Aprendizes → Guardiões → Arquitetos) é um modelo de negócio coerente com a própria narrativa da obra — o universo do produto espelha o universo da história. Esta congruência é rara e extremamente valiosa para o marketing.</p>
+
+      <div class="sub-heading" style="color:var(--edit)">Avaliação Quantitativa</div>
+      <div class="scores">
+        <div class="score-item"><div class="s-val" style="color:var(--edit)">9.0</div><div class="s-lbl">Potencial de série</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--edit)">8.5</div><div class="s-lbl">Apelo de nicho</div></div>
+        <div class="score-item"><div class="s-val" style="color:var(--edit)">7.8</div><div class="s-lbl">Prontidão editorial</div></div>
+      </div>
+
+      <blockquote style="border-color:var(--edit)">
+        <p>"Este livro não precisa competir com Harry Potter. Ele compete com uma lacuna. Nenhuma saga brasileira está formando jovens com filosofia real, tecnologia real e aventura real ao mesmo tempo. Esta é a posição — e ela está aberta."</p>
+      </blockquote>
+
+    </div>
+  </div>
+
+  <!-- VEREDICTO CONSOLIDADO -->
+  <div class="verdict">
+    <div class="v-title">Veredicto Consolidado — StoriaForge SFBS</div>
+    <p><em>Pedro Rocha e o Poder do CoMEx</em> é uma obra de alto potencial para a literatura brasileira jovem. Seus pontos mais fortes — a relação Pedro-Ovídio, o sistema coerente do CoMEx, o antagonista ambíguo Skum, e a ambição enciclopédica — são diferenciadores reais no mercado. A obra está no nível de um segundo ou terceiro rascunho de qualidade: a estrutura está sólida, os personagens vivos, o mundo construído. O que falta é refinamento de ritmo e uma revisão final focada no equilíbrio entre os registros filosófico e de aventura.</p>
+    <p>A saga de 21 volumes é um projeto de vida literária — e o volume 1 estabelece as bases com solidez. A StoriaForge recomenda avançar para o processo editorial completo com prioridade para este projeto, priorizando: (1) revisão de ritmo capítulos 6–9, (2) estrutura de arco emocional Benito, (3) alinhamento visual de marca para a capa e materiais de lançamento.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-logo">StoriaForge</div>
+  <div class="f-sub">Building System · storiaforge.com · Relatório dos 5 Especialistas</div>
+</div>
+
+</body>
+</html>

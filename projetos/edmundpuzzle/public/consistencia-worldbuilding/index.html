@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SFBS · Consistência de Worldbuilding — Edmund Puzzle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --gold: #C8A96E;
+    --gold-dim: #8B6914;
+    --text: #E8E2D9;
+    --muted: #888;
+    --ok: #4CAF50;
+    --warn: #FF9800;
+    --err: #F44336;
+    --blue: #42A5F5;
+    --purple: #CE93D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Josefin Sans', sans-serif; font-size: 14px; line-height: 1.7; }
+
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 36px 56px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .header-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .header-brand .sub { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .header-meta { text-align: right; }
+  .header-meta .proj { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--text); line-height: 1.2; }
+  .header-meta .type { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+  .header-meta .date { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+
+  .ribbon { background: linear-gradient(90deg, var(--gold-dim), var(--gold) 50%, var(--gold-dim)); color: #0D0D0D; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; text-align: center; padding: 9px; font-weight: 600; }
+
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin: 52px 0 22px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .section-title::before { content: '◈'; font-size: 10px; opacity: 0.7; }
+  .section-title:first-child { margin-top: 0; }
+
+  .overview { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 28px 32px; border-radius: 2px; margin-bottom: 36px; }
+  .overview p { color: var(--text); font-size: 14.5px; line-height: 1.95; margin-bottom: 14px; }
+  .overview p:last-child { margin-bottom: 0; }
+  .overview em { color: var(--gold); font-style: italic; }
+  .overview strong { color: var(--gold); }
+
+  /* CAMADAS ONTOLÓGICAS */
+  .camadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
+  .camada { background: var(--surface); border: 1px solid var(--border); padding: 22px 20px; border-radius: 2px; position: relative; overflow: hidden; }
+  .camada::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
+  .camada-1::before { background: var(--gold); }
+  .camada-2::before { background: var(--blue); }
+  .camada-3::before { background: var(--purple); }
+  .camada .cn { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .camada-1 .cn { color: var(--gold); }
+  .camada-2 .cn { color: var(--blue); }
+  .camada-3 .cn { color: var(--purple); }
+  .camada .ct { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .camada .cd { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+  .camada .cs { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px; padding: 3px 8px; display: inline-block; border-radius: 1px; }
+  .camada-1 .cs { background: rgba(200,169,110,0.1); color: var(--gold); border: 1px solid var(--gold-dim); }
+  .camada-2 .cs { background: rgba(66,165,245,0.1); color: var(--blue); border: 1px solid #1565c0; }
+  .camada-3 .cs { background: rgba(156,39,176,0.1); color: var(--purple); border: 1px solid #6a1b9a; }
+
+  /* TENSÕES */
+  .tensao { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--warn); padding: 22px 26px; margin-bottom: 12px; border-radius: 2px; }
+  .tensao .tt-label { font-size: 9px; letter-spacing: 2px; color: var(--warn); text-transform: uppercase; margin-bottom: 8px; }
+  .tensao .tt-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+  .tensao .tt-prob { margin-bottom: 12px; }
+  .tensao .tt-prob-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .tensao .tt-prob-body { font-size: 13px; color: #bbb; line-height: 1.7; }
+  .tensao .tt-res { background: rgba(76,175,80,0.05); border: 1px solid rgba(76,175,80,0.2); padding: 12px 16px; border-radius: 2px; }
+  .tensao .tt-res-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #4CAF50; margin-bottom: 6px; }
+  .tensao .tt-res-body { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+
+  /* RELÍQUIAS */
+  .reliquia-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
+  .reliquia-card { background: var(--surface); border: 1px solid var(--border); padding: 16px 18px; border-radius: 2px; display: flex; gap: 14px; align-items: flex-start; }
+  .reliquia-card .rn { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--gold-dim); font-weight: 300; line-height: 1; flex-shrink: 0; width: 28px; }
+  .reliquia-card .rt { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+  .reliquia-card .rd { font-size: 12px; color: #aaa; line-height: 1.55; }
+
+  /* O QUE NÃO MEXER */
+  .solido-list { display: flex; flex-direction: column; gap: 8px; }
+  .solido-item { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); padding: 16px 18px; border-radius: 2px; align-items: flex-start; }
+  .solido-item .si-num { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); font-weight: 300; line-height: 1; flex-shrink: 0; width: 24px; }
+  .solido-item .si-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .solido-item .si-body { font-size: 12.5px; color: #aaa; line-height: 1.6; }
+
+  /* PERGUNTAS DE CONSISTÊNCIA */
+  .perg-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .perg { background: linear-gradient(135deg, rgba(200,169,110,0.04), rgba(200,169,110,0.01)); border: 1px solid var(--gold-dim); padding: 22px 26px; border-radius: 2px; }
+  .perg .pg-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--gold-dim); float: right; line-height: 1; margin-left: 16px; }
+  .perg .pg-label { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .perg .pg-q { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text); line-height: 1.5; }
+  .perg .pg-body { font-size: 13px; color: #bbb; line-height: 1.75; clear: both; }
+
+  /* SCORE */
+  .score-box { background: var(--surface); border: 1px solid var(--gold-dim); padding: 28px 36px; border-radius: 2px; display: flex; align-items: center; gap: 32px; margin-bottom: 36px; }
+  .score-box .sv { font-family: 'Cormorant Garamond', serif; font-size: 64px; color: var(--gold); font-weight: 300; line-height: 1; }
+  .score-box .sd { flex: 1; }
+  .score-box .sd-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .score-box .sd-body { font-size: 12.5px; color: #aaa; line-height: 1.65; }
+  .score-box .sd-delta { font-size: 11px; color: var(--ok); margin-top: 8px; letter-spacing: 0.5px; }
+
+  .notice { background: rgba(200,169,110,0.05); border: 1px solid var(--gold-dim); padding: 18px 22px; border-radius: 2px; margin-top: 36px; }
+  .notice .nt { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .notice p { font-size: 13px; color: #bbb; line-height: 1.8; }
+
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); margin-top: 64px; }
+  .footer .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .footer .f-sub { font-size: 9px; color: var(--muted); margin-top: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    .header { flex-direction: column; padding: 24px 20px 18px; }
+    .header-meta { text-align: left; }
+    .camadas { grid-template-columns: 1fr; }
+    .reliquia-grid { grid-template-columns: 1fr; }
+    .score-box { flex-direction: column; }
+    .main { padding: 28px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="logo">StoriaForge</div>
+    <div class="sub">Building System · SFBS</div>
+  </div>
+  <div class="header-meta">
+    <div class="proj">Edmund Puzzle</div>
+    <div class="type">Aventura Espiritual · VR/XR · Guerra Sobrenatural</div>
+    <div class="date">Consistência de Worldbuilding v2 · Abril 2026 · Adriano Barros Gilberti</div>
+  </div>
+</div>
+
+<div class="ribbon">Relatório 3 · Consistência de Worldbuilding · Cosmologia + Tensões + Relíquias + O Que Não Mexer</div>
+
+<div class="main">
+
+  <div class="section-title">Score Geral de Consistência</div>
+  <div class="score-box">
+    <div class="sv">7.0</div>
+    <div class="sd">
+      <div class="sd-title">Pontuação SFBS de Consistência — v2</div>
+      <div class="sd-body">Melhora significativa em relação ao 6.5/10 da v1, calculado com acesso ao material real. O universo tem estrutura ontológica coerente em três camadas, sistema tecnológico-espiritual bem desenvolvido, e base mitológica sólida. As lacunas críticas estão em Economia (0/10), Seres Fantásticos (taxonomia incompleta), e convergência narrativa entre os dois títulos.</div>
+      <div class="sd-delta">↑ +0.5 em relação à análise anterior — com material completo</div>
+    </div>
+  </div>
+
+  <div class="section-title">Cosmologia — As Três Camadas Ontológicas</div>
+  <div class="camadas">
+    <div class="camada camada-1">
+      <div class="cn">Camada 1</div>
+      <div class="ct">O Mundo Histórico</div>
+      <div class="cd">Os 10 cenários reais onde as relíquias foram deixadas. O tecido da história humana — do Egito Antigo ao Velho Oeste ao Japão contemporâneo.</div>
+      <span class="cs">Plenamente desenvolvido</span>
+    </div>
+    <div class="camada camada-2">
+      <div class="cn">Camada 2</div>
+      <div class="ct">O Vazio Profundo</div>
+      <div class="cd">Espaço interdimensional onde forças espirituais batem pela proeminência. Edmund fica preso aqui. Instalação tecnologicamente avançada com celas simples — paradoxo de alta tecnologia aprisionando o sagrado.</div>
+      <span class="cs">Subespecificado</span>
+    </div>
+    <div class="camada camada-3">
+      <div class="cn">Camada 3</div>
+      <div class="ct">O Transcendente</div>
+      <div class="cd">Origem das relíquias e das forças divinas. Aludida pelo Intróito (João 1:1-4), pela Escada de Jacó (Gênesis 28), e pelo dom da água sagrada do cálice.</div>
+      <span class="cs">Fundamento implícito</span>
+    </div>
+  </div>
+  <div class="overview">
+    <p>Esta estrutura de três camadas é <strong>internamente coerente</strong>. O problema é que só a Camada 1 está plenamente desenvolvida. O Vazio Profundo (Camada 2) é o cenário da maior parte da tensão, mas permanece subespecificado. A Camada 3 existe apenas como fundamento implícito — o que é suficiente para o tom, mas insuficiente para a mitologia do universo.</p>
+  </div>
+
+  <div class="section-title">Relíquias Identificadas</div>
+  <div class="reliquia-grid">
+    <div class="reliquia-card">
+      <div class="rn">01</div>
+      <div>
+        <div class="rt">O Cálice</div>
+        <div class="rd">Comunhão eucarística. Primeiro objeto interativo — Mr. Moore o usa para abençoar Edmund antes da missão.</div>
+      </div>
+    </div>
+    <div class="reliquia-card">
+      <div class="rn">02</div>
+      <div>
+        <div class="rt">Pão / Peixe / Trigo</div>
+        <div class="rd">Eucaristia e milagre da multiplicação. Primeiro puzzle demonstrado — 10 peças, relógio de areia como pressão temporal.</div>
+      </div>
+    </div>
+    <div class="reliquia-card">
+      <div class="rn">10</div>
+      <div>
+        <div class="rt">A Escada de Jacó</div>
+        <div class="rd">Último cenário — visão do divino conectando céu e terra (Gênesis 28). Síntese de toda a missão.</div>
+      </div>
+    </div>
+    <div class="reliquia-card" style="border-style:dashed;opacity:0.6;">
+      <div class="rn">03–09</div>
+      <div>
+        <div class="rt">Relíquias Intermediárias</div>
+        <div class="rd">7 relíquias nos cenários intermediários — não especificadas no material disponível. Lacuna a preencher.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Tensões de Consistência Críticas</div>
+
+  <div class="tensao">
+    <div class="tt-label">Tensão · 01</div>
+    <div class="tt-title">Relógio vs. Água Sagrada — Qual é a condição necessária?</div>
+    <div class="tt-prob">
+      <div class="tt-prob-label">O problema</div>
+      <div class="tt-prob-body">Se a água sagrada de Mr. Moore confere capacidade de viagem temporal, por que o relógio destruído prende Edmund? E se o relógio é condição necessária, por que Moore não preveniu sua perda?</div>
+    </div>
+    <div class="tt-res">
+      <div class="tt-res-label">Resolução proposta — coerente com o universo</div>
+      <div class="tt-res-body">A água sagrada confere PERCEPÇÃO — Edmund vê as anomalias temporais. O relógio confere CONTROLE — Edmund navega com precisão. Sem o relógio, ele percebe as eras mas não escolhe para onde ir. Isso torna a destruição do relógio um risco calculado pelos Seres das Sombras: não precisam matar Edmund — apenas torná-lo um navegador sem bússola.</div>
+    </div>
+  </div>
+
+  <div class="tensao">
+    <div class="tt-label">Tensão · 02</div>
+    <div class="tt-title">Edmund resolve puzzles enquanto está preso no Vazio Profundo?</div>
+    <div class="tt-prob">
+      <div class="tt-prob-label">O problema</div>
+      <div class="tt-prob-body">Edmund está aprisionado na Camada 2, mas precisa resolver puzzles nos cenários históricos (Camada 1). Como ele age em múltiplas camadas simultaneamente?</div>
+    </div>
+    <div class="tt-res">
+      <div class="tt-res-label">Resolução proposta — coerente com o universo</div>
+      <div class="tt-res-body">O Vazio Profundo tem janelas para os cenários históricos — Edmund pode se projetar para cada era a partir de sua cela, mas não pode sair fisicamente até que todas as relíquias sejam restauradas. Cada relíquia é uma chave que desestabiliza o Vazio. Completar as 10 restaurações libera Edmund — e é nesse momento que Beth chega para o encontro final.</div>
+    </div>
+  </div>
+
+  <div class="tensao">
+    <div class="tt-label">Tensão · 03</div>
+    <div class="tt-title">Comunicação Interlingual — como Edmund fala em eras não-modernas?</div>
+    <div class="tt-prob">
+      <div class="tt-prob-label">O problema</div>
+      <div class="tt-prob-body">Edmund interage no Egito Antigo, era medieval, Velho Oeste. Nenhum idioma é explicado. Sem solução estabelecida, cada cenário fica narrativamente frágil.</div>
+    </div>
+    <div class="tt-res">
+      <div class="tt-res-label">Resolução proposta — coerente com o universo</div>
+      <div class="tt-res-body">A água sagrada do cálice confere DOM DE LÍNGUAS — a mesma graça pentecostal de Atos 2 que permitiu aos apóstolos comunicar o Evangelho a todas as nações. Não é solução de conveniência: é teologicamente consistente com um projeto baseado na continuidade da ação divina na história.</div>
+    </div>
+  </div>
+
+  <div class="tensao">
+    <div class="tt-label">Tensão · 04</div>
+    <div class="tt-title">O Paradoxo Moral de Beth — como co-protagonista de projeto evangelístico?</div>
+    <div class="tt-prob">
+      <div class="tt-prob-label">O problema</div>
+      <div class="tt-prob-body">Beth trabalha em "zonas cinzentas" — às vezes age ilegalmente para clientes poderosos. Ela é co-protagonista de um projeto com propósito evangelístico explícito.</div>
+    </div>
+    <div class="tt-res">
+      <div class="tt-res-label">Resolução — esta tensão NÃO deve ser resolvida antecipadamente</div>
+      <div class="tt-res-body">Esta tensão é o arco. Beth não começa como heroína — começa como personagem moralmente complexa convocada para além de seus valores atuais. Sua confrontação com Mt 16:26 ("que adianta ganhar o mundo e perder a alma?") é o motor da conversão. Resolver prematuramente destrói o arco de redenção.</div>
+    </div>
+  </div>
+
+  <div class="section-title">O Que Está Mais Sólido — Não Mexer</div>
+  <div class="solido-list">
+    <div class="solido-item">
+      <div class="si-num">1</div>
+      <div>
+        <div class="si-title">A abertura de Edmund</div>
+        <div class="si-body">Acordar na cela do Vazio Profundo com humor seco e fé inabalável é a cena mais forte do material. A voz narrativa aqui não tem equivalente nos games cristãos conhecidos.</div>
+      </div>
+    </div>
+    <div class="solido-item">
+      <div class="si-num">2</div>
+      <div>
+        <div class="si-title">A mecânica de passagens bíblicas como health/power</div>
+        <div class="si-body">Tecnicamente elegante, teologicamente consistente, narrativamente integrada. A tríade que todo game cristão tenta e raramente consegue.</div>
+      </div>
+    </div>
+    <div class="solido-item">
+      <div class="si-num">3</div>
+      <div>
+        <div class="si-title">Os Tamagotchis como inimigos no Japão</div>
+        <div class="si-body">Detalhe de design que captura tecnologia corrompida com especificidade cultural precisa. É o tipo de criatividade que diferencia um universo de todos os outros.</div>
+      </div>
+    </div>
+    <div class="solido-item">
+      <div class="si-num">4</div>
+      <div>
+        <div class="si-title">"Tetelestai" como restore total</div>
+        <div class="si-body">A última palavra de Cristo como comando de restauração é simultaneamente genial e reverente. Não trivializa — consagra a mecânica.</div>
+      </div>
+    </div>
+    <div class="solido-item">
+      <div class="si-num">5</div>
+      <div>
+        <div class="si-title">A Revolução de 1917 como abertura do Capítulo 2</div>
+        <div class="si-body">Ancora o universo místico em história verificável com ousadia editorial rara. Edmund não caça relíquias abstratas — restaura memória espiritual que o totalitarismo tentou destruir.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Três Perguntas que a Consistência Exige Resposta</div>
+  <div class="perg-grid">
+    <div class="perg">
+      <div class="pg-num">1</div>
+      <div class="pg-label">Pergunta de Consistência · 01</div>
+      <div class="pg-q">Qual é a natureza exata do Vazio Profundo antes de Edmund chegar?</div>
+      <div class="pg-body">Havia outros presos? Quem construiu a instalação tecnológica? É construção dos Seres das Sombras ou zona natural que eles habitaram? Esta resposta define se o universo tem antagonistas construtivos (que erguem coisas) ou apenas destrutivos — e isso muda a natureza da ameaça.</div>
+    </div>
+    <div class="perg">
+      <div class="pg-num">2</div>
+      <div class="pg-label">Pergunta de Consistência · 02</div>
+      <div class="pg-q">O que une as 10 relíquias além do fato de serem cristãs?</div>
+      <div class="pg-body">Há um padrão temporal (cada uma de uma época diferente), geográfico (cada continente), ou temático (cada uma representa um atributo divino)? Este padrão, se existir, transforma 10 puzzles isolados em uma revelação progressiva — e cria a camada de coerência que um universo de 21 volumes exige.</div>
+    </div>
+    <div class="perg">
+      <div class="pg-num">3</div>
+      <div class="pg-label">Pergunta de Consistência · 03</div>
+      <div class="pg-q">O que acontece com os Seres das Sombras quando Edmund completa a missão?</div>
+      <div class="pg-body">São destruídos? Expulsos do Vazio? Apenas derrotados nesta batalha, mas existentes para a próxima? A resposta define o registro de esperança do universo — vitória definitiva (apocalipse) ou vigilância contínua (guerra espiritual como condição permanente). Ambos são teologicamente sustentáveis; apenas um serve à saga de 21 títulos.</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <div class="nt">Nota da Análise</div>
+    <p>Consistência de Worldbuilding v2 — revisão completa com acesso ao material integral. Baseado em 5 capítulos narrativos, roteiro completo, GDD de Beth Puzzle, e assets visuais do Universo Edmund. As resoluções propostas para as tensões são Grau III (proposta) — requerem aprovação do autor antes de se tornarem canônicas.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-logo">StoriaForge</div>
+  <div class="f-sub">Building System · storiaforge.com · Consistência de Worldbuilding · Edmund Puzzle · Abril 2026</div>
+</div>
+
+</body>
+</html>
