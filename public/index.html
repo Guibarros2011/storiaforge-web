@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -28,6 +28,8 @@
   --storia-amber: rgba(176,136,48,0.9);
   --relic: #C4763A;
   --relic-dim: rgba(196,118,58,0.35);
+  --sacred-ochre: #c8a16a;
+  --sacred-ochre-dim: rgba(200,161,106,0.35);
   --radius: 2px;
 }
 *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent }
@@ -79,27 +81,53 @@ nav {
 /* HERO */
 #hero {
   min-height: 100vh;
+  min-height: 100svh;
   display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  text-align:center; padding: 80px 24px 60px;
-  position:relative; overflow:visible;
+  align-items:center; justify-content:space-between;
+  text-align:center; padding: 92px 24px 42px;
+  position:relative; overflow:hidden;
+  background:#02070b;
 }
 #hero::before {
   content:''; position:absolute; inset:0;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(42,74,94,0.5) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 40% at 20% 0%, rgba(176,136,48,0.08) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 50% at 80% 10%, rgba(15,34,64,0.4) 0%, transparent 60%);
+    radial-gradient(ellipse 70% 58% at 50% 48%, rgba(0,0,0,0) 0%, rgba(2,7,11,0.18) 54%, rgba(2,7,11,0.74) 100%),
+    linear-gradient(180deg, rgba(2,7,11,0.72) 0%, rgba(2,7,11,0.05) 28%, rgba(2,7,11,0.14) 58%, rgba(15,37,53,0.92) 100%);
   pointer-events:none;
+  z-index:1;
 }
-#hero > * { position:relative; z-index:1; }
+#hero::after {
+  content:''; position:absolute; left:0; right:0; bottom:-1px; height:28vh;
+  background: linear-gradient(to bottom, transparent, var(--sea-deep));
+  pointer-events:none; z-index:1;
+}
+#hero > * { position:relative; z-index:2; }
+.hero-cinema {
+  position:absolute; inset:0; z-index:0;
+  background:#02070b;
+}
+.hero-cinema video {
+  width:100%; height:100%; object-fit:cover; display:block;
+  filter:saturate(1.08) contrast(1.04);
+}
+.hero-v3-top {
+  width:100%;
+  min-height:0;
+  display:flex; align-items:flex-start; justify-content:center;
+}
+.hero-v3-bottom {
+  position:absolute; left:50%; bottom:82px; transform:translateX(-50%);
+  width:calc(100% - 48px); max-width:820px; margin:0 auto;
+  display:flex; flex-direction:column; align-items:center;
+}
 .hero-eyebrow {
   font-family:'Cormorant Garamond', serif;
   font-size:0.72rem; letter-spacing:0.5em; text-transform:uppercase;
-  color: var(--gold); opacity:0.8; margin-bottom: 28px;
+  color: var(--gold); opacity:0.88; margin-bottom: 12px;
+  text-shadow:0 2px 16px rgba(0,0,0,0.7);
   animation: fadeUp 0.8s ease both;
 }
-.hero-brand { margin-bottom: 16px; animation: fadeUp 0.8s 0.1s ease both; }
+.hero-brand { margin-bottom: 12px; animation: fadeUp 0.8s 0.1s ease both; }
 .hero-brand-text {
   font-family:'Cormorant Garamond', serif;
   font-size: clamp(3.5rem, 8vw, 7rem);
@@ -107,13 +135,46 @@ nav {
 }
 .hero-brand-text .storia { color: var(--gold); font-style:italic; }
 .hero-brand-text .forge  { color: #7aa3c8; font-weight:600; font-style:normal; letter-spacing:0.12em; }
+.hero-logo-stage {
+  width:min(760px, 72vw);
+  aspect-ratio: 3 / 2;
+  position:relative;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto;
+}
+.hero-logo-stage::before {
+  content:''; position:absolute; inset:8% 7%;
+  background:
+    radial-gradient(ellipse 44% 48% at 41% 53%, rgba(176,136,48,0.26), transparent 72%),
+    radial-gradient(ellipse 42% 48% at 59% 53%, rgba(55,114,180,0.22), transparent 72%);
+  filter: blur(18px);
+  opacity:0.95;
+}
+.hero-logo-img {
+  width:100%; height:100%; object-fit:contain; display:block;
+  position:relative;
+  filter: saturate(1.08) contrast(1.06) drop-shadow(0 34px 68px rgba(0,0,0,0.34));
+  -webkit-mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, #000 52%, rgba(0,0,0,0.72) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, #000 52%, rgba(0,0,0,0.72) 70%, transparent 100%);
+}
+.hero-logo-caption {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(1.05rem, 2vw, 1.45rem);
+  font-style:italic;
+  color:rgba(237,232,220,0.82);
+  line-height:1.5;
+  margin: 0 auto;
+  max-width:680px;
+  text-shadow:0 2px 18px rgba(0,0,0,0.72);
+  animation: fadeUp 0.8s 0.18s ease both;
+}
 .hero-rule {
   width:1px; height:40px;
   background: linear-gradient(to bottom, transparent, var(--gold-border-strong), transparent);
-  margin: 24px auto; animation: fadeUp 0.8s 0.2s ease both;
+  margin: 18px auto; animation: fadeUp 0.8s 0.2s ease both;
 }
 .carousel-wrap {
-  width:100%; max-width:780px; margin:0 auto 32px;
+  width:100%; max-width:780px; margin:0 auto 24px;
   min-height: 100px; display:flex; flex-direction:column; align-items:center;
   animation: fadeUp 0.8s 0.3s ease both;
 }
@@ -136,7 +197,7 @@ nav {
 .carousel-dot.active { background: var(--gold); width:36px; }
 .hero-cta-group {
   display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
-  margin-top: 16px; animation: fadeUp 0.8s 0.5s ease both;
+  margin-top: 24px; animation: fadeUp 0.8s 0.5s ease both;
 }
 .btn-primary {
   padding:14px 36px; background: transparent; border: 1px solid var(--gold);
@@ -158,6 +219,22 @@ nav {
   position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
   display:flex; flex-direction:column; align-items:center; gap:8px;
   opacity:0.4; animation: fadeUp 1s 1s ease both;
+}
+.hero-sound-toggle {
+  position:absolute; right:32px; bottom:32px;
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid rgba(232,212,154,0.42);
+  background:rgba(2,7,11,0.28);
+  color:var(--gold-pale);
+  font-family:'DM Sans', sans-serif; font-size:0.8rem; letter-spacing:0.08em;
+  cursor:pointer; backdrop-filter:blur(8px);
+  transition:background 0.25s, border-color 0.25s, color 0.25s;
+}
+.hero-sound-toggle:hover,
+.hero-sound-toggle.is-on {
+  background:rgba(176,136,48,0.2);
+  border-color:rgba(232,212,154,0.72);
+  color:var(--cream);
 }
 .hero-scroll span { font-size:0.65rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--muted); font-family:'EB Garamond', serif; }
 .scroll-line { width:1px; height:32px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
@@ -198,46 +275,87 @@ nav {
 .section-rule { flex:1; height:1px; background: linear-gradient(to right, var(--gold-border), transparent); }
 .section-label { font-family:'Cormorant Garamond', serif; font-size:0.72rem; letter-spacing:0.45em; text-transform:uppercase; color:var(--gold); opacity:0.8; white-space:nowrap; }
 
-/* GRID DE PROJETOS — 3 colunas */
-.projects-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; }
+/* GRID DE PROJETOS — 4 colunas */
+.projects-grid { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:2px; }
 .project-card {
   padding:40px 44px; background: rgba(255,255,255,0.02);
   border:1px solid var(--gold-border); position:relative; overflow:hidden;
-  text-decoration:none; color:inherit; display:block;
-  transition: background 0.4s, border-color 0.4s; cursor:pointer;
+  text-decoration:none; color:inherit; display:flex; flex-direction:column;
+  transition: background 0.4s, border-color 0.4s;
 }
-.project-card:hover { background: rgba(176,136,48,0.04); border-color: var(--gold-border-strong); }
+a.project-card { cursor:pointer; }
+a.project-card:hover { background: rgba(176,136,48,0.04); border-color: var(--gold-border-strong); }
 .project-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); transform:scaleY(0); transform-origin:bottom; transition:transform 0.4s ease; }
-.project-card:hover::before { transform:scaleY(1); }
+a.project-card:hover::before { transform:scaleY(1); }
 
 /* Card especial Edmund — acento em relic amber */
 .project-card.card-edmund { border-color: var(--relic-dim); }
 .project-card.card-edmund::before { background: var(--relic); }
 .project-card.card-edmund:hover { background: rgba(196,118,58,0.04); border-color: rgba(196,118,58,0.5); }
 
-.project-status { display:inline-flex; align-items:center; gap:8px; font-family:'EB Garamond', serif; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
+/* Card especial BVL — acento em ochre sagrado */
+.project-card.card-bvl { border-color: var(--sacred-ochre-dim); }
+.project-card.card-bvl::before { background: var(--sacred-ochre); }
+a.project-card.card-bvl:hover { background: rgba(200,161,106,0.04); border-color: rgba(200,161,106,0.5); }
+
+.project-status { display:inline-flex; align-items:flex-start; gap:8px; line-height:1.35; font-family:'EB Garamond', serif; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
 .status-dot { width:6px; height:6px; border-radius:50%; }
 .dot-active    { background:#6db88a; }
 .dot-dev       { background:var(--gold); opacity:0.6; }
 .dot-relic     { background:var(--relic); opacity:0.7; animation:relic-pulse 2s ease-in-out infinite; }
 @keyframes relic-pulse { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+.dot-bvl { background:var(--sacred-ochre); opacity:0.7; animation:bvl-pulse 3s ease-in-out infinite; }
+@keyframes bvl-pulse { 0%,100%{opacity:0.45;} 50%{opacity:0.95;} }
 
 .project-name { font-family:'Cormorant Garamond', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight:400; line-height:1.1; color:var(--cream); margin-bottom:10px; }
 .project-sub { font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1rem; color:var(--gold); margin-bottom:16px; }
 .project-sub-relic { color: var(--relic) !important; }
+.project-sub-bvl { color: var(--sacred-ochre) !important; }
 .project-desc { font-size:0.9rem; line-height:1.7; color:var(--cream-dim); max-width:360px; }
-.project-action { margin-top:28px; display:inline-flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); transition: gap 0.3s; }
+.project-action { margin-top:28px; display:inline-flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size:0.78rem; letter-spacing:0.16em; text-transform:none; color:var(--gold); white-space:nowrap; transition: gap 0.3s; }
 .project-action-relic { color: var(--relic) !important; }
+.project-action-bvl { color: var(--sacred-ochre) !important; }
 .project-card:hover .project-action { gap:16px; }
 .project-ghost { position:absolute; right:24px; bottom:20px; font-family:'Cormorant Garamond', serif; font-size:4rem; font-weight:300; opacity:0.05; pointer-events:none; line-height:1; color:var(--gold); }
 .project-ghost-relic { color: var(--relic) !important; }
+.project-ghost-bvl { color: var(--sacred-ochre); opacity: 0.07; }
 
 /* Tag de formato */
 .project-format-tag {
   display:inline-flex; align-items:center; gap:6px;
   font-family:'EB Garamond', serif; font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase;
-  color: rgba(196,118,58,0.7); border:1px solid rgba(196,118,58,0.2);
+  color: var(--gold); border:1px solid var(--gold-border);
   padding:2px 10px; border-radius:1px; margin-bottom:14px;
+}
+.card-edmund .project-format-tag { color: rgba(196,118,58,0.7); border-color: rgba(196,118,58,0.2); }
+.project-format-tag-bvl { color: var(--sacred-ochre); border-color: var(--sacred-ochre-dim); }
+
+@media(min-width:641px){
+  .projects-grid {
+    grid-template-rows: auto auto auto auto auto auto;
+    column-gap:2px;
+    row-gap:0;
+    align-items:stretch;
+  }
+  .project-card {
+    min-height:0;
+    display:grid;
+    grid-row:span 6;
+    grid-template-rows:subgrid;
+    row-gap:22px;
+    align-content:stretch;
+  }
+  .project-status,
+  .project-format-tag,
+  .project-name,
+  .project-sub,
+  .project-desc,
+  .project-action { margin:0; align-self:start; }
+  .project-status { min-height:0; }
+  .project-format-tag { min-height:26px; width:100%; }
+  .project-name { min-height:0; }
+  .project-sub { min-height:0; }
+  .project-action { align-self:end; padding-top:0; font-size:0.7rem; letter-spacing:0.12em; }
 }
 
 /* MISSÃO */
@@ -255,7 +373,7 @@ footer { padding: 48px; border-top: 1px solid var(--gold-border); display:flex; 
 .footer-brand { font-family:'Cormorant Garamond', serif; font-size:0.9rem; letter-spacing:0.12em; color:var(--muted); }
 .footer-brand .storia { color:var(--gold); font-style:italic; }
 .footer-brand .forge  { color:#7aa3c8; }
-.footer-links { display:flex; gap:28px; list-style:none; }
+.footer-links { display:flex; flex-wrap:wrap; gap:10px 28px; max-width:100%; list-style:none; }
 .footer-links a { font-family:'EB Garamond', serif; font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition: color 0.3s; }
 .footer-links a:hover { color: var(--gold); }
 .footer-anchor { font-family:'Cormorant Garamond', serif; font-size:1.4rem; color: var(--gold); opacity:0.5; }
@@ -266,19 +384,43 @@ footer { padding: 48px; border-top: 1px solid var(--gold-border); display:flex; 
 .reveal.visible { opacity:1; transform:translateY(0); }
 
 /* RESPONSIVE */
-@media(max-width:1000px){
-  .projects-grid { grid-template-columns:1fr 1fr; }
+@media(max-width:1100px){
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:640px){
+  .projects-grid { grid-template-columns: minmax(0,1fr); }
+  .project-card { padding:28px clamp(18px, 7vw, 38px); }
+  .project-action { white-space:normal; }
+  .footer-links { gap:4px 20px; }
+  .footer-links a { display:inline-flex; align-items:center; min-height:44px; }
 }
 @media(max-width:860px){
   nav { padding:16px 24px; }
   .nav-links { display:none; }
+  #hero { padding:78px 18px 38px; background-position:center; }
+  .hero-cinema video { object-position:center; }
+  .hero-v3-top { min-height:0; }
+  .hero-v3-bottom { bottom:76px; width:calc(100% - 28px); }
+  .hero-eyebrow { font-size:0.62rem; letter-spacing:0.32em; line-height:1.7; }
+  .hero-cta-group { gap:10px; margin-top:18px; }
+  .btn-primary, .btn-secondary { padding:12px 20px; font-size:0.72rem; letter-spacing:0.16em; }
+  .hero-sound-toggle { right:18px; bottom:24px; width:38px; height:38px; }
+  .hero-scroll { bottom:24px; }
+  .hero-logo-stage { width:min(96vw, 560px); }
+  .hero-logo-caption { margin-top:-6px; }
   #cerebro { grid-template-columns:1fr; }
   #cerebro::before { display:none; }
   .hemi { padding:56px 32px; }
   #projetos { padding:80px 24px; }
-  .projects-grid { grid-template-columns:1fr; }
   #missao { padding:80px 24px; }
   footer { padding:32px 24px; flex-direction:column; align-items:flex-start; }
+}
+@media(max-height:620px){
+  .hero-v3-bottom { bottom:56px; }
+  .hero-eyebrow { display:none; }
+  .hero-logo-caption { font-size:1.05rem; }
+  .hero-cta-group { margin-top:16px; }
+  .hero-scroll { display:none; }
 }
 .project-card.card-via-crucis {
   background: linear-gradient(90deg, #141515 8%, #151617ed 45%, #18161594),
@@ -312,36 +454,28 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
     <li><a href="https://aco.storiaforge.com">A Cruzada</a></li>
     <li><a href="https://akvon.storiaforge.com">Akvon</a></li>
     <li><a href="https://forge.storiaforge.com">Forge</a></li>
-    <li><a href="mailto:contato@storiaforge.com">Contato</a></li>
+    <li><a href="/cdn-cgi/l/email-protection#c7a4a8a9b3a6b3a887b4b3a8b5aea6a1a8b5a0a2e9a4a8aa">Contato</a></li>
   </ul>
   <span class="nav-anchor">⚓</span>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <p class="hero-eyebrow">Laboratório Narrativo · FishJourneyXR</p>
-  <div class="hero-brand">
-    <div class="hero-brand-text">
-      <span class="storia">Storia</span><span class="forge">Forge</span>
+  <div class="hero-cinema" aria-hidden="true">
+    <video id="heroFilm" autoplay muted playsinline preload="auto">
+      <source src="/assets/storiaforge-logo-v3.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-v3-top" aria-hidden="true"></div>
+  <div class="hero-v3-bottom">
+    <p class="hero-eyebrow">Laboratório Narrativo · FishJourneyXR</p>
+    <p class="hero-logo-caption">Onde a imaginação literária encontra a inteligência operacional.</p>
+    <div class="hero-cta-group">
+      <a href="https://aco.storiaforge.com" class="btn-primary">Entrar na Cruzada</a>
+      <a href="#projetos" class="btn-secondary">Ver Projetos</a>
     </div>
   </div>
-  <div class="hero-rule"></div>
-  <div class="carousel-wrap">
-    <div class="carousel-stage" id="carouselStage">
-      <p class="carousel-phrase active" data-index="0">Um laboratório onde histórias que merecem existir<br>encontram estrutura para chegar ao mundo.</p>
-      <p class="carousel-phrase" data-index="1">Forjamos mundos. Lançamos histórias.<br>Vencemos o silêncio.</p>
-      <p class="carousel-phrase" data-index="2">Onde a narrativa encontra o método —<br>e o método serve a missão.</p>
-    </div>
-    <div class="carousel-dots" id="carouselDots">
-      <button class="carousel-dot active" data-dot="0"></button>
-      <button class="carousel-dot" data-dot="1"></button>
-      <button class="carousel-dot" data-dot="2"></button>
-    </div>
-  </div>
-  <div class="hero-cta-group">
-    <a href="https://aco.storiaforge.com" class="btn-primary">Entrar na Cruzada</a>
-    <a href="#projetos" class="btn-secondary">Ver Projetos</a>
-  </div>
+  <button class="hero-sound-toggle" id="heroSound" type="button" aria-label="Ativar som">♪</button>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
     <span>Explorar</span>
@@ -361,6 +495,9 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
       <a href="https://aco.storiaforge.com" class="hemi-link">A Cruzada dos Oceanos <span class="hemi-link-arrow">→</span></a>
       <a href="https://akvon.storiaforge.com" class="hemi-link">Universo de Akvon <span class="hemi-link-arrow">→</span></a>
       <a href="https://pedrorocha.storiaforge.com" class="hemi-link">Pedro Rocha e o CoMEx <span class="hemi-link-arrow">→</span></a>
+      <a href="https://bvl-plataforma-v1.web.app/sementes/cadastro/" class="hemi-link">Brilhe a Vossa Luz <span class="hemi-link-arrow">→</span></a>
+      <a href="https://cordel.storiaforge.com" class="hemi-link">Cordel da Natureza <span class="hemi-link-arrow">→</span></a>
+      <a href="/caleb/" class="hemi-link">Caleb, o cão <span class="hemi-link-arrow">→</span></a>
     </div>
   </div>
   <div class="hemi hemi-forge reveal">
@@ -400,31 +537,75 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
     <a href="https://edmundpuzzle.storiaforge.com" class="project-card card-edmund reveal">
       <span class="project-ghost project-ghost-relic">EP</span>
       <div class="project-status"><span class="status-dot dot-relic"></span>Em desenvolvimento · Livro + Game VR</div>
-      <div class="project-format-tag">✝ Livro baseado no game</div>
+      <div class="project-format-tag">Ficção</div>
       <h3 class="project-name">Edmund Puzzle<br>and the Sacred Relics</h3>
       <p class="project-sub project-sub-relic">Aventura espiritual · VR/XR · Guerra Sobrenatural</p>
       <p class="project-desc">Investigador de artes sacras. Dez eras históricas. Um relógio destruído. Edmund Puzzle viaja pelo tempo para restaurar relíquias cristãs roubadas pelos Seres das Sombras — e com elas, a linguagem sagrada que ancora o divino na história humana.</p>
-      <span class="project-action project-action-relic">Entrar na Missão →</span>
+      <span class="project-action project-action-relic">ENTRAR&nbsp;NA&nbsp;MISSÃO&nbsp;→</span>
     </a>
 
     <!-- A Cruzada dos Oceanos -->
     <a href="https://aco.storiaforge.com" class="project-card reveal">
       <span class="project-ghost">ACO</span>
       <div class="project-status"><span class="status-dot dot-active"></span>Em lançamento · Fase 1</div>
+      <div class="project-format-tag">Ficção</div>
       <h3 class="project-name">A Cruzada<br>dos Oceanos</h3>
       <p class="project-sub">Romance de fantasia · Universo de Akvon</p>
       <p class="project-desc">Uma fantasia oceânica com alma de épico espiritual — onde cada escolha de navegação é, na verdade, uma escolha de alma. Worldbuilding cosmológico com Esperanto como língua in-world.</p>
-      <span class="project-action">Entrar na Cruzada →</span>
+      <span class="project-action">EMBARCAR&nbsp;NA&nbsp;AVENTURA&nbsp;→</span>
     </a>
 
     <!-- Pedro Rocha -->
     <a href="https://pedrorocha.storiaforge.com" class="project-card reveal">
       <span class="project-ghost">PR</span>
       <div class="project-status"><span class="status-dot dot-dev"></span>Em desenvolvimento</div>
+      <div class="project-format-tag">Ficção</div>
       <h3 class="project-name">Pedro Rocha<br>e o Poder do CoMEx</h3>
       <p class="project-sub">Romance juvenil · Educacional</p>
       <p class="project-desc">Uma obra para as novas gerações — com eixo pedagógico, filosófico e empreendedor. Ligada à comunidade escolar e ao universo de quem constrói o futuro com propósito.</p>
-      <span class="project-action">Entrar no Projeto →</span>
+      <span class="project-action">USAR&nbsp;O&nbsp;CoMEx&nbsp;→</span>
+    </a>
+
+    <!-- Brilhe a Vossa Luz -->
+    <a href="https://bvl-plataforma-v1.web.app/sementes/cadastro/" class="project-card card-bvl reveal">
+      <span class="project-ghost project-ghost-bvl">BVL</span>
+      <div class="project-status"><span class="status-dot dot-bvl"></span>Em desenvolvimento · MVP Fase 1</div>
+      <div class="project-format-tag project-format-tag-bvl">Devocional</div>
+      <h3 class="project-name">Brilhe a<br>Vossa Luz</h3>
+      <p class="project-sub project-sub-bvl">Devocional cristão · Coleção Fonte Viva</p>
+      <p class="project-desc">Devocional diário baseado na Coleção Fonte Viva — 965 mensagens psicografadas por Chico Xavier sob inspiração de Emmanuel. Uma mensagem por dia, em movimento de retorno à fonte, durante mais de dois anos. Gratuito, sustentado por doações. Para todos os que amam o Cristo.</p>
+      <span class="project-action project-action-bvl">PLANTAR&nbsp;A&nbsp;SEMENTE&nbsp;→</span>
+    </a>
+
+    <!-- Cordel da Natureza -->
+    <a href="https://cordel.storiaforge.com" class="project-card card-bvl reveal">
+      <span class="project-ghost project-ghost-bvl">CDN</span>
+      <div class="project-status"><span class="status-dot dot-bvl"></span>Em lançamento · Projeto piloto</div>
+      <div class="project-format-tag project-format-tag-bvl">Poesia</div>
+      <h3 class="project-name">Cordel da<br>Natureza</h3>
+      <p class="project-sub project-sub-bvl">Cordel infantojuvenil · Tradição cristã</p>
+      <p class="project-desc">Uma criança chega correndo à Grande Fazenda e descobre que cada coisa criada tem uma página viva a ensinar. Trinta poemas em redondilha maior — forma fixa do cordel nordestino — com epígrafes da Coleção Fonte Viva. Projeto piloto do Atelier Literário V1, em distribuição beneficente.</p>
+      <span class="project-action project-action-bvl">ATRAVESSAR&nbsp;A&nbsp;PORTEIRA&nbsp;→</span>
+    </a>
+
+    <a id="boa-nova" href="/boa-nova/" class="project-card card-bvl reveal">
+      <span class="project-ghost project-ghost-bvl" aria-hidden="true">BN</span>
+      <div class="project-status"><span class="status-dot dot-bvl"></span>Coleção gratuita</div>
+      <div class="project-format-tag project-format-tag-bvl">Quadrinhos</div>
+      <h3 class="project-name">Boa Nova<br>em Quadrinhos</h3>
+      <p class="project-sub project-sub-bvl">Brilhe a Vossa Luz · COMEBH 2027</p>
+      <p class="project-desc">Os 30 capítulos de <em>Boa Nova</em> em histórias em quadrinhos. Leia os episódios on-line ou baixe os PDFs para imprimir em livreto.</p>
+      <span class="project-action project-action-bvl">LER OS QUADRINHOS</span>
+    </a>
+
+    <a id="caleb" href="/caleb/" class="project-card card-bvl reveal">
+      <span class="project-ghost project-ghost-bvl" aria-hidden="true">CC</span>
+      <div class="project-status"><span class="status-dot dot-bvl"></span>Em desenvolvimento</div>
+      <div class="project-format-tag project-format-tag-bvl">Fábula</div>
+      <h3 class="project-name">Caleb,<br>o cão</h3>
+      <p class="project-sub project-sub-bvl">Ficção familiar · Atelier Literário V1</p>
+      <p class="project-desc">Numa noite de neve, o Pastor encontra Caleb junto à última cerca da fazenda. Criado entre ovelhas, ele cresce cercado por rebanhos que já foram um só e descobre que sua missão é reuni-los.</p>
+      <span class="project-action project-action-bvl">ATRAVESSAR&nbsp;A&nbsp;PORTEIRA&nbsp;→</span>
     </a>
 
   </div>
@@ -455,15 +636,17 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
     <li><a href="https://forge.storiaforge.com">Forge</a></li>
     <li><a href="https://pedrorocha.storiaforge.com">Pedro Rocha</a></li>
     <li><a href="https://edmundpuzzle.storiaforge.com">Edmund Puzzle</a></li>
-    <li><a href="mailto:contato@storiaforge.com">Contato</a></li>
+    <li><a href="https://bvl-plataforma-v1.web.app/sementes/cadastro/">Brilhe a Vossa Luz</a></li>
+    <li><a href="/cdn-cgi/l/email-protection#3f5c50514b5e4b507f4c4b504d565e59504d585a115c5052">Contato</a></li>
   </ul>
   <span class="footer-anchor">⚓</span>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function(){
   const phrases = document.querySelectorAll('.carousel-phrase');
   const dots = document.querySelectorAll('.carousel-dot');
+  if (!phrases.length || !dots.length) return;
   let current = 0, timer = null;
   function goTo(idx) {
     phrases[current].classList.remove('active'); phrases[current].classList.add('exit');
@@ -477,9 +660,22 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
   function stopTimer() { clearInterval(timer); }
   dots.forEach(dot => { dot.addEventListener('click', () => { const idx = parseInt(dot.dataset.dot); stopTimer(); goTo(idx); startTimer(); }); });
   const stage = document.getElementById('carouselStage');
-  stage.addEventListener('mouseenter', stopTimer);
-  stage.addEventListener('mouseleave', startTimer);
+  if (stage) {
+    stage.addEventListener('mouseenter', stopTimer);
+    stage.addEventListener('mouseleave', startTimer);
+  }
   startTimer();
+})();
+(function(){
+  const video = document.getElementById('heroFilm');
+  const sound = document.getElementById('heroSound');
+  if (!video || !sound) return;
+  sound.addEventListener('click', () => {
+    video.muted = !video.muted;
+    sound.classList.toggle('is-on', !video.muted);
+    sound.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Desativar som');
+    if (video.paused) video.play().catch(() => {});
+  });
 })();
 (function(){
   const els = document.querySelectorAll('.reveal');
@@ -490,5 +686,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); } });
 });
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"b21df6b4d7af4a9c950eb80ef5b48a80","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
+

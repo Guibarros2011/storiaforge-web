@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.wrangler/
+.env*
+.work/
+*.bundle
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boa Nova em Quadrinhos</title>
+<meta name="description" content="Os 30 episódios em quadrinhos do livro Boa Nova, para leitura e impressão gratuitas. XLV COMEBH 2027, Regional Leste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terno, luminoso, convite de irmão mais velho a quem tem 15 anos
+   IDEA: uma página de HQ à beira do lago de Genesaré, com quadros, recordatórios e balões
+   PICTURE: o quadro noturno do episódio 6 (Jesus e os discípulos sob a lua), emoldurado como painel
+   COLOUR and TYPE: noite do lago + ouro das capas + pergaminho dos recordatórios + vinho do manto; Cinzel + Alegreya
+   LAYOUT: faixas largas; capa em painel, banca com 30 revistinhas, percurso em 4 quadros, impressão, apoio */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3e8cf,#0b1924);--ink:light-dark(#24190f,#efe4cb);--soft:light-dark(#6b5844,#b9ab90);
+ --card:light-dark(#fbf4e2,#13283a);--line:light-dark(#2a1d12,#d9b866);
+ --night:#0b1924;--night2:#16324a;--gold:#e2b04a;--gold2:#f6dc8f;--wine:#8f2125;--parch:#f6ebcd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:64ch}
+.lead{font-size:19px;color:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,25,36,.92);backdrop-filter:blur(8px);color:var(--parch);border-bottom:1px solid rgba(226,176,74,.35)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:800 18px Cinzel,serif;color:var(--gold);text-decoration:none;letter-spacing:.02em;margin-right:auto}
+.brand b{color:var(--parch)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:16px}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(226,176,74,.16);outline:none}
+/* hero */
+.hero{background:radial-gradient(120% 80% at 70% 0%,var(--night2),var(--night) 70%);color:var(--parch);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(52px,10vw,120px);font-weight:800;text-align:center;letter-spacing:.01em;
+ background:linear-gradient(180deg,var(--gold2) 10%,var(--gold) 55%,#a8701c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 #3b2306) drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.hero p{margin-inline:auto}.hero .sub{text-align:center;font:600 clamp(18px,2.4vw,26px) Cinzel,serif;color:var(--parch);margin:.3em 0 1.4em}
+.panel{position:relative;border:5px solid #120c06;border-radius:4px;box-shadow:0 0 0 2px var(--gold),0 30px 60px rgba(0,0,0,.55);overflow:hidden;max-width:1100px;margin:0 auto;aspect-ratio:910/728;max-height:78vh;width:100%}
+.panel img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.cap{position:absolute;background:var(--parch);color:#24190f;border:2px solid #24190f;padding:10px 14px;font-size:clamp(14px,1.6vw,18px);line-height:1.35;box-shadow:3px 3px 0 rgba(0,0,0,.35);max-width:min(46%,380px)}
+.cap.tl{top:14px;left:14px}
+.cap.br{bottom:14px;right:14px;text-align:center;font-style:italic}
+.cap.br small{display:block;font-style:normal;font-size:.85em;margin-top:4px}
+.balloon{position:absolute;right:16%;top:16%;background:#fff;color:#1a120a;border:2px solid #1a120a;border-radius:50%;padding:20px 26px;max-width:min(36%,300px);text-align:center;font-size:clamp(14px,1.7vw,19px);line-height:1.3;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.balloon::after{content:"";position:absolute;left:18%;bottom:-20px;border:12px solid transparent;border-top:20px solid #1a120a}
+.balloon::before{content:"";position:absolute;left:calc(18% + 3px);bottom:-13px;border:9px solid transparent;border-top:16px solid #fff;z-index:1}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 17px Alegreya,serif;text-decoration:none;border:2px solid var(--gold);cursor:pointer}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1803;border-color:#7a4e10}
+.btn.ghost{color:var(--parch);background:transparent}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,.read:focus-within{outline:3px solid var(--gold2);outline-offset:3px}
+.count{text-align:center;margin-top:22px;color:var(--gold2);font-size:17px}
+.count b{font:800 22px Cinzel,serif}
+/* sobre */
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.quote{background:var(--card);border:2px solid var(--line);padding:26px 28px;box-shadow:6px 6px 0 var(--line);font-size:20px;font-style:italic}
+.quote cite{display:block;font-style:normal;font-size:16px;color:var(--soft);margin-top:10px}
+/* banca */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.prog{min-width:240px;flex:0 1 320px}
+.prog .bar{height:12px;border-radius:9px;background:light-dark(#e2d4b3,#1f3a52);overflow:hidden;margin-top:6px}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--wine));transition:width .5s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Alegreya,serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools input{margin-left:auto;min-height:44px;font:16px Alegreya,serif;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,260px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:clamp(16px,2.4vw,28px)}
+.hq{display:flex;flex-direction:column;gap:10px}
+.cover{position:relative;aspect-ratio:595/842;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.2),0 14px 24px -10px rgba(0,0,0,.55);transition:transform .25s;background:#13283a}
+.hq:hover .cover{transform:translateY(-6px) rotate(-1deg)}
+.cover img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.mock{position:absolute;inset:0;padding:36px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--parch);
+ background:radial-gradient(circle at 74% 30%,rgba(246,220,143,.9) 0 5%,rgba(246,220,143,.18) 6%,transparent 20%),linear-gradient(180deg,#0f2537 0%,#1d4566 58%,#3b2c1d 59%,#1a120b 100%)}
+.mock .t1{font:800 clamp(17px,2vw,21px) Cinzel,serif;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.mock .t2{font:600 clamp(15px,1.7vw,18px) Cinzel,serif;margin-top:auto;margin-bottom:auto;padding:0 4px;text-wrap:balance;text-shadow:0 2px 6px #000}
+.mock .t3{font-size:13px;background:var(--parch);color:#24190f;border:1px solid #24190f;padding:3px 6px}
+.done .cover::after{content:"✓ lida";position:absolute;left:8px;bottom:8px;background:var(--gold);color:#2a1803;font:700 13px Alegreya,serif;padding:3px 9px;border-radius:999px}
+.hq h3{font-size:17px;line-height:1.2}
+.hq .meta{font-size:14px;color:var(--soft)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.acts a{flex:1 1 auto;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:8px;font:700 15px Alegreya,serif;text-decoration:none;border:2px solid var(--line)}
+.acts a.dl{background:var(--ink);color:var(--bg)}
+.read{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);cursor:pointer;min-height:36px;border-radius:6px}
+.read input{width:20px;height:20px;accent-color:var(--wine)}
+.empty{padding:40px;text-align:center;color:var(--soft);display:none}
+/* percurso */
+.dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.dia{background:var(--card);border:2px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 var(--line)}
+.dia .n{font:800 15px Cinzel,serif;color:var(--wine)}
+:root[data-theme=dark] .dia .n{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dia .n{color:var(--gold)}}
+.dia q{font-style:italic;font-size:18px;quotes:"“" "”"}
+.dia .caps{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dia .caps button{font:600 14px Alegreya,serif;min-height:36px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.dia .caps button:hover{background:var(--ink);color:var(--bg)}
+/* imprimir */
+.print{background:var(--night);color:var(--parch)}
+.print .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.print .lead{color:#c9bc9f}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:20px 0 0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1803;font:800 18px Cinzel,serif}
+ol.steps b{color:var(--gold2)}
+.print svg{width:100%;height:auto;max-height:420px}
+/* apoio */
+.apoio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.apoio .ph{border:5px solid #120c06;box-shadow:0 0 0 2px var(--gold),0 20px 40px rgba(0,0,0,.35);aspect-ratio:4/3;overflow:hidden}
+.apoio .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.slot{border:2px dashed var(--line);border-radius:10px;padding:16px 14px;text-align:center;font-size:15px;color:var(--soft)}
+.slot b{display:block;font:600 17px Cinzel,serif;color:var(--ink);margin-bottom:4px}
+.stamp{display:inline-block;font:800 16px Cinzel,serif;color:var(--wine);border:3px solid var(--wine);padding:6px 14px;transform:rotate(-3deg);border-radius:4px}
+:root[data-theme=dark] .stamp{color:var(--gold);border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stamp{color:var(--gold);border-color:var(--gold)}}
+footer{background:#070f16;color:#c9bc9f;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:var(--gold);font-size:17px;margin-bottom:8px}
+footer p{margin:0 0 .5em}
+@media(max-width:900px){.dias{grid-template-columns:repeat(2,minmax(0,1fr))}.print .wrap,.sobre .wrap,.apoio .wrap{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ nav .links{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}
+ nav .links a{display:flex;align-items:center;min-height:44px;padding:5px 8px;font-size:15px}
+ .panel{aspect-ratio:4/5}.balloon{right:6%;top:24%;max-width:52%;padding:14px 16px}.cap{max-width:70%}
+ .dias,.soon{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tools input{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+ <a class="brand" href="#inicio">Boa Nova <b>HQ</b></a>
+ <div class="links"><a href="#edicoes">Os 30 episódios</a><a href="#percurso">Percurso</a><a href="#imprimir">Como imprimir</a><a href="#apoie">Apoie</a></div>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+ <h1>Boa Nova</h1>
+ <p class="sub">em quadrinhos · 30 episódios para ler, imprimir e partilhar</p>
+ <figure class="panel" style="margin:0 auto">
+  <img src="img/hero.jpg" alt="Jesus conversa com os discípulos à beira do lago, sob a lua cheia" fetchpriority="high">
+  <div class="cap tl">À beira do lago, sob a lua, o Mestre conversava com os amigos sobre um Reino que começa por dentro.</div>
+  <div class="balloon">Um capítulo do livro em cada revistinha.</div>
+  <div class="cap br">“Eles não são do mundo, como eu também não sou.”<small>João 17:16</small></div>
+ </figure>
+ <div class="cta">
+  <a class="btn gold" href="#edicoes">Ver os 30 episódios</a>
+  <a class="btn ghost" href="https://drive.google.com/drive/folders/1zaUFvRivqunos9pySngYZG6-Xzu1zuQN" target="_blank" rel="noopener">Abrir a pasta completa no Drive</a>
+ </div>
+ <p class="count" id="count">XLV COMEBH · Regional Leste · 6 a 10 de fevereiro de 2027</p>
+</div></header>
+
+<section class="band sobre" id="sobre"><div class="wrap">
+ <div>
+  <h2>Uma ponte para o livro</h2>
+  <p class="lead" style="margin-top:16px">A Comissão de Estudos da XLV COMEBH escolheu <i>Boa Nova</i>, de Humberto de Campos, psicografia de Francisco Cândido Xavier, como livro-tema do encontro. É uma obra que mostra Jesus e os discípulos aprendendo a viver o Reino no meio das dificuldades de todos os dias.</p>
+  <p>Para quem ainda acha a leitura difícil, cada capítulo virou uma revistinha. As HQs não substituem o livro: são a porta de entrada. Leia o episódio, sinta a história, e depois procure o capítulo original. Ele tem muito mais.</p>
+ </div>
+ <blockquote class="quote" style="margin:0">A grande pergunta não é “como sair do mundo?”, mas: “como viver nele sem deixar que ele decida quem eu sou, no que acredito e como escolho agir?”<cite>Apostila de estudos da XLV COMEBH 2027, Regional Leste</cite></blockquote>
+</div></section>
+
+<section class="band" id="edicoes" style="padding-top:0"><div class="wrap">
+ <div class="head">
+  <div><h2>Os 30 episódios</h2><p class="lead" style="margin:10px 0 0">Todos gratuitos. Leia no navegador ou baixe o PDF para imprimir.</p></div>
+  <div class="prog" aria-live="polite"><span id="progTxt">Você já leu 0 de 30</span><div class="bar"><i id="progBar"></i></div></div>
+ </div>
+ <div class="tools" role="group" aria-label="Filtrar episódios">
+  <button class="chip" data-f="all" aria-pressed="true">Todas</button>
+  <button class="chip" data-f="1" aria-pressed="false">1º dia · A descoberta</button>
+  <button class="chip" data-f="2" aria-pressed="false">2º dia · O encontro</button>
+  <button class="chip" data-f="3" aria-pressed="false">3º dia · O retorno</button>
+  <button class="chip" data-f="4" aria-pressed="false">4º dia · Os frutos</button>
+  <input id="q" type="search" placeholder="Buscar capítulo" aria-label="Buscar capítulo pelo nome">
+ </div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="empty">Nenhum episódio com esse nome. Tente outra palavra.</p>
+</div></section>
+
+<section class="band" id="percurso" style="background:light-dark(#eadbb8,#0f2232)"><div class="wrap">
+ <h2>O percurso dos quatro dias</h2>
+ <p class="lead" style="margin-top:14px">Cada dia do encontro tem uma pergunta. Estes são os episódios que a Comissão de Estudos indicou para cada etapa. Toque num episódio para encontrá-lo na banca.</p>
+ <div class="dias" id="dias"></div>
+</div></section>
+
+<section class="band print" id="imprimir"><div class="wrap">
+ <div>
+  <h2 style="color:var(--gold)">Imprima como revistinha</h2>
+  <p class="lead" style="margin-top:14px">Qualquer impressora comum dá conta. O PDF já vem no tamanho A4; a impressora junta as páginas na ordem certa.</p>
+  <ol class="steps">
+   <li><span>Abra o PDF e vá em <b>Imprimir</b>. Em páginas, escolha <b>Tudo</b>.</span></li>
+   <li><span>Em dimensionamento, escolha <b>Livreto</b>. Em subconjunto, <b>Frente e verso</b>.</span></li>
+   <li><span>Encadernação <b>à esquerda</b>, orientação <b>Retrato</b>, papel <b>A4</b>.</span></li>
+   <li><span>Dobre as folhas ao meio, uma dentro da outra, e grampeie na dobra. Pronto: sua revistinha.</span></li>
+  </ol>
+  <p style="margin-top:18px;font-size:15px;color:#c9bc9f">Os nomes das opções acima são os do Adobe Acrobat Reader. Em outros leitores de PDF elas podem ter nomes um pouco diferentes.</p>
+ </div>
+ <svg viewBox="0 0 420 340" role="img" aria-label="Uma folha A4 com duas páginas lado a lado sendo dobrada ao meio e virando revistinha">
+  <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#f6ebcd"/><stop offset="1" stop-color="#e4d3a8"/></linearGradient></defs>
+  <ellipse cx="210" cy="316" rx="170" ry="14" fill="#000" opacity=".35"/>
+  <g transform="translate(30 40)">
+   <rect width="220" height="156" rx="3" fill="url(#pg)" stroke="#e2b04a" stroke-width="2"/>
+   <line x1="110" y1="0" x2="110" y2="156" stroke="#8f2125" stroke-width="2" stroke-dasharray="6 5"/>
+   <rect x="12" y="12" width="86" height="40" fill="#16324a"/><rect x="12" y="58" width="40" height="40" fill="#16324a"/><rect x="58" y="58" width="40" height="40" fill="#3b2c1d"/><rect x="12" y="104" width="86" height="40" fill="#16324a"/>
+   <rect x="122" y="12" width="86" height="60" fill="#16324a"/><rect x="122" y="78" width="86" height="66" fill="#3b2c1d"/>
+   <circle cx="190" cy="28" r="6" fill="#f6dc8f"/>
+   <text x="110" y="178" fill="#c9bc9f" font-family="Alegreya" font-size="15" text-anchor="middle">folha A4 deitada · 2 páginas</text>
+  </g>
+  <path d="M262 118 C300 100 312 130 322 150" fill="none" stroke="#e2b04a" stroke-width="3" marker-end="url(#ar)"/>
+  <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2b04a"/></marker>
+  <g transform="translate(300 150)">
+   <path d="M0 6 L86 0 L86 150 L0 156z" fill="#0b1924" stroke="#e2b04a" stroke-width="2"/>
+   <path d="M0 6 L-8 10 L-8 160 L0 156z" fill="#d9c595"/>
+   <text x="43" y="40" fill="#f6dc8f" font-family="Cinzel" font-weight="800" font-size="15" text-anchor="middle">BOA</text>
+   <text x="43" y="58" fill="#f6dc8f" font-family="Cinzel" font-weight="800" font-size="15" text-anchor="middle">NOVA</text>
+   <circle cx="62" cy="86" r="8" fill="#f6dc8f"/><path d="M8 120 Q43 104 80 118 L80 146 L8 150z" fill="#3b2c1d"/>
+   <circle cx="-4" cy="50" r="3" fill="#9aa"/><circle cx="-4" cy="110" r="3" fill="#9aa"/>
+  </g>
+  <text x="340" y="328" fill="#c9bc9f" font-family="Alegreya" font-size="15" text-anchor="middle">dobre e grampeie</text>
+ </svg>
+</div></section>
+
+<section class="band apoio" id="apoie"><div class="wrap">
+ <div class="ph"><img src="img/maria.jpg" alt="Maria acolhe uma família na capa do episódio 30" loading="lazy"></div>
+ <div>
+  <span class="stamp">Em breve</span>
+  <h2 style="margin-top:18px">Apoie este trabalho</h2>
+  <p class="lead" style="margin-top:14px">A equipe criadora está definindo, com cuidado, a forma de receber apoio. Quando estiver tudo pronto, você encontra aqui como contribuir e para onde vai cada contribuição.</p>
+  <div class="soon">
+   <div class="slot"><b>Como contribuir</b>em definição</div>
+   <div class="slot"><b>Para onde vai</b>em definição</div>
+   <div class="slot"><b>Prestação de contas</b>em definição</div>
+  </div>
+  <p>Enquanto isso, o melhor apoio é gratuito: leia, imprima uma revistinha e entregue a alguém do seu grupo de mocidade.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><h3>Boa Nova em Quadrinhos</h3><p>Material de apoio à leitura do livro-tema da XLV COMEBH 2027, Regional Leste.</p><p>Comissão de Estudos · AAJ Leste · AME-BH</p></div>
+ <div><h3>A obra original</h3><p><i>Boa Nova</i>, pelo Espírito Humberto de Campos, psicografia de Francisco Cândido Xavier.</p><p>As revistinhas são adaptações livres feitas para aproximar o jovem do livro. Leia o original.</p></div>
+ <div><h3>Uma semente StoriaForge</h3><p>Hotsite do projeto Brilhe a Vossa Luz.</p><p><a href="#inicio">Voltar ao topo ↑</a></p></div>
+</div></footer>
+
+<script>
+{
+const HQ=[
+[1,"Boa Nova","1w0N7rVqhOnGzYs4iujGUMECYd8eWjIiv",41.7],[2,"Jesus e o Precursor","1Sk6605l56B1rx6h6MvheIyyqkPdfumsJ",13.8],
+[3,"Primeiras Pregações","1HUJH70ivYsndeTLnLbEaCHYdhjWtM719",25.4],[4,"A Família Zebedeu","1XGKMC7XrbsvlBR6G7NB1tkerTDi4OIFJ",38.2],
+[5,"Os Discípulos","1Soff0EVJDLCrVh1ckcEwOVEjMX0tE7y3",59.9],[6,"Fidelidade a Deus","14cydXAGs_UEBHmP4zYOsoaX6lzX2FeHy",6.3],
+[7,"A Luta contra o Mal","1afWPwnuiBVPj9e-xbEss3ZdByF5aVqhE",54.8],[8,"Bom Ânimo","18bHtoGaA3SNu1VP-OFJMKBxTneyqMcWS",57.6],
+[9,"Velhos e Moços","1Xb6RkEjtHjMfxowEb_wvzmGpS-LHNz0N",68.4],[10,"O Perdão","1FyOft8lj3hMrYlqFzvlTwd7MiZvyKeDb",81.8],
+[11,"O Sermão do Monte","1vbtaPpEeN-r2_LZa14oivxi5_lV7kSUN",79.7],[12,"Amor e Renúncia","1X3EeIIDt604CFaJI3Nuw-I6Mna8p56Hc",22.8],
+[13,"Pecado e Punição","1am8JwcyJ3kruPiUuvSNQaYlVt899b0W4",12.2],[14,"A Lição de Nicodemos","10dBtrBp7lOzgvFNkAA54iaVWRBMPZWtj",21.4],
+[15,"Joana de Cusa","1Wzs_vV-8OrkSLocYuG_WLNu1i23KVEYz",34.3],[16,"O Testemunho de Tomé","1zXwamHEAwqLiuSbiwd1LFnvFUGSukLa1",16.4],
+[17,"Jesus na Samaria","1q_N4j08ZCH8qw845VCbN6vPRwozx2Rvs",64.5],[18,"A Oração Dominical","1ZLLT9U-V4f5zcuU3lWaJE66dk9zpPRVG",25.7],
+[19,"Comunhão com Deus","1XgdZdbtcdsODkUaoJLGQS9tnBK0UPx_Q",16.8],[20,"Maria de Magdala","1M6QCP_6DiDN0CqGlaG03awJvE9qZKtpG",29.4],
+[21,"A Lição da Vigilância","1lyQpyfBplJju5NygXSKY9PTkjcewMckZ",13.9],[22,"A Mulher e a Ressurreição","1AC6DhdQwoLopL0RRdAnm3Xk7phStttv5",17.2],
+[23,"O Servo Bom","1roYWZCbCCNYcgZHkCZVPSrjsbRUk-zy-",45.1],[24,"A Ilusão do Discípulo","1zQtD9tH36uyD5yH9f8LmjRHy0gG0pav0",14.5],
+[25,"A Última Ceia","1T9JK8m20R2yjPxqzAidONVJT4o_Uz16T",16.0],[26,"A Negação de Pedro","1yyrM2rYE-uSaaKCe_YMrJl80KB4xv4dk",16.7],
+[27,"A Oração do Horto","1atgq7R5yTqPX6goRRHk5tCo5Z2hGm-6X",17.7],[28,"O Bom Ladrão","1FVXHsA9hMUBwWBzgUdnefZuLcn26tNjb",13.8],
+[29,"Os Quinhentos da Galileia","1TJUAHKXtQy2Ka7vJh8QiE0NsPhARByDA",19.9],[30,"Maria","1WFNybKRpuRQ8EC5fkUi9unndWw1j6AwN",9.3]];
+const DIAS=[
+ {n:"1º dia",t:"A descoberta",q:"Que lógica tem orientado minhas escolhas?",c:[6,7,8,9]},
+ {n:"2º dia",t:"O encontro",q:"A quem e com quais ideias desejo permanecer fiel?",c:[3,5,6,14]},
+ {n:"3º dia",t:"O retorno",q:"Como participo de meus ambientes de convivência sem me perder de mim mesmo?",c:[7,8,21,24]},
+ {n:"4º dia",t:"Os frutos",q:"Que luz e que frutos tenho oferecido ao mundo?",c:[12,23,29,30]}];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const pad=n=>String(n).padStart(2,"0");
+const dayOf=n=>DIAS.map((d,i)=>d.c.includes(n)?i+1:0).filter(Boolean);
+let lidas=new Set();
+try{lidas=new Set(JSON.parse(localStorage.getItem("bnhq-lidas")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("bnhq-lidas",JSON.stringify([...lidas]))}catch(e){}};
+const grid=document.getElementById("grid");
+grid.innerHTML=HQ.map(([n,t,id,mb])=>`
+ <article class="hq${lidas.has(n)?" done":""}" id="hq-${n}" data-n="${n}" data-d="${dayOf(n).join(" ")}" data-t="${esc(t.toLowerCase())}">
+  <div class="cover">
+   <img src="capas/hq-${pad(n)}.jpg" alt="Capa do episódio ${n}, ${esc(t)}" loading="lazy">
+   <div class="mock" aria-hidden="true"><span class="t1">Boa Nova HQ</span><span class="t2">${esc(t)}</span><span class="t3">XLV COMEBH 2027</span></div>
+  </div>
+  <div><span class="meta">${mb.toFixed(0)} MB</span><h3>${esc(t)} #${n}</h3></div>
+  <div class="acts">
+   <a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Ler</a>
+   <a class="dl" href="https://drive.google.com/uc?export=download&amp;id=${id}" target="_blank" rel="noopener">Baixar PDF</a>
+  </div>
+  <label class="read"><input type="checkbox" ${lidas.has(n)?"checked":""} data-n="${n}"> Já li esta</label>
+ </article>`).join("");
+const fixImg=img=>{img.remove()};
+grid.querySelectorAll(".cover img").forEach(img=>{
+ if(img.complete&&img.naturalWidth===0)fixImg(img);else img.addEventListener("error",()=>fixImg(img));
+});
+const prog=()=>{const k=lidas.size;document.getElementById("progTxt").textContent=k===30?"Você leu os 30! Que tal o livro agora?":`Você já leu ${k} de 30`;document.getElementById("progBar").style.width=(k/30*100)+"%"};
+prog();
+grid.addEventListener("change",e=>{const c=e.target;if(!c.matches("input[type=checkbox]"))return;const n=+c.dataset.n;
+ c.checked?lidas.add(n):lidas.delete(n);c.closest(".hq").classList.toggle("done",c.checked);save();prog()});
+let f="all";const q=document.getElementById("q");
+const apply=()=>{const s=q.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");let vis=0;
+ grid.querySelectorAll(".hq").forEach(a=>{const t=a.dataset.t.normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const ok=(f==="all"||a.dataset.d.split(" ").includes(f))&&(!s||t.includes(s)||a.dataset.n===s);a.hidden=!ok;if(ok)vis++});
+ document.getElementById("empty").style.display=vis?"none":"block"};
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;
+ document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()}));
+q.addEventListener("input",apply);
+const name=n=>HQ[n-1][1];
+document.getElementById("dias").innerHTML=DIAS.map(d=>`<div class="dia"><span class="n">${d.n}</span><h3>${esc(d.t)}</h3><q>${esc(d.q)}</q>
+ <div class="caps">${d.c.map(n=>`<button data-go="${n}">${n} · ${esc(name(n))}</button>`).join("")}</div></div>`).join("");
+document.getElementById("dias").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;
+ f="all";q.value="";document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));apply();
+ const el=document.getElementById("hq-"+b.dataset.go);el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+ el.animate&&el.animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:700,delay:400})});
+const ev=new Date("2027-02-06T00:00:00-03:00"),now=new Date(),dd=Math.ceil((ev-now)/864e5);
+const cEl=document.getElementById("count");
+if(dd>1)cEl.innerHTML=`Faltam <b>${dd}</b> dias para a XLV COMEBH · 6 a 10 de fevereiro de 2027`;
+else if(dd===1)cEl.innerHTML=`<b>Amanhã</b> começa a XLV COMEBH`;
+else if(now<new Date("2027-02-11T00:00:00-03:00"))cEl.innerHTML=`<b>A XLV COMEBH está acontecendo.</b> Bom encontro!`;
+}
+</script>
+</body>
+</html>
