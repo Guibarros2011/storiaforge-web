@@ -17,3 +17,5 @@ Para o portal, a pasta `public/` contém os arquivos servidos diretamente pelo C
 Este repositório é público. Mantenha fora dele manuscritos privados, históricos de trabalho, backups, dados pessoais, credenciais e exportações de sessões. Os conteúdos divulgados no Caderno e no pack são as edições públicas.
 
 A integração preserva os dois commits locais de Via Crucis e a base de produção de 23/12/2026. Os projetos em projetos/, ateliers/ e servicos/ têm implantação independente. Para manter as rotas antigas, alguns projetos compartilham suas fontes com public/.
+
+[Transição dos subdomínios e configurações preservadas](docs/transicao.md)

@@ -1,0 +1,32 @@
+# Transição dos subdomínios · 23/12/2026
+
+Este registro descreve a operação de integração do commit 771ef29. Confira o estado no Cloudflare antes de novas alterações.
+
+## Serviços já publicados
+
+| Projeto | Produção preservada | Estado de publicação |
+|---|---|---|
+| Edmund Puzzle | 5b2cfe25 | 6 arquivos conferidos. Prévia 849b85a5. Publicação automática do antigo Git desativada |
+| Forge | 99d21d00 | 2 arquivos conferidos. Prévia 781cae89. Publicação automática do antigo Git desativada |
+| Pedro Rocha | 3805abb3 | 40 arquivos conferidos. Prévia 17f71c5d. Publicação automática do antigo Git desativada |
+| Cordel | 4334305f | Já era manual. Preservar os 10 arquivos validados |
+| Akvon | 45e43199 | Já era manual. Preservar a página e o PDF |
+| ACO | 8edcbe3b | Vínculo de origem preservado até testar a função de inscrição |
+| Entrevista | 1971270e | Vínculo de origem preservado até testar funções e integrações |
+| Admin | 8dad97b1 | Vínculo de origem preservado. Pendente rotação e homologação da autenticação, rotas e integrações |
+
+O desligamento nos três primeiros projetos afetou apenas o parâmetro production_deployments_enabled do repositório de origem. O valor anterior era true, com produção na main e prévias habilitadas. O site ativo continuou o mesmo depois da operação. Para novas versões, use o [publicador por unidade](servicos.md). Para voltar ao automatismo anterior, primeiro confira se o Git antigo contém todos os arquivos necessários, sobretudo em Pedro Rocha.
+
+## Novos endereços
+
+Publicações independentes já preparadas. Em 23/12, o Pages registrou os cinco domínios personalizados e indicou ausência dos CNAME. A ativação depende de DNS e HTTPS válidos. Os links do portal permanecem antigos até a verificação.
+
+| Nome em storiaforge.com | Destino CNAME | Conteúdo conferido |
+|---|---|---|
+| viacrucis | storiaforge-viacrucis.pages.dev | 31 arquivos |
+| boanova | storiaforge-boanova.pages.dev | 33 arquivos |
+| caleb | storiaforge-caleb.pages.dev | 71 arquivos |
+| ateliers | storiaforge-ateliers.pages.dev | 13 arquivos e regras de rotas |
+| bvl | storiaforge-bvl.pages.dev | Redirecionamento para o cadastro no Firebase |
+
+Antes de criar registros, confirme que não há conflito de DNS. Depois da ativação, teste os domínios, as URLs antigas, as referências internas, os certificados, a leitura em celular e os downloads. A retomada da novela usa armazenamento local por origem. Conserve a rota antiga para leitores com marcadores salvos. Os bancos, serviços externos e configurações privadas continuam em seus respectivos ambientes.
