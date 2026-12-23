@@ -29,6 +29,9 @@ for key,p in paths.items():
   if p.suffix=='.html':Page().feed(text)
   for x in re.findall(r'''url\(\s*["']?([^"')\s]+)''',text):check(x)
   if re.search(r'(?:[a-zA-Z]:\\Users\\|file:///|localhost:\d+|127\.0\.0\.1:)',text):errors.append((key,'referência local'))
+ if p.suffix=='.pdf':
+  b=p.read_bytes()
+  if not b.startswith(b'%PDF-') or b'%%EOF' not in b[-2048:]:errors.append((key,'estrutura PDF'))
  if p.suffix=='.zip':
   with zipfile.ZipFile(p) as z:
    if z.testzip():errors.append((key,'ZIP inválido'))
