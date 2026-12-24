@@ -19,7 +19,9 @@ O desligamento nos três primeiros projetos afetou apenas o parâmetro productio
 
 ## Novos endereços
 
-Publicações independentes já preparadas. Em 23/12, o Pages registrou os cinco domínios personalizados e indicou ausência dos CNAME. A ativação depende de DNS e HTTPS válidos. Os links do portal permanecem antigos até a verificação.
+Em 23/12 os cinco CNAME foram adicionados sem substituir os registros existentes. A verificação HTTPS dos endereços públicos confirmou os 148 arquivos e o redirecionamento do BVL. O portal aponta para os subdomínios e mantém as rotas anteriores por compatibilidade.
+
+Use www.storiaforge.com para o portal. Use projeto.storiaforge.com para cada obra independente e caminhos para suas seções, por exemplo [Natal de Caleb](https://caleb.storiaforge.com/natal/) e [Caderno](https://ateliers.storiaforge.com/escritor/figurinhas2026/#caderno-1). Não acrescente www antes do nome do projeto.
 
 | Nome em storiaforge.com | Destino CNAME | Conteúdo conferido |
 |---|---|---|
@@ -29,4 +31,4 @@ Publicações independentes já preparadas. Em 23/12, o Pages registrou os cinco
 | ateliers | storiaforge-ateliers.pages.dev | 13 arquivos e regras de rotas |
 | bvl | storiaforge-bvl.pages.dev | Redirecionamento para o cadastro no Firebase |
 
-Antes de criar registros, confirme que não há conflito de DNS. Depois da ativação, teste os domínios, as URLs antigas, as referências internas, os certificados, a leitura em celular e os downloads. A retomada da novela usa armazenamento local por origem. Conserve a rota antiga para leitores com marcadores salvos. Os bancos, serviços externos e configurações privadas continuam em seus respectivos ambientes.
+A retomada da novela usa armazenamento local por origem. Conserve a rota antiga para leitores com marcadores salvos. Os bancos, serviços externos e configurações privadas continuam em seus respectivos ambientes.

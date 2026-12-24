@@ -1,5 +1,7 @@
 # Mapa da StoriaForge
 
+Consulte o [registro da transição](transicao.md) para os novos endereços e vínculos de publicação. Os caminhos abaixo continuam disponíveis.
+
 Inventário da migração em 23/12/2026. O projeto Cloudflare Pages `storiaforge-web` atende o domínio principal e www. Foram comparados os 147 arquivos de produção da implantação e93af6fa com o [manifesto](arquivos.sha256). Não havia duplicatas de conteúdo exato. Mídias com caminhos públicos foram mantidas, inclusive as carregadas dinamicamente.
 
 | Página | Caminho dentro de public |
