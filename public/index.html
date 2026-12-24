@@ -438,6 +438,22 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
 .project-card.card-via-crucis .status-dot { animation: none; margin-top: .25rem; }
 .project-card.card-via-crucis:focus-visible { outline: 2px solid #ffc48b; outline-offset: 3px; }
 
+.project-card.luz{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:0 8% 20px;background:radial-gradient(ellipse 60% 25% at 50% 17%,#cba86532,transparent),linear-gradient(160deg,#203f50,#112d40 56%,#0f2535);border-color:#b69760a6;text-align:center;container-type:inline-size}
+.luz svg{width:118%;margin:0 -9% 6px}
+.luz .kicker{font-size:11px;color:#ebc588;text-transform:uppercase;letter-spacing:.2em}
+.luz h3{font:500 clamp(26px,11.8cqw,38px)/1.08 'Cormorant Garamond',Georgia,serif;margin:12px 0;color:#fff3da;text-wrap:balance}
+.luz .resumo{font-size:16px;line-height:1.42;color:#e1e4df;margin:0 auto 24px;max-width:30ch;text-wrap:pretty}
+.luz .versoes{margin-top:auto;text-align:left}
+.luz a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 14px;color:#f4e8d0;text-decoration:none;font:600 21px/1.08 'Cormorant Garamond',Georgia,serif}
+.luz small{display:block;font:400 15px/1.2 'EB Garamond',Georgia,serif;color:#cbd6d8;margin-top:3px}
+.luz b{font:23px Georgia;color:#ebc588;transition:transform .2s}
+.luz a:first-child{background:#edcf96;color:#122d3c;border-radius:3px;margin-bottom:3px}
+.luz a:first-child :is(b,small){color:#17394b}
+.luz a:last-child{border-top:1px solid #c8a16a55}
+.luz a:hover{background:#ffffff10}
+.luz a:first-child:hover{background:#ffe2a8}
+.luz a:hover b{transform:translateX(3px)}
+.luz a:focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
 <link rel="canonical" href="https://www.storiaforge.com/"></head>
 <body>
@@ -557,26 +573,32 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
       <span class="project-action">EMBARCAR&nbsp;NA&nbsp;AVENTURA&nbsp;→</span>
     </a>
 
-    <!-- Pedro Rocha -->
-    <a href="https://pedrorocha.storiaforge.com" class="project-card reveal">
-      <span class="project-ghost">PR</span>
-      <div class="project-status"><span class="status-dot dot-dev"></span>Em desenvolvimento</div>
-      <div class="project-format-tag">Ficção</div>
-      <h3 class="project-name">Pedro Rocha<br>e o Poder do CoMEx</h3>
-      <p class="project-sub">Romance juvenil · Educacional</p>
-      <p class="project-desc">Uma obra para as novas gerações — com eixo pedagógico, filosófico e empreendedor. Ligada à comunidade escolar e ao universo de quem constrói o futuro com propósito.</p>
-      <span class="project-action">USAR&nbsp;O&nbsp;CoMEx&nbsp;→</span>
-    </a>
-
     <!-- Brilhe a Vossa Luz -->
-    <a href="https://bvl.storiaforge.com/" class="project-card card-bvl reveal">
-      <span class="project-ghost project-ghost-bvl">BVL</span>
-      <div class="project-status"><span class="status-dot dot-bvl"></span>Em desenvolvimento · MVP Fase 1</div>
-      <div class="project-format-tag project-format-tag-bvl">Devocional</div>
-      <h3 class="project-name">Brilhe a<br>Vossa Luz</h3>
-      <p class="project-sub project-sub-bvl">Devocional cristão · Coleção Fonte Viva</p>
-      <p class="project-desc">Devocional diário baseado na Coleção Fonte Viva — 965 mensagens psicografadas por Chico Xavier sob inspiração de Emmanuel. Uma mensagem por dia, em movimento de retorno à fonte, durante mais de dois anos. Gratuito, sustentado por doações. Para todos os que amam o Cristo.</p>
-      <span class="project-action project-action-bvl">PLANTAR&nbsp;A&nbsp;SEMENTE&nbsp;→</span>
+    <article id="bvl" class="project-card card-bvl luz" aria-labelledby="bvl-titulo">
+    <svg aria-hidden="true" viewBox="0 0 320 130" fill="none" stroke="#e8c488" stroke-width=".8">
+    <g opacity=".58"><path d="M198.85 97.60l50.81 -4.44"/><path d="M198.41 94.23l27.57 -4.86"/><path d="M197.67 90.91l49.26 -13.20"/><path d="M196.65 87.66l26.31 -9.58"/><path d="M195.35 84.52l46.22 -21.55"/><path d="M193.77 81.50l24.25 -14.00"/><path d="M191.95 78.63l41.78 -29.25"/><path d="M189.88 75.93l21.45 -18.00"/><path d="M187.58 73.42l36.06 -36.06"/><path d="M185.07 71.12l18.00 -21.45"/><path d="M182.37 69.05l29.25 -41.78"/><path d="M179.50 67.23l14.00 -24.25"/><path d="M176.48 65.65l21.55 -46.22"/><path d="M173.34 64.35l9.58 -26.31"/><path d="M170.09 63.33l13.20 -49.26"/><path d="M166.77 62.59l4.86 -27.57"/><path d="M163.40 62.15l4.44 -50.81"/><path d="M160.00 62.00l0.00 -28.00"/><path d="M156.60 62.15l-4.44 -50.81"/><path d="M153.23 62.59l-4.86 -27.57"/><path d="M149.91 63.33l-13.20 -49.26"/><path d="M146.66 64.35l-9.58 -26.31"/><path d="M143.52 65.65l-21.55 -46.22"/><path d="M140.50 67.23l-14.00 -24.25"/><path d="M137.63 69.05l-29.25 -41.78"/><path d="M134.93 71.12l-18.00 -21.45"/><path d="M132.42 73.42l-36.06 -36.06"/><path d="M130.12 75.93l-21.45 -18.00"/><path d="M128.05 78.63l-41.78 -29.25"/><path d="M126.23 81.50l-24.25 -14.00"/><path d="M124.65 84.52l-46.22 -21.55"/><path d="M123.35 87.66l-26.31 -9.58"/><path d="M122.33 90.91l-49.26 -13.20"/><path d="M121.59 94.23l-27.57 -4.86"/><path d="M121.15 97.60l-50.81 -4.44"/></g>
+    <path d="M130 100a30 30 0 0 1 60 0" stroke-width="1.4" fill="#eac881" fill-opacity=".16"/>
+    <path d="M14 103Q59 86 111 100T211 100T306 103 M30 109Q75 94 117 106T207 106T290 109 M50 115Q81 104 122 113T202 113T270 115" opacity=".8"/>
+    <path d="M160 73l2 13 8 2-8 2-2 10-2-10-8-2 8-2Z" fill="#ffe3a7" stroke="none"/>
+    </svg>
+    <p class="kicker">Devocional cristão</p>
+    <h3 id="bvl-titulo">Brilhe a Vossa Luz</h3>
+    <p class="resumo">Uma mensagem por dia da <em>Coleção Fonte Viva</em>, de Emmanuel, pela psicografia de Chico Xavier.</p>
+    <div class="versoes">
+    <a href="https://brilha-vossa-luz2.web.app/"><span>BVL 2<small>Versão atual</small></span><b aria-hidden="true">→</b></a>
+    <a href="https://plataforma-pi-sfbs.web.app/"><span>BVL 1<small>Segundo livro · PVE</small></span><b aria-hidden="true">→</b></a>
+    <a href="https://bvl-plataforma-v1.web.app/"><span>BVL<small>Projeto Base</small></span><b aria-hidden="true">→</b></a>
+    </div>
+    </article>
+
+    <a id="caleb" href="https://caleb.storiaforge.com/" class="project-card card-bvl reveal">
+      <span class="project-ghost project-ghost-bvl" aria-hidden="true">CC</span>
+      <div class="project-status"><span class="status-dot dot-bvl"></span>Em desenvolvimento</div>
+      <div class="project-format-tag project-format-tag-bvl">Fábula</div>
+      <h3 class="project-name">Caleb,<br>o cão</h3>
+      <p class="project-sub project-sub-bvl">Ficção familiar · Atelier Literário V1</p>
+      <p class="project-desc">Numa noite de neve, o Pastor encontra Caleb junto à última cerca da fazenda. Criado entre ovelhas, ele cresce cercado por rebanhos que já foram um só e descobre que sua missão é reuni-los.</p>
+      <span class="project-action project-action-bvl">ATRAVESSAR&nbsp;A&nbsp;PORTEIRA&nbsp;→</span>
     </a>
 
     <!-- Cordel da Natureza -->
@@ -600,14 +622,15 @@ a.project-card.card-via-crucis:hover { border-color: var(--relic); background-co
       <span class="project-action project-action-bvl">LER OS QUADRINHOS</span>
     </a>
 
-    <a id="caleb" href="https://caleb.storiaforge.com/" class="project-card card-bvl reveal">
-      <span class="project-ghost project-ghost-bvl" aria-hidden="true">CC</span>
-      <div class="project-status"><span class="status-dot dot-bvl"></span>Em desenvolvimento</div>
-      <div class="project-format-tag project-format-tag-bvl">Fábula</div>
-      <h3 class="project-name">Caleb,<br>o cão</h3>
-      <p class="project-sub project-sub-bvl">Ficção familiar · Atelier Literário V1</p>
-      <p class="project-desc">Numa noite de neve, o Pastor encontra Caleb junto à última cerca da fazenda. Criado entre ovelhas, ele cresce cercado por rebanhos que já foram um só e descobre que sua missão é reuni-los.</p>
-      <span class="project-action project-action-bvl">ATRAVESSAR&nbsp;A&nbsp;PORTEIRA&nbsp;→</span>
+    <!-- Pedro Rocha -->
+    <a href="https://pedrorocha.storiaforge.com" class="project-card reveal">
+      <span class="project-ghost">PR</span>
+      <div class="project-status"><span class="status-dot dot-dev"></span>Em desenvolvimento</div>
+      <div class="project-format-tag">Ficção</div>
+      <h3 class="project-name">Pedro Rocha<br>e o Poder do CoMEx</h3>
+      <p class="project-sub">Romance juvenil · Educacional</p>
+      <p class="project-desc">Uma obra para as novas gerações — com eixo pedagógico, filosófico e empreendedor. Ligada à comunidade escolar e ao universo de quem constrói o futuro com propósito.</p>
+      <span class="project-action">USAR&nbsp;O&nbsp;CoMEx&nbsp;→</span>
     </a>
 
   </div>
