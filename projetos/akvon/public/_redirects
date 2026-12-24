@@ -1,0 +1,4 @@
+/aco https://aco.storiaforge.com/ 301
+/aco/ https://aco.storiaforge.com/ 301
+/aco/index.html https://aco.storiaforge.com/ 301
+/aco/* https://aco.storiaforge.com/:splat 301

@@ -235,12 +235,12 @@
   /* ── CARDS GRID ── */
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
     gap: 1.5rem;
   }
 
   .cards-grid-3 {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px,100%), 1fr));
   }
 
   .card {
@@ -669,6 +669,9 @@
     .pipeline { flex-direction: column; }
     .pipe-step::after { display: none; }
   }
+</style>
+<style>
+@media(max-width:480px){body{overflow-wrap:anywhere}.card,.node-diagram>*{min-width:0}.node-diagram{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>

@@ -80,7 +80,7 @@ button,button:link,button:visited,button:hover,button:focus,button:active{-webki
 .header-badge{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-border);padding:4px 12px;border-radius:20px}
 
 /* TABS */
-.tabs{background:var(--sea-mid);border-bottom:1px solid var(--gold-border);padding:0 40px;display:flex;gap:4px}
+.tabs{overflow-x:auto;max-width:100%;background:var(--sea-mid);border-bottom:1px solid var(--gold-border);padding:0 40px;display:flex;gap:4px}
 .tab{font-family:'Cormorant Garamond',serif;font-size:15px;padding:14px 20px;color:var(--muted) !important;cursor:pointer;border-bottom:2px solid transparent !important;background:none !important;transition:all 0.2s;letter-spacing:0.03em}
 .tab:hover{color:var(--cream) !important;background:none !important}
 .tab.active{color:var(--gold-pale) !important;border-bottom-color:var(--gold) !important;background:none !important}
@@ -396,6 +396,9 @@ tr.row-clicavel td:first-child .name{text-decoration:underline;text-decoration-c
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+#login-screen{overflow:auto;align-items:flex-start}.login-box{margin:auto;min-width:0}@media(max-width:420px),(max-height:480px){.login-box{padding:20px}}
+</style>
 </head>
 <body>
 

@@ -38,3 +38,13 @@ A retomada da novela usa armazenamento local por origem. Conserve a rota antiga 
 Os cinco domínios foram confirmados como ativos no Cloudflare Pages. Os caminhos literários antigos são mantidos para receber os links de leitores. As páginas de Caleb, Via Crucis, Boa Nova e os índices dos Ateliers são encaminhados por public/_redirects. Os arquivos de mídia e download continuam disponíveis nos caminhos originais. A página antiga da novela encaminha pelo navegador para preservar o fragmento ou retomar a cena salva naquela origem. Sem JavaScript a prosa continua disponível. O BVL continua redirecionando ao cadastro Firebase.
 
 Use https://ateliers.storiaforge.com/escritor/figurinhas2026/ ao testar diretamente o Caderno. Ao mudar os conteúdos do portal usados por subdomínios, prepare e publique também as unidades afetadas conforme o guia.
+
+## Akvon e A Cruzada dos Oceanos
+
+Akvon reúne as histórias do mundo. A rota /aco e suas variantes redirecionam para https://aco.storiaforge.com/ com o formulário integrado a /subscribe. A entrada antiga com #receber leva à inscrição da obra. O PDF continua nos dois endereços anteriores. A versão anterior do mundo está preservada em 0a3bddd.
+
+Para acrescentar uma história, inclua um artigo com link na página do mundo e uma regra em projetos/akvon/public/_redirects para o subdomínio da obra. Na obra, mantenha um link de retorno ao mundo.
+
+## Testes de tela
+
+Na raiz do repositório, com Playwright instalado, execute node tests/responsivo.cjs para medir a largura das páginas em sete tamanhos. A verificação local usa os arquivos do repositório e bloqueia recursos remotos. Não cobre o destino externo do BVL nem telas após autenticação. Execute node tests/aco.cjs para testar o formulário com respostas simuladas e node tests/mundos.cjs https://akvon.storiaforge.com https://aco.storiaforge.com para verificar a navegação pública no Chrome.
