@@ -5,7 +5,7 @@ O Arquiteto de Ideias registra a intenção do criador, escolhe os ofícios nece
 | Ofício | Estado | Entrega |
 |---|---|---|
 | Escritor | Disponível | Prosa, versões e Caderno |
-| Ilustrador | Em desenvolvimento | Referências visuais e ilustrações |
+| Ilustrador | Pack 0.2 disponível | Leitura visual, Atlas, mapa de ilustrações e Bíblia visual |
 | Compositor | Em desenvolvimento | Temas e trilhas |
 | Cineasta | Pack 1.0 disponível | Roteiro e decupagem |
 | Criador de Jogos | Planejado | Experiência interativa |

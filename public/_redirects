@@ -19,6 +19,8 @@
 /ateliers https://ateliers.storiaforge.com/ 301
 /ateliers/ https://ateliers.storiaforge.com/ 301
 /ateliers/index.html https://ateliers.storiaforge.com/ 301
+/ateliers/ilustrador https://ateliers.storiaforge.com/ilustrador/ 301
+/ateliers/ilustrador/* https://ateliers.storiaforge.com/ilustrador/:splat 301
 /ateliers/ateliercinema https://ateliers.storiaforge.com/cineasta/ 301
 /ateliers/ateliercinema/ https://ateliers.storiaforge.com/cineasta/ 301
 /ateliers/ateliercinema/index.html https://ateliers.storiaforge.com/cineasta/ 301

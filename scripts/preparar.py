@@ -23,6 +23,7 @@ def prepare(host,target):
     elif host=='ateliers':
         shutil.copytree(ROOT/'public/ateliers',out)
         shutil.copytree(ROOT/'public/atelierliterario',out/'escritor')
+        shutil.copytree(source/'functions',target/'functions')
         (out/'ateliercinema').rename(out/'cineasta')
         for f in out.rglob('*.html'):
             t=f.read_text(encoding='utf-8')
@@ -31,7 +32,7 @@ def prepare(host,target):
             t=t.replace('storiaforge.com/ateliers','ateliers.storiaforge.com')
             if f.parent==out:
                 for a,b in [('Atelier Literário','Atelier do Escritor'),('Atelier Ilustrador','Atelier do Ilustrador'),('Atelier Compositor','Atelier do Compositor'),('AtelierCinema','Atelier do Cineasta'),('Atelier Gamer','Atelier do Criador de Jogos')]:t=t.replace(a,b)
-                for title,slug in [('Ilustrador','ilustrador'),('Compositor','compositor'),('Criador de Jogos','criador-de-jogos')]:
+                for title,slug in [('Compositor','compositor'),('Criador de Jogos','criador-de-jogos')]:
                     block=t.split('<h3>Atelier do '+title+'</h3>')[1].split('</section>')[0]
                     desc=block.split('<p>')[1].split('</p>')[0]
                     status='Planejado' if slug=='criador-de-jogos' else 'Em desenvolvimento'
