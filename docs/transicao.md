@@ -32,3 +32,9 @@ Use www.storiaforge.com para o portal. Use projeto.storiaforge.com para cada obr
 | bvl | storiaforge-bvl.pages.dev | Redirecionamento para o cadastro no Firebase |
 
 A retomada da novela usa armazenamento local por origem. Conserve a rota antiga para leitores com marcadores salvos. Os bancos, serviços externos e configurações privadas continuam em seus respectivos ambientes.
+
+## Padrão de endereços
+
+Os cinco domínios foram confirmados como ativos no Cloudflare Pages. Os caminhos literários antigos são mantidos para receber os links de leitores. As páginas de Caleb, Via Crucis, Boa Nova e os índices dos Ateliers são encaminhados por public/_redirects. Os arquivos de mídia e download continuam disponíveis nos caminhos originais. A página antiga da novela encaminha pelo navegador para preservar o fragmento ou retomar a cena salva naquela origem. Sem JavaScript a prosa continua disponível. O BVL continua redirecionando ao cadastro Firebase.
+
+Use https://ateliers.storiaforge.com/escritor/figurinhas2026/ ao testar diretamente o Caderno. Ao mudar os conteúdos do portal usados por subdomínios, prepare e publique também as unidades afetadas conforme o guia.
