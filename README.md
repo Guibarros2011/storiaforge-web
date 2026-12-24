@@ -1,6 +1,8 @@
 # StoriaForge
 
-[Site principal](https://www.storiaforge.com/) · [Ateliers](https://www.storiaforge.com/ateliers/) · [Inventário e subdomínios](docs/mapa.md) · [Operação e reversão](docs/publicacao.md)
+**[Comece pelo manual de administração da home](docs/administracao-home.md)** · Edição, destinos, testes, publicação, recuperação e pendências.
+
+[Site principal](https://www.storiaforge.com/) · [Ateliers](https://ateliers.storiaforge.com/) · [Inventário e subdomínios](docs/mapa.md) · [Operação e reversão](docs/publicacao.md)
 
 Este repositório centraliza o portal, os projetos e os serviços. Consulte o [guia de publicação por subdomínio](docs/servicos.md) e o [catálogo de destinos](sites.json).
 

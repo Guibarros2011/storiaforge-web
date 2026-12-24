@@ -1,5 +1,7 @@
 # Publicação e reversão
 
+**[Comece pelo manual de administração da home](administracao-home.md)** · Edição, destinos, testes, publicação, recuperação e pendências. Para reverter, escolha a última implantação validada da unidade afetada.
+
 ## Preparar
 
 O projeto Pages `storiaforge-web` está conectado ao GitHub. A branch de produção é `main`. Envie uma branch separada para gerar a prévia. Consulte a implantação pelo commit no painel do Pages. O diretório publicado é `public`. Evite publicar manualmente a partir de cópias antigas.
@@ -13,7 +15,7 @@ Ferramentas de teste: Python 3.11 ou superior, curl, Node.js 22 ou superior e Pl
 - `python scripts/auditar.py` verifica o manifesto, destinos estáticos locais, arquivos ZIP e tamanho. Não detecta todas as referências construídas por JavaScript. Revise os caminhos dinâmicos antes de excluir mídias.
 - Com o servidor local ativo, execute `node tests/site.cjs` e `node tests/caderno.cjs`. Os testes cobrem as 11 páginas, imagens, abertura de vídeo, download e quatro larguras para o Caderno.
 - Para conferir o documento original de dezembro sem copiá-lo para o projeto, use `python scripts/conferir_canvas.py CAMINHO_DO_HTML`. O verificador confere a assinatura do arquivo, a prosa das cenas, a comparação e os registros. Uma nova edição exige revisar o mapeamento.
-- Na prévia, execute `python scripts/comparar.py public URL_DA_PREVIA`, `node tests/site.cjs URL_DA_PREVIA/` e `node tests/caderno.cjs URL_DA_PREVIA/atelierliterario/figurinhas2026/`. O comparador baixa os arquivos para checar os bytes, inclusive PDFs, vídeos e áudio. Confirme os resultados antes de integrar.
+- Na prévia, execute `python scripts/comparar.py public URL_DA_PREVIA`, `node tests/site.cjs URL_DA_PREVIA/` e `node tests/caderno.cjs https://ateliers.storiaforge.com/escritor/figurinhas2026/`. Este último teste usa o site publicado dos Ateliers. Para testar uma revisão, use a URL da prévia da unidade Ateliers com o caminho /escritor/figurinhas2026/. O comparador baixa os arquivos para checar os bytes, inclusive PDFs, vídeos e áudio. Confirme os resultados antes de integrar.
 - Confira se a main remota e a implantação ainda são as esperadas. Integre a branch sem apagar o histórico. Acompanhe o Pages e repita a validação no domínio https://www.storiaforge.com após a propagação.
 
 ## Se houver regressão

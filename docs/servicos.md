@@ -1,5 +1,7 @@
 # Operação dos projetos e serviços
 
+**[Comece pelo manual de administração da home](administracao-home.md)** · Edição, destinos, testes, publicação, recuperação e pendências.
+
 O repositório reúne o portal e as unidades de publicação definidas em [sites.json](../sites.json). Cada unidade tem um diretório próprio. O portal continua atendendo os links antigos. O nome no catálogo identifica o subdomínio pretendido e o nome do projeto no Pages identifica o destino da publicação. A existência de um diretório não comprova que o DNS está ativo.
 
 ## Fontes
@@ -8,7 +10,7 @@ O repositório reúne o portal e as unidades de publicação definidas em [sites
 - Ateliers reúne as rotas escritor, ilustrador, compositor, cineasta e criador-de-jogos a partir de public/ateliers e public/atelierliterario. O arquivo original do pack continua com seu nome de download. Consulte [o contrato dos estúdios](../ateliers/README.md).
 - BVL é uma entrada para o cadastro no Firebase. O backend, a autenticação e o armazenamento de dados continuam no projeto de origem.
 - Pedro Rocha reúne a home versionada, as duas páginas complementares publicadas e as 37 imagens. Os vídeos continuam no armazenamento externo.
-- ACO utiliza a main 5c08f81 de storiaforge-cap1. A branch master é mais antiga e tem outro formulário. Não trocar a função de inscrição por essa versão.
+- ACO foi importado da main 5c08f81 de storiaforge-cap1. A edição atual fica em projetos/aco/. A branch master é mais antiga e tem outro formulário. Não trocar a função de inscrição por essa versão.
 - Akvon e Cordel foram recuperados das publicações manuais, conferidos com os recursos disponíveis. Os endereços de ACO e Akvon mantêm o PDF por compatibilidade. O resumo de trabalho de Cordel foi excluído da importação porque não era servido no site.
 - Edmund Puzzle, Forge e Entrevista seguem os commits indicados no catálogo. O subsistema SFBS continua dentro de Forge.
 - Admin é uma versão em preparação. Somente os componentes operacionais selecionados entram neste repositório. Backups, fichas pessoais, dados de cadastro, testes que gravam dados e rotinas de provisionamento ficam de fora. A publicação antiga permanece responsável pelas rotas existentes. A exceção de entrevista no Admin deve ser conferida separadamente antes do corte.
