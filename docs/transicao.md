@@ -48,3 +48,28 @@ Para acrescentar uma história, inclua um artigo com link na página do mundo e 
 ## Testes de tela
 
 Na raiz do repositório, com Playwright instalado, execute node tests/responsivo.cjs para medir a largura das páginas em sete tamanhos. A verificação local usa os arquivos do repositório e bloqueia recursos remotos. Não cobre o destino externo do BVL nem telas após autenticação. Execute node tests/aco.cjs para testar o formulário com respostas simuladas e node tests/mundos.cjs https://akvon.storiaforge.com https://aco.storiaforge.com para verificar a navegação pública no Chrome.
+
+<a id="arquivo"></a>
+## Arquivo das origens migradas
+
+Em 23/12/2026, após a integração em `Guibarros2011/storiaforge-web`, as três origens abaixo passaram a somente leitura no GitHub. A consulta confirmou uma única branch main em cada uma, sem GitHub Pages próprio nem pendências abertas. A publicação automática de produção a partir dessas origens já estava desativada.
+
+| Origem arquivada | Última revisão | Edição atual na main central | Unidade de publicação |
+|---|---|---|---|
+| [storiaforge-edmundpuzzle](https://github.com/Guibarros2011/storiaforge-edmundpuzzle) | cbb3ef92 | [projetos/edmundpuzzle](../projetos/edmundpuzzle/) | edmundpuzzle |
+| [storiaforge-forge](https://github.com/Guibarros2011/storiaforge-forge) | e33be701 | [servicos/forge](../servicos/forge/) | forge |
+| [storiaforge-pedrorocha](https://github.com/Guibarros2011/storiaforge-pedrorocha) | 304308b4 | [projetos/pedrorocha](../projetos/pedrorocha/) | pedrorocha |
+
+Os projetos Cloudflare Pages de nomes semelhantes continuam em produção. Mantenha seus domínios e configurações. Para editar, siga o [manual](administracao-home.md#publicar) usando o nome da unidade no publicador. As branches de integração já incorporadas são referências históricas. Inicie cada novo trabalho a partir da main atualizada.
+
+Para recuperar um arquivo, consulte a revisão arquivada e compare com a versão central antes de incorporar a mudança. Se voltar a ser necessário escrever na origem, um administrador pode desarquivá-la no GitHub. Reativar a publicação automática é uma decisão separada e pode sobrescrever a versão atual.
+
+### Exceções preservadas
+
+As três páginas abaixo ainda responderam com HTTP 200 e têm arquivos próprios. Antes de desativar qualquer uma, inventarie os documentos, os links externos e os formulários, migre o material necessário e valide os acessos anteriores.
+
+- [storyforge.edmundpuzzle](https://guibarros2011.github.io/storyforge.edmundpuzzle/)
+- [storiaforge.edmundpuzzle1](https://guibarros2011.github.io/storiaforge.edmundpuzzle1/)
+- [storiaforge.pedrorocha](https://guibarros2011.github.io/storiaforge.pedrorocha/)
+
+O [onboarding SFBS](../servicos/forge/public/sfbs/index.html) ainda oferece criação de repositório separado e usa endereços github.io. Para projetos novos da StoriaForge, siga o cadastro de subdomínio no manual. A adaptação desse fluxo requer validar o uso das páginas legadas. ACO, Entrevista e Admin também seguem com as ressalvas de integração descritas no manual.

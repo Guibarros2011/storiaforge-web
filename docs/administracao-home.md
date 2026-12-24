@@ -180,6 +180,8 @@ curl.exe -IL https://akvon.storiaforge.com/aco
 
 ## Pendências que o próximo responsável deve conhecer
 
+Consulte o [registro de arquivamento e as exceções do GitHub Pages](transicao.md#arquivo). Para novos projetos, prefira a main central e o publicador por unidade. O formulário de onboarding SFBS ainda segue o modelo antigo de repositório separado.
+
 - **Admin D’Aurora** — publicação central bloqueada. A versão antiga requer rotação da credencial exposta, segredo no servidor, revisão das permissões e homologação de login, rotas, Notion, imagens e R2. As correções locais de largura do Admin ainda dependem dessa migração.
 - **Entrevista e ACO** — verificar vínculos Git antigos antes de novos envios. Validar IA e e-mail na Entrevista e a inscrição de ponta a ponta em ACO antes de desativar integrações antigas.
 - **Edmund Puzzle, Forge e Pedro Rocha** — a publicação automática anterior foi desativada. Akvon e Cordel já tinham publicação manual. Preserve os históricos e os projetos Pages que atendem domínios ativos.

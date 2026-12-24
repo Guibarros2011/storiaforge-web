@@ -1,5 +1,7 @@
 # StoriaForge
 
+> **Onde publicar** — Inicie novos projetos neste repositório, a partir da branch `main`. O portal publica automaticamente. Cada subdomínio tem seu próprio destino no Cloudflare Pages. Consulte o [mapa de publicação](docs/administracao-home.md#destinos) e as [origens arquivadas](docs/transicao.md#arquivo). O fluxo GitHub Pages do SFBS é legado.
+
 **[Comece pelo manual de administração da home](docs/administracao-home.md)** · Edição, destinos, testes, publicação, recuperação e pendências.
 
 [Site principal](https://www.storiaforge.com/) · [Ateliers](https://ateliers.storiaforge.com/) · [Inventário e subdomínios](docs/mapa.md) · [Operação e reversão](docs/publicacao.md)
